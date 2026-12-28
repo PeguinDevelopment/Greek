@@ -213,7 +213,7 @@ Nach einer Pause:
 
 **Befehle:** `npm run dev` (Entwicklung), `npm test`, `npm run check`, `npm run build`. Icons neu erzeugen: `node scripts/make-icons.mjs`.
 
-**Inhalt:** Der von Hand geschriebene Starter-Inhalt (rund 75 Wörter in ca. 150 Sätzen, `src/content/words.ts` und `sentences.ts`) bildet den Anfang. Danach folgen die Wörter aus der Inhalts-Pipeline (`src/content/generated/`, rund 430 Wörter in ca. 3000 Sätzen). Eine Wortstufe umfasst vorerst 25 Wörter. Die Sprachausgabe nutzt vorerst die griechische Stimme des Geräts; die vorab erzeugten Aufnahmen aus Abschnitt 7 kommen später.
+**Inhalt:** Der von Hand geschriebene Starter-Inhalt (rund 75 Wörter in ca. 150 Sätzen, `src/content/words.ts` und `sentences.ts`) bildet den Anfang. Danach folgen die Wörter aus der Inhalts-Pipeline (`src/content/generated/`, rund 430 Wörter in ca. 3000 Sätzen). Eine Wortstufe umfasst vorerst 25 Wörter. Gesprochen wird mit vorab erzeugten Aufnahmen (Azure, Stimmen Athina und Nestoras, siehe Abschnitt 7). Fehlt für einen Text eine Aufnahme, springt die griechische Stimme des Geräts ein.
 
 ### Inhalts-Pipeline (`pipeline/`, Python 3)
 | Schritt | Datei | Was passiert |
@@ -222,13 +222,17 @@ Nach einer Pause:
 | Wörterbuch | `lexicon.py` | Form → Grundform (z. B. *είδα* → *βλέπω*), Genus, Formen für die Wortansicht |
 | Aufbau | `build.py` | Häufigkeit je Grundform, Sätze filtern (höchstens 9 Wörter, nur Wörter aus dem Wörterbuch, Akzente, duzen), Artikel und kurze Pronomen nach Satzstellung unterscheiden, Reihenfolge nach i+1 ab dem Starter-Inhalt |
 | Bedeutungen | `glosses_de.txt` | Von Hand gepflegte deutsche Bedeutungen, Gruppen und Hinweise. Nur Wörter mit Eintrag kommen in die App |
+| Aufnahmen | `speech.py` | Alle Texte, die die App vorliest (`npm run speech-texts`), als MP3 nach `public/audio/<schlüssel>-<f\|m>.mp3`, dazu die Liste `src/content/generated/audio.json`. Der Schlüssel ist ein Hash des Textes (`speechKey` in `src/domain/text.ts`), so findet die App zu jedem Text seine Aufnahme. Wörter und Hörübungen bekommen beide Stimmen, Sätze abwechselnd eine |
 
 Befehle:
 ```sh
 python pipeline/fetch.py              # einmalig, lädt ~300 MB
 python pipeline/build.py candidates   # pipeline/build/candidates.tsv: häufige Wörter ohne deutsche Bedeutung
 python pipeline/build.py export       # schreibt src/content/generated/words.json und sentences.json
+npm run speech-texts                  # sammelt alle Texte zum Vorlesen
+python pipeline/speech.py             # erzeugt fehlende Aufnahmen (Zugang in pipeline/.env, Tarif „Free F0“)
 ```
+Die Zugangsdaten für Azure stehen in `pipeline/.env` (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`) und werden nie committet. Vorhandene Aufnahmen werden übersprungen, ein Neustart macht also dort weiter, wo der letzte Lauf aufgehört hat. Alles zusammen sind rund 80.000 Zeichen, deutlich unter dem Gratiskontingent.
 Neue Wörter: Zeile in `glosses_de.txt` ergänzen, `export` ausführen, `npm test` prüft i+1, Verweise und Akzente. Satz-IDs sind die Tatoeba-IDs (`t123456`), Wort-IDs eine Umschrift (`pragma`); beides bleibt stabil, solange sich die Quellen nicht ändern.
 
 ---
@@ -244,7 +248,7 @@ Für den **privaten Gebrauch** ist alles unten unproblematisch. Wird die App **s
 | Tatoeba (Aufnahmen) | je Aufnahme unterschiedlich | ⚠️ **kritisch:** Aufnahmen mit „NC“ (nicht-kommerziell) oder ohne Lizenz dürfen nicht weitergegeben werden. Man muss pro Datei filtern |
 | FrequencyWords (Häufigkeit aus OpenSubtitles 2018) | CC BY-SA 4.0 | ✅ ok mit Namensnennung; in der App steckt nur die abgeleitete Wortreihenfolge |
 | Wiktionary über kaikki.org (Grundformen, Formen, Genus) | CC BY-SA 3.0 / GFDL | ✅ ok mit Namensnennung; übernommene Formen stehen unter derselben Lizenz |
-| KI-Stimmen aus der Cloud | Nutzungsbedingungen des Anbieters | ⚠️ **prüfen**, ob vorab erzeugte Audiodateien veröffentlicht werden dürfen |
+| KI-Stimmen aus der Cloud (Azure Speech, Athina/Nestoras) | Nutzungsbedingungen von Microsoft | ⚠️ **prüfen** vor einer kommerziellen Nutzung; in der App wird die Herkunft der Aufnahmen genannt |
 | Offline-KI-Stimmen | je Stimme unterschiedlich | ⚠️ manche nur nicht-kommerziell |
 | Bilder/Icons | z. B. OpenMoji (CC BY-SA) | ⚠️ „SA“ heißt, abgeleitete Grafiken müssen gleich lizenziert werden |
 | Podcasts/Videos (Bereich 6) | Rechte der Anbieter | ✅ unkritisch, solange nur verlinkt wird. Nie herunterladen oder einbetten |
