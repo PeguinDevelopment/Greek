@@ -1,0 +1,106 @@
+// Fachliches Datenmodell der App. Reine Typen, keine Abhängigkeiten.
+// Inhalte (src/content) und Logik (src/domain) bauen darauf auf.
+
+export type Gender = 'm' | 'f' | 'n';
+export type PartOfSpeech =
+  | 'noun' | 'verb' | 'adj' | 'adv' | 'pron' | 'art' | 'prep' | 'conj' | 'part' | 'num' | 'interj' | 'phrase';
+
+/** Ein Wort (Grundform). `rank` = Lernreihenfolge nach Häufigkeit (1 = zuerst). */
+export interface Word {
+  id: string;
+  gr: string;
+  de: string;
+  pos: PartOfSpeech;
+  rank: number;
+  gender?: Gender;
+  /** Wörter derselben Gruppe stören sich beim Lernen gegenseitig und kommen nie am selben Tag neu. */
+  group?: string;
+  /** Teil des Familien-Pakets */
+  family?: boolean;
+  /** z. B. { 'Akkusativ': 'τον καφέ', 'Mehrzahl': 'οι καφέδες' } */
+  forms?: Record<string, string>;
+  /** Verben: andauernde und einmalige Form (Aspekt) */
+  stems?: { ongoing: string; once?: string };
+  note?: string;
+}
+
+/** Ein Satz. `lemmas[i]` ist die Wort-ID zum i-ten Wort im Satz (siehe tokenize). */
+export interface Sentence {
+  id: string;
+  gr: string;
+  de: string;
+  lemmas: string[];
+  /** Satzmelodie für „Nachsprechen“ */
+  intonation?: 'statement' | 'question' | 'exclamation';
+}
+
+export type AreaId = 'alphabet' | 'words' | 'grammar' | 'sounds' | 'shadowing' | 'listening' | 'family';
+
+export type Prerequisite =
+  | { kind: 'lesson'; id: string }
+  | { kind: 'wordStage'; stage: number };
+
+/** Gemeinsame Kopfdaten aller Lektionen, die in einer Übersicht erscheinen. */
+export interface LessonMeta {
+  id: string;
+  area: AreaId;
+  title: string;
+  subtitle?: string;
+  prereqs: Prerequisite[];
+  /** Vertiefung: optional, steht am Ende der Übersicht */
+  optional?: boolean;
+  /** Grammatik: wird empfohlen, sobald so viele Wörter gelernt sind */
+  recommendAtWords?: number;
+}
+
+// ───────────── Lernstand ─────────────
+
+export type ItemKind = 'word' | 'letter' | 'grammar';
+/** `${kind}:${id}` */
+export type ItemId = `${ItemKind}:${string}`;
+export const itemId = (kind: ItemKind, id: string): ItemId => `${kind}:${id}`;
+export const parseItemId = (iid: ItemId): { kind: ItemKind; id: string } => {
+  const i = iid.indexOf(':');
+  return { kind: iid.slice(0, i) as ItemKind, id: iid.slice(i + 1) };
+};
+
+/** Gedächtnis-Zustand eines Lernobjekts (serialisierbar). */
+export interface MemoryCard {
+  due: string; // ISO
+  stability: number;
+  difficulty: number;
+  scheduledDays: number;
+  learningSteps: number;
+  reps: number;
+  lapses: number;
+  state: number; // 0 neu, 1 lernen, 2 wiederholen, 3 neu lernen
+  lastReview?: string; // ISO
+}
+
+export interface ItemProgress {
+  card: MemoryCard;
+  introducedAt: string;
+  /** per „Kenn ich schon“ oder Test übersprungen */
+  skipped?: boolean;
+}
+
+export interface LessonProgress {
+  completedAt: string;
+  via: 'lesson' | 'test';
+}
+
+export interface DayLog {
+  day: string; // YYYY-MM-DD
+  answers: number;
+  correct: number;
+  newWords: number;
+  seconds: number;
+}
+
+export interface LearnerState {
+  items: Partial<Record<ItemId, ItemProgress>>;
+  lessons: Record<string, LessonProgress>;
+  history: DayLog[];
+}
+
+export type Grade = 'again' | 'hard' | 'good' | 'easy';
