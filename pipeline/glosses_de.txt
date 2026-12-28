@@ -1,0 +1,575 @@
+# Deutsche Bedeutungen für die Wörter aus der Pipeline (build.py export).
+# Format: Schlüssel :: Deutsch :: Gruppe :: Hinweis :: Wortart (Gruppe, Hinweis, Wortart optional)
+# Schlüssel wie in build/candidates.tsv. Wörter ohne Zeile hier kommen nicht in die App.
+# Gruppen: Wörter derselben Gruppe kommen nie am selben Tag neu (leicht zu verwechseln).
+
+# ── kurze Pronomen und Artikel-Doppelgänger ──
+την#pron :: sie (Akk.) :: pron-kurz :: Vor dem Verb: „την ξέρω“ = ich kenne sie
+τα#pron :: sie (Mehrzahl, Dinge) :: pron-kurz :: „τα θέλω“ = ich will sie
+του#pron :: ihm, sein :: pron-kurz :: „το σπίτι του“ = sein Haus; „του μιλάω“ = ich rede mit ihm
+της#pron :: ihr (Dat.), ihr (Besitz) :: pron-kurz :: „το σπίτι της“ = ihr Haus
+τους#pron :: sie (Akk. Mz.), ihnen, ihr (Besitz Mz.) :: pron-kurz
+τις#pron :: sie (Akk. Mz., weiblich) :: pron-kurz
+σας|pron :: euch, euer; Ihnen :: pron-kurz :: Auch höfliche Anrede
+μας|pron :: uns, unser :: pron-kurz
+εμένα|pron :: mich, mir (betont) :: pron-betont :: „για μένα“ = für mich
+εσένα|pron :: dich, dir (betont) :: pron-betont
+εμείς|pron :: wir
+εσείς|pron :: ihr; Sie
+εμάς|pron :: uns (betont) :: pron-betont
+αυτού|pron :: sein (betont, von ihm)
+εαυτός|pron :: selbst, sich :: :: „τον εαυτό μου“ = mich selbst
+
+# ── Präpositionen, Bindewörter, kleine Wörter ──
+με|prep :: mit
+για|prep :: für, über
+από|prep :: von, aus, seit
+ότι|conj :: dass :: dass
+πως|conj :: dass :: dass :: Umgangssprachlich wie ότι; πώς mit Akzent = wie
+αν|conj :: wenn, ob
+μη|part :: nicht (bei να, Verbot) :: :: „μην πας“ = geh nicht
+γιατί|conj :: weil
+όταν|conj :: wenn, als (zeitlich)
+ή|conj :: oder
+σαν|prep :: wie, als ob
+όπως|prep :: wie, so wie
+μετά|prep :: nach, danach
+πριν|conj :: bevor, vor
+μέχρι|prep :: bis
+χωρίς|prep :: ohne
+προς|prep :: zu, nach, in Richtung
+κατά|prep :: gegen, während, um
+μεταξύ|prep :: zwischen
+παρά|prep :: trotz; vor (Uhrzeit) :: :: „δέκα παρά πέντε“ = fünf vor zehn
+εξαιτίας|prep :: wegen
+λόγω|prep :: wegen, aufgrund
+ως|prep :: bis, als
+επειδή|conj :: weil (da)
+ούτε|conj :: auch nicht, weder … noch
+όμως|conj :: aber, jedoch
+μα|conj :: aber
+μόλις|conj :: sobald; gerade erst
+ενώ|conj :: während, obwohl
+καθώς|conj :: während, als
+ας|part :: lass(t) uns, soll :: :: „ας πάμε“ = lass uns gehen
+πάρα|part :: sehr, zu :: :: „πάρα πολύ“ = sehr viel
+δε|conj :: aber, hingegen
+όπου|adv :: wo (auch immer)
+
+# ── Pronomen und Mengen ──
+που|pron :: der, die, das (Relativ) :: :: Ohne Akzent: „ο φίλος που ξέρω“; mit Akzent πού = wo
+κάτι|pron :: etwas
+κάποιος|pron :: jemand, irgendein
+κανένας|pron :: niemand, kein; jemand (in Fragen)
+ποιος|pron :: wer, welcher :: fragewort
+τίποτα|pron :: nichts; etwas (in Fragen)
+όλος|adj :: ganz, alle
+όλα|pron :: alles
+άλλος|pron :: anderer
+δικός|pron :: eigen :: :: „δικό μου“ = meins
+πολύς|adj :: viel
+τόσος|pron :: so viel, so groß
+τέτοιος|pron :: solch
+όσος|pron :: so viel wie
+πόσος|pron :: wie viel :: fragewort
+όποιος|pron :: wer auch immer
+εκείνος|pron :: jener, der dort
+εκείνο|pron :: das dort
+μερικός|adj :: einige
+ίδιος|adj :: selbst, gleich :: :: „ο ίδιος“ = derselbe
+λίγος|adj :: wenig
+αρκετός|adj :: genug, ziemlich viel
+
+# ── Zahlen ──
+δύο|num :: zwei :: zahl
+τρία|num :: drei :: zahl
+τέσσερα|num :: vier :: zahl
+πέντε|num :: fünf :: zahl
+έξι|num :: sechs :: zahl
+επτά|num :: sieben :: zahl :: Gesprochen meist εφτά
+δέκα|num :: zehn :: zahl
+πρώτος|adj :: erster
+δεύτερος|adj :: zweiter
+τρίτος|adj :: dritter
+
+# ── Ausrufe ──
+ορίστε|interj :: bitte schön, hier; wie bitte? :: :: Beim Überreichen; am Telefon: ja, bitte?
+καληνύχτα|interj :: gute Nacht :: gruss
+άντε|interj :: los!, komm schon!
+εντάξει|adv :: in Ordnung, okay
+
+# ── Adverbien ──
+έτσι|adv :: so
+μόνο|adv :: nur
+μαζί|adv :: zusammen, mit
+τόσο|adv :: so (sehr)
+απλά|adv :: einfach
+μέσα|adv :: drinnen, in :: ort
+έξω|adv :: draußen, hinaus :: ort
+πάνω|adv :: oben, auf :: ort2
+κάτω|adv :: unten :: ort2
+πίσω|adv :: hinten, zurück :: ort3
+μπροστά|adv :: vorne, vor :: ort3
+δίπλα|adv :: daneben, neben
+κοντά|adv :: nahe, in der Nähe :: ferne
+μακριά|adv :: weit weg :: ferne
+γύρω|adv :: um … herum
+παντού|adv :: überall
+πουθενά|adv :: nirgends; irgendwo (in Fragen)
+πέρα|adv :: drüben, jenseits
+εμπρός|adv :: vorwärts; hallo (am Telefon)
+τότε|adv :: dann, damals
+ίσως|adv :: vielleicht
+πιο|adv :: mehr (Vergleich) :: :: „πιο μεγάλος“ = größer
+πάντα|adv :: immer :: haeufig
+συχνά|adv :: oft :: haeufig
+συνήθως|adv :: normalerweise :: haeufig
+αλήθεια|adv :: wirklich?, übrigens
+άλλο|adv :: nicht mehr :: :: „δεν θέλω άλλο“ = ich will nicht mehr
+πάλι|adv :: wieder :: wieder
+ξανά|adv :: noch einmal :: wieder
+όλο|adv :: ständig
+σωστά|adv :: richtig
+ωραία|adv :: schön, prima
+ακριβώς|adv :: genau
+φυσικά|adv :: natürlich
+γρήγορα|adv :: schnell :: tempo
+αργά|adv :: langsam; spät :: tempo
+σίγουρα|adv :: sicher, bestimmt
+αρκετά|adv :: genug, ziemlich
+ήδη|adv :: schon, bereits
+απόψε|adv :: heute Abend :: zeit
+χθες|adv :: gestern :: zeit
+αμέσως|adv :: sofort
+πια|adv :: nicht mehr (mit δεν) :: :: „δεν μένει πια εδώ“ = er wohnt nicht mehr hier
+επίσης|adv :: auch, ebenfalls
+καθόλου|adv :: gar nicht, überhaupt
+πρώτα|adv :: zuerst
+τελευταία|adv :: in letzter Zeit
+σύντομα|adv :: bald
+αργότερα|adv :: später
+σχεδόν|adv :: fast
+άσχημα|adv :: schlecht
+τελικά|adv :: schließlich, am Ende
+παλιά|adv :: früher
+νωρίς|adv :: früh
+ξαφνικά|adv :: plötzlich
+επιτέλους|adv :: endlich
+προφανώς|adv :: offensichtlich
+όντως|adv :: tatsächlich
+εκτός|adv :: außer :: :: „εκτός από“ = außer
+εναντίον|adv :: gegen
+πόσο|adv :: wie viel, wie sehr :: fragewort
+
+# ── Verben ──
+πρέπει|verb :: man muss, müssen :: :: Unpersönlich: „πρέπει να φύγω“ = ich muss gehen
+παίρνω|verb :: nehmen; anrufen :: :: „σε παίρνω τηλέφωνο“ = ich rufe dich an
+βρίσκω|verb :: finden
+γίνομαι|verb :: werden; passieren :: :: „τι γίνεται;“ = was ist los?
+νομίζω|verb :: glauben, meinen :: denken
+υπάρχω|verb :: existieren; es gibt :: :: „υπάρχει“ = es gibt
+φεύγω|verb :: weggehen, abfahren
+δίνω|verb :: geben
+ακούω|verb :: hören
+χρειάζομαι|verb :: brauchen
+αφήνω|verb :: lassen, verlassen
+πιστεύω|verb :: glauben :: denken
+περιμένω|verb :: warten, erwarten
+καταλαβαίνω|verb :: verstehen
+κοιτάω|verb :: schauen, ansehen :: schauen
+κοιτάζω|verb :: schauen, ansehen :: schauen
+σκοτώνω|verb :: töten
+μένω|verb :: wohnen, bleiben
+σκέφτομαι|verb :: denken, nachdenken :: denken
+σταματάω|verb :: aufhören, anhalten
+βάζω|verb :: stellen, legen, tun
+περνάω|verb :: vorbeigehen, verbringen :: :: „περάσαμε ωραία“ = wir hatten es schön
+συμβαίνει|verb :: es passiert :: :: „τι συμβαίνει;“ = was ist los?
+φέρνω|verb :: bringen
+προσπαθώ|verb :: versuchen
+βοηθάω|verb :: helfen
+φαίνομαι|verb :: scheinen, aussehen :: :: „φαίνεται“ = es scheint
+μαθαίνω|verb :: lernen, erfahren
+πεθαίνω|verb :: sterben
+χάνω|verb :: verlieren, verpassen
+γνωρίζω|verb :: kennen, kennenlernen
+εννοώ|verb :: meinen
+βγαίνω|verb :: hinausgehen, ausgehen :: rein-raus
+μπαίνω|verb :: hineingehen :: rein-raus
+κρατάω|verb :: halten
+τελειώνω|verb :: beenden, fertig werden
+θυμάμαι|verb :: sich erinnern
+δουλεύω|verb :: arbeiten
+βγάζω|verb :: herausnehmen, ausziehen
+γυρνάω|verb :: zurückkommen, sich drehen
+παίζω|verb :: spielen
+νιώθω|verb :: fühlen :: fuehlen
+αισθάνομαι|verb :: sich fühlen :: fuehlen
+λυπάμαι|verb :: es tut mir leid; bedauern
+δείχνω|verb :: zeigen
+πιάνω|verb :: fangen, greifen
+ψάχνω|verb :: suchen
+ζητάω|verb :: bitten um, verlangen
+ζω|verb :: leben
+κάθομαι|verb :: sitzen, sich setzen
+αρχίζω|verb :: anfangen :: anfangen
+ξεκινάω|verb :: losgehen, anfangen :: anfangen
+στέλνω|verb :: schicken
+αλλάζω|verb :: ändern, wechseln
+ρωτάω|verb :: fragen :: fragen
+απαντάω|verb :: antworten :: fragen
+ξεχνάω|verb :: vergessen
+ανησυχώ|verb :: sich Sorgen machen
+φτάνω|verb :: ankommen; reichen :: :: „φτάνει!“ = genug!
+φοβάμαι|verb :: Angst haben
+προσέχω|verb :: aufpassen
+χρησιμοποιώ|verb :: benutzen
+επιστρέφω|verb :: zurückkehren, zurückgeben
+σημαίνω|verb :: bedeuten
+χαίρομαι|verb :: sich freuen :: :: „χαίρω πολύ“ = freut mich
+φτιάχνω|verb :: machen, reparieren
+τρέχω|verb :: rennen
+χτυπάω|verb :: schlagen, klopfen, klingeln
+ελπίζω|verb :: hoffen
+πέφτω|verb :: fallen
+συγχωρώ|verb :: verzeihen :: :: „συγχωρέστε με“ = entschuldigen Sie
+πειράζω|verb :: stören, ärgern :: :: „δεν πειράζει“ = macht nichts
+καλώ|verb :: rufen, einladen
+πρόκειται|verb :: es geht um; werden (Zukunft) :: :: „πρόκειται να“ = im Begriff sein zu
+πληρώνω|verb :: bezahlen
+κοιμάμαι|verb :: schlafen
+κλείνω|verb :: schließen :: auf-zu
+ανοίγω|verb :: öffnen :: auf-zu
+σώζω|verb :: retten
+πετάω|verb :: fliegen; werfen
+κερδίζω|verb :: gewinnen, verdienen
+μοιάζω|verb :: ähneln
+νοιάζομαι|verb :: sich kümmern :: :: „δεν με νοιάζει“ = ist mir egal
+διαβάζω|verb :: lesen; lernen (für die Schule)
+παντρεύω|verb :: verheiraten; heiraten (παντρεύομαι)
+λείπω|verb :: fehlen, weg sein :: :: „μου λείπεις“ = du fehlst mir
+συναντάω|verb :: treffen
+σηκώνω|verb :: heben; aufstehen (σηκώνομαι)
+αγοράζω|verb :: kaufen :: kaufen
+πουλάω|verb :: verkaufen :: kaufen
+οδηγώ|verb :: fahren (Auto), führen
+κλέβω|verb :: stehlen
+υπόσχομαι|verb :: versprechen
+κρύβω|verb :: verstecken
+κόβω|verb :: schneiden
+τηλεφωνώ|verb :: anrufen
+αξίζω|verb :: wert sein :: :: „αξίζει“ = es lohnt sich
+φοράω|verb :: tragen (Kleidung), anziehen
+αποφασίζω|verb :: entscheiden
+σκάω|verb :: platzen
+παθαίνω|verb :: erleiden, passieren (Schlechtes) :: :: „τι έπαθες;“ = was ist dir passiert?
+αποδεικνύω|verb :: beweisen
+επιτρέπω|verb :: erlauben
+λαμβάνω|verb :: erhalten
+ξυπνάω|verb :: aufwachen, wecken
+στέκομαι|verb :: stehen
+τραβάω|verb :: ziehen
+σπάω|verb :: brechen, kaputt machen
+μισώ|verb :: hassen
+συμφωνώ|verb :: zustimmen, einverstanden sein
+εξηγώ|verb :: erklären
+εμπιστεύομαι|verb :: vertrauen
+ενδιαφέρω|verb :: interessieren :: :: „με ενδιαφέρει“ = es interessiert mich
+παρατάω|verb :: aufgeben, verlassen
+φταίω|verb :: schuld sein
+συζητάω|verb :: besprechen, diskutieren
+μετράω|verb :: zählen
+αργώ|verb :: sich verspäten
+ανήκω|verb :: gehören
+αναρωτιέμαι|verb :: sich fragen
+μαζεύω|verb :: sammeln, aufräumen
+προχωράω|verb :: weitergehen, vorankommen
+καίω|verb :: brennen, verbrennen
+λατρεύω|verb :: lieben, vergöttern
+καθαρίζω|verb :: putzen, sauber machen
+διαλέγω|verb :: auswählen
+προτιμάω|verb :: lieber mögen, vorziehen
+αντέχω|verb :: aushalten
+γεννάω|verb :: gebären; geboren werden (γεννιέμαι)
+ξαναβλέπω|verb :: wiedersehen
+δημιουργώ|verb :: erschaffen
+πλησιάζω|verb :: sich nähern
+ανεβαίνω|verb :: hinaufgehen, einsteigen
+καταλήγω|verb :: enden, landen
+τρελαίνω|verb :: verrückt machen
+περπατάω|verb :: spazieren, gehen
+χωρίζω|verb :: trennen, sich trennen
+κλαίω|verb :: weinen :: lachen
+γελάω|verb :: lachen :: lachen
+πετυχαίνω|verb :: schaffen, gelingen
+χορεύω|verb :: tanzen
+ενοχλώ|verb :: stören
+χαλάω|verb :: kaputt machen, verderben
+αφορά|verb :: betreffen :: :: „δεν σε αφορά“ = das geht dich nichts an
+κολλάω|verb :: kleben, hängen bleiben
+εκτιμώ|verb :: schätzen
+ονομάζω|verb :: nennen :: :: „ονομάζομαι“ = ich heiße
+μυρίζω|verb :: riechen
+μπλέκω|verb :: verwickeln
+μοιράζω|verb :: teilen, verteilen
+εξετάζω|verb :: untersuchen
+ταιριάζω|verb :: passen
+παραμένω|verb :: bleiben
+πεινάω|verb :: Hunger haben
+τραγουδάω|verb :: singen
+θυμώνω|verb :: wütend werden
+προτείνω|verb :: vorschlagen
+λύνω|verb :: lösen
+πληγώνω|verb :: verletzen
+παραδέχομαι|verb :: zugeben
+σκοπεύω|verb :: vorhaben
+διώχνω|verb :: wegjagen
+εγκαταλείπω|verb :: verlassen, aufgeben
+μαντεύω|verb :: raten
+ερωτεύομαι|verb :: sich verlieben
+βαριέμαι|verb :: sich langweilen; keine Lust haben :: :: „βαριέμαι“ = ich hab keine Lust
+χαρούμενος|verb :: fröhlich :: :: :: adj
+
+# ── Adjektive ──
+καλός|adj :: gut :: gut-schlecht
+κακός|adj :: schlecht, böse :: gut-schlecht
+καλύτερος|adj :: besser
+χειρότερος|adj :: schlechter
+μεγάλος|adj :: groß; alt :: gross-klein
+μικρός|adj :: klein; jung :: gross-klein
+νέος|adj :: jung, neu
+μόνος|adj :: allein
+σίγουρος|adj :: sicher
+έτοιμος|adj :: fertig, bereit
+όμορφος|adj :: schön
+σοβαρός|adj :: ernst
+δύσκολος|adj :: schwierig :: leicht-schwer
+εύκολος|adj :: leicht, einfach :: leicht-schwer
+επόμενος|adj :: nächster
+γλυκός|adj :: süß
+σημαντικός|adj :: wichtig
+τρελός|adj :: verrückt
+νεκρός|adj :: tot
+μισός|adj :: halb
+σωστός|adj :: richtig
+τελευταίος|adj :: letzter
+ηλίθιος|adj :: dumm
+ασφαλής|adj :: sicher (geschützt)
+μαύρος|adj :: schwarz :: farbe
+λευκός|adj :: weiß :: farbe
+κόκκινος|adj :: rot :: farbe
+παλιός|adj :: alt (Dinge) :: alt-neu
+καινούργιος|adj :: neu :: alt-neu
+καινούριος|adj :: neu :: alt-neu
+ελεύθερος|adj :: frei
+δυνατός|adj :: stark, laut; möglich
+έξυπνος|adj :: klug
+άδειος|adj :: leer
+τυχερός|adj :: glücklich (Glück habend)
+ενδιαφέρων|adj :: interessant
+καθαρός|adj :: sauber
+τέλειος|adj :: perfekt
+ολόκληρος|adj :: ganz
+ευτυχισμένος|adj :: glücklich
+παράξενος|adj :: seltsam
+επικίνδυνος|adj :: gefährlich
+κοινός|adj :: gemeinsam
+ήσυχος|adj :: ruhig
+άρρωστος|adj :: krank
+υπεύθυνος|adj :: verantwortlich
+ευγενικός|adj :: höflich, nett
+περήφανος|adj :: stolz
+πρώην|adj :: ehemalig, Ex-
+
+# ── Nomen ──
+κύριος|noun :: Herr :: anrede
+κυρία|noun :: Frau, Dame :: anrede
+χρόνος|noun :: Zeit; Jahr :: zeitnomen :: „του χρόνου“ = nächstes Jahr; Mehrzahl χρόνια
+παιδί|noun :: Kind :: :: „παιδιά!“ = Leute!
+πράγμα|noun :: Ding, Sache
+φορά|noun :: Mal :: :: „μια φορά“ = einmal
+άνθρωπος|noun :: Mensch
+δουλειά|noun :: Arbeit
+ζωή|noun :: Leben
+ώρα|noun :: Stunde, Uhrzeit :: zeitnomen :: „τι ώρα είναι;“ = wie spät ist es?
+θεός|noun :: Gott :: :: „Θεέ μου!“ = mein Gott!
+συγγνώμη|noun :: Entschuldigung :: :: „συγγνώμη“ = Entschuldigung!
+γυναίκα|noun :: Frau; Ehefrau :: mann-frau
+άντρας|noun :: Mann; Ehemann :: mann-frau
+άνδρας|noun :: Mann (förmlich) :: mann-frau
+ημέρα|noun :: Tag (förmlich) :: :: Im Alltag meist μέρα
+πατέρας|noun :: Vater :: eltern
+μητέρα|noun :: Mutter :: eltern
+μάνα|noun :: Mama, Mutter :: :: Herzlich-umgangssprachlich
+γονέας|noun :: Elternteil :: :: Mehrzahl οι γονείς = die Eltern
+γιος|noun :: Sohn :: kinder
+κόρη|noun :: Tochter :: kinder
+αδελφός|noun :: Bruder :: geschwister :: Gesprochen meist αδερφός
+αδελφή|noun :: Schwester :: geschwister :: Gesprochen meist αδερφή
+θεία|noun :: Tante :: onkel-tante
+θείος|noun :: Onkel :: onkel-tante
+κορίτσι|noun :: Mädchen :: junge-maedchen
+αγόρι|noun :: Junge; Freund (Partner) :: junge-maedchen
+μωρό|noun :: Baby; Schatz
+κοπέλα|noun :: junge Frau; Freundin (Partnerin)
+μέρος|noun :: Ort; Teil
+κόσμος|noun :: Welt; Leute :: :: „έχει κόσμο“ = es ist viel los
+λεπτό|noun :: Minute :: zeitnomen
+πρόβλημα|noun :: Problem
+στιγμή|noun :: Moment :: :: „μια στιγμή“ = einen Moment
+τρόπος|noun :: Art und Weise
+τύπος|noun :: Typ
+λάθος|noun :: Fehler :: :: „λάθος“ auch: falsch
+χέρι|noun :: Hand, Arm :: koerper
+πόδι|noun :: Fuß, Bein :: koerper
+μάτι|noun :: Auge :: koerper
+κεφάλι|noun :: Kopf :: koerper
+στόμα|noun :: Mund :: koerper
+καρδιά|noun :: Herz
+αίμα|noun :: Blut
+καιρός|noun :: Wetter; Zeit :: :: „πολύ καιρό“ = lange Zeit
+λόγος|noun :: Grund; Wort :: :: „για ποιο λόγο;“ = aus welchem Grund?
+ιδέα|noun :: Idee
+όνομα|noun :: Name
+λεφτά|noun :: Geld :: geld
+χρήμα|noun :: Geld (förmlich) :: geld
+δρόμος|noun :: Straße, Weg
+θέση|noun :: Platz, Stelle
+πόλη|noun :: Stadt
+αγάπη|noun :: Liebe; Schatz
+χαρά|noun :: Freude :: :: „γεια χαρά“ = hallo, tschüss
+γιατρός|noun :: Arzt, Ärztin
+ιστορία|noun :: Geschichte
+τέλος|noun :: Ende
+θέμα|noun :: Thema, Sache :: :: „κανένα θέμα“ = kein Problem
+δίκιο|noun :: Recht :: :: „έχεις δίκιο“ = du hast recht
+ομάδα|noun :: Gruppe, Mannschaft
+μήνας|noun :: Monat :: zeitnomen2
+εβδομάδα|noun :: Woche :: zeitnomen2
+πόρτα|noun :: Tür
+βοήθεια|noun :: Hilfe
+αστυνομία|noun :: Polizei
+νύχτα|noun :: Nacht :: tageszeit
+πρωί|noun :: Morgen (Tageszeit) :: tageszeit
+βράδυ|noun :: Abend :: tageszeit
+απόγευμα|noun :: Nachmittag :: tageszeit
+δωμάτιο|noun :: Zimmer
+γραφείο|noun :: Büro; Schreibtisch
+αμάξι|noun :: Auto :: auto :: Umgangssprachlich
+αυτοκίνητο|noun :: Auto :: auto
+ψέμα|noun :: Lüge
+ευκαιρία|noun :: Gelegenheit
+υπόθεση|noun :: Sache, Fall
+θάνατος|noun :: Tod
+παιχνίδι|noun :: Spiel, Spielzeug
+ερώτηση|noun :: Frage :: frage-antwort
+απάντηση|noun :: Antwort :: frage-antwort
+είδος|noun :: Art, Sorte
+τηλέφωνο|noun :: Telefon
+σχέδιο|noun :: Plan
+μυαλό|noun :: Verstand, Kopf
+δύναμη|noun :: Kraft
+σχολείο|noun :: Schule
+φωτογραφία|noun :: Foto
+σκύλος|noun :: Hund :: tier
+γάτα|noun :: Katze :: tier
+άλογο|noun :: Pferd
+ζώο|noun :: Tier
+πουλί|noun :: Vogel
+βασιλιάς|noun :: König
+βιβλίο|noun :: Buch
+πόλεμος|noun :: Krieg
+αρχή|noun :: Anfang
+άτομο|noun :: Person
+φυλακή|noun :: Gefängnis
+ασφάλεια|noun :: Sicherheit; Versicherung
+γάμος|noun :: Hochzeit, Ehe
+κατάσταση|noun :: Lage, Zustand
+ταινία|noun :: Film
+επιλογή|noun :: Wahl
+λέξη|noun :: Wort
+σημασία|noun :: Bedeutung :: :: „δεν έχει σημασία“ = egal
+πλάκα|noun :: Spaß :: :: „κάνεις πλάκα;“ = machst du Witze?
+γη|noun :: Erde
+χάρη|noun :: Gefallen :: :: „κάνε μου μια χάρη“ = tu mir einen Gefallen
+χώρα|noun :: Land
+στοιχείο|noun :: Element, Angabe
+κομμάτι|noun :: Stück
+μήνυμα|noun :: Nachricht
+ποτό|noun :: Getränk
+πρόσωπο|noun :: Gesicht; Person
+φως|noun :: Licht
+περίπτωση|noun :: Fall :: :: „σε κάθε περίπτωση“ = auf jeden Fall
+τύχη|noun :: Glück (Zufall) :: :: „καλή τύχη!“ = viel Glück!
+νοσοκομείο|noun :: Krankenhaus
+ραντεβού|noun :: Termin, Verabredung
+πάρτι|noun :: Party
+κρεβάτι|noun :: Bett
+κλειδί|noun :: Schlüssel
+πελάτης|noun :: Kunde
+σειρά|noun :: Reihe; Serie :: :: „είναι η σειρά σου“ = du bist dran
+τιμή|noun :: Preis; Ehre
+δώρο|noun :: Geschenk
+ταξίδι|noun :: Reise :: :: „καλό ταξίδι!“ = gute Reise!
+ρούχο|noun :: Kleidungsstück :: :: Mehrzahl ρούχα = Kleidung
+όνειρο|noun :: Traum
+πλοίο|noun :: Schiff
+ανάγκη|noun :: Bedürfnis :: :: „έχω ανάγκη“ = ich brauche
+προσοχή|noun :: Aufmerksamkeit; Achtung!
+μαλλί|noun :: Haar :: :: Meist Mehrzahl: τα μαλλιά
+αέρας|noun :: Luft; Wind
+γράμμα|noun :: Brief; Buchstabe
+ξενοδοχείο|noun :: Hotel
+φωνή|noun :: Stimme
+δικαίωμα|noun :: Recht (Anspruch)
+μηχανή|noun :: Maschine; Motorrad
+χαρτί|noun :: Papier
+μάθημα|noun :: Unterricht, Lektion
+ύπνος|noun :: Schlaf
+ατύχημα|noun :: Unfall
+κανόνας|noun :: Regel
+ψυχή|noun :: Seele
+κίνδυνος|noun :: Gefahr
+άκρη|noun :: Rand, Ende
+σκηνή|noun :: Szene; Zelt
+επαφή|noun :: Kontakt
+αεροπλάνο|noun :: Flugzeug
+καθηγητής|noun :: Lehrer, Professor
+νόημα|noun :: Sinn :: :: „δεν έχει νόημα“ = es hat keinen Sinn
+πόνος|noun :: Schmerz
+σκοπός|noun :: Ziel, Zweck
+χορός|noun :: Tanz
+σκέψη|noun :: Gedanke
+τραπέζι|noun :: Tisch
+έτος|noun :: Jahr (förmlich)
+λογαριασμός|noun :: Rechnung; Konto :: :: „τον λογαριασμό, παρακαλώ“ = die Rechnung, bitte
+μαγαζί|noun :: Laden, Geschäft
+κάρτα|noun :: Karte
+έκπληξη|noun :: Überraschung
+μπάνιο|noun :: Bad; Baden :: :: „πάμε για μπάνιο“ = gehen wir schwimmen
+τηλεόραση|noun :: Fernseher, Fernsehen
+αποτέλεσμα|noun :: Ergebnis
+παράθυρο|noun :: Fenster
+τάξη|noun :: Klasse; Ordnung
+παρέα|noun :: Gesellschaft, Freundeskreis :: :: „κάνουμε παρέα“ = wir sind befreundet
+ήλιος|noun :: Sonne
+τράπεζα|noun :: Bank
+ηλικία|noun :: Alter
+εκκλησία|noun :: Kirche
+δέντρο|noun :: Baum
+τρένο|noun :: Zug
+τοίχος|noun :: Wand
+βόλτα|noun :: Spaziergang :: :: „πάμε βόλτα“ = gehen wir spazieren
+παπούτσι|noun :: Schuh
+εικόνα|noun :: Bild
+θάλασσα|noun :: Meer
+υπολογιστής|noun :: Computer
+εφημερίδα|noun :: Zeitung
+μπύρα|noun :: Bier
+σταθμός|noun :: Bahnhof, Station
+δάσκαλος|noun :: Lehrer
+δάσος|noun :: Wald
+έργο|noun :: Werk; Film
+κρασί|noun :: Wein :: :: Im Norden gern mit τσίπουρο als Alternative
+ήρωας|noun :: Held
+υγεία|noun :: Gesundheit :: :: „στην υγειά μας!“ = auf unser Wohl!

@@ -1,7 +1,7 @@
 import type { Word } from '../domain/model';
 
 // Starter-Wortschatz: die häufigsten Wörter der gesprochenen Sprache, in Lernreihenfolge.
-// `rank` richtet sich nach Häufigkeit (SUBTLEX-GR), leicht angepasst, damit jedes Wort in einem
+// `rank` richtet sich nach Häufigkeit (Untertitel, OpenSubtitles), leicht angepasst, damit jedes Wort in einem
 // Satz aus schon bekannten Wörtern eingeführt werden kann (i+1).
 // Gruppen: Wörter, die sich ähneln oder leicht verwechselt werden, kommen nie am selben Tag neu.
 

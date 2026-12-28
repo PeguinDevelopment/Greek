@@ -3,12 +3,24 @@ import type { AreaId, LessonMeta, Sentence, Word } from '../domain/model';
 import { alphabetLessons, letters } from './alphabet';
 import { grammarLessons } from './grammar';
 import { familySituations, familyTasks, media, shadowLessons } from './practice';
-import { sentences } from './sentences';
+import generatedSentences from './generated/sentences.json';
+import generatedWords from './generated/words.json';
+import { sentences as starterSentences } from './sentences';
 import { soundSets } from './sounds';
-import { words } from './words';
+import { words as starterWords } from './words';
 import type { Letter } from './types';
 
 export * from './types';
+
+// Starter-Inhalt (von Hand) plus Inhalt aus der Pipeline (pipeline/build.py, Tatoeba + Wiktionary).
+// Die Pipeline-Wörter kommen nach den Starter-Wörtern, in i+1-Reihenfolge.
+type GeneratedWord = Omit<Word, 'rank'> & { order: number };
+const words: Word[] = [
+  ...starterWords,
+  ...(generatedWords as GeneratedWord[]).map(({ order, ...w }) => ({ ...w, rank: starterWords.length + order + 1 })),
+];
+const sentences: Sentence[] = [...starterSentences, ...(generatedSentences as Sentence[])];
+
 export { alphabetLessons, letters, grammarLessons, familySituations, familyTasks, media, shadowLessons, sentences, soundSets, words };
 
 /** Wörter pro Wortstufe (im Konzept 100; im Starter-Inhalt kleiner, damit Stufen erreichbar sind) */
