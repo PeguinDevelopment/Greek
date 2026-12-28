@@ -30,7 +30,7 @@ Der Schwerpunkt liegt auf den Bereichen 1–5. Bereich 6 ist eine Ergänzung, Be
 - **Gestaltung:** Design-Variante 1 („Klar“): hell, ruhig, Indigo als Akzent. Es gibt keine Herzen, keine Streaks und keine Ligen. Die Demo-Bilder liegen in `screenshots/v1/`.
 
 ### Der Pinguin (Begleiter)
-- **Aussehen:** ein klassischer nachtblauer Pinguin mit weißem Gesicht, rosa Bäckchen und orangem Schnabel. Der Stil ist an die Tiere aus dem Feenwald-Projekt angelehnt. Vorlage: `screenshots/pinguin/`, Version 1. Der Name ist noch offen, der Platzhalter heißt „Pipo“.
+- **Aussehen:** ein klassischer nachtblauer Pinguin mit weißem Gesicht, rosa Bäckchen und orangem Schnabel. Der Stil ist an die Tiere aus dem Feenwald-Projekt angelehnt. Vorlage: `screenshots/pinguin/`, Version 1. Er heißt **Koukos**.
 - **Wo er auftaucht:**
   - Er stellt beim ersten Start die App vor.
   - Er begrüßt auf der Startseite.
@@ -199,6 +199,21 @@ Nach einer Pause:
 - **Fortschritt** wird lokal auf dem Handy gespeichert. **Export und Import als Datei** sind jederzeit möglich, z. B. ins Handy-Dateisystem oder in die Cloud. Bei längerer Zeit ohne Backup erinnert die App daran.
 - **Bausteine:** Vite + TypeScript + Svelte · `ts-fsrs` (Wiederholungsplaner) · IndexedDB (Speicher) · Web Audio (Aufnahme, Satzmelodie) · Spracherkennung des Browsers (optional, Chrome/Android).
 - **Inhalte** werden einmalig am PC mit Python-Skripten vorbereitet: Frequenzliste → Grundformen → Satzauswahl → Audio. Das Ergebnis liegt als Dateien in der App.
+
+### Aufbau des Codes
+| Ordner | Inhalt |
+|---|---|
+| `src/domain` | Lernlogik ohne Abhängigkeit zur Oberfläche: Datenmodell, Wiederholungsplaner, Tagesplanung, Auswertung, Voraussetzungen, Statistik, Satzmelodie |
+| `src/content` | Lerninhalte als typisierte Daten (Alphabet, Wörter, Sätze, Grammatik, Laute, Nachsprechen, Zuhören, Familie) |
+| `src/data` | Speicherstand mit Versionierung, IndexedDB, Backup |
+| `src/services` | Browser-Dienste: Sprachausgabe, Aufnahme |
+| `src/stores` | App-Zustand und Router (Svelte 5) |
+| `src/ui` | Bildschirme und Bausteine im Design von Variante 1 |
+| `tests` | Tests für Logik und Inhalte (z. B. „ein neues Wort pro Satz“, Verweise, Betonungszeichen) |
+
+**Befehle:** `npm run dev` (Entwicklung), `npm test`, `npm run check`, `npm run build`. Icons neu erzeugen: `node scripts/make-icons.mjs`.
+
+**Starter-Inhalt:** Die erste Version enthält rund 75 Wörter in ca. 150 Sätzen, eine Wortstufe umfasst darin 25 statt 100 Wörter. Die Sprachausgabe nutzt vorerst die griechische Stimme des Geräts; die vorab erzeugten Aufnahmen aus Abschnitt 7 kommen mit der Inhalts-Pipeline.
 
 ---
 
