@@ -47,12 +47,12 @@ Die App ist danach unter <https://peguindevelopment.github.io/Greek/> erreichbar
 1. Öffne <https://github.com/PeguinDevelopment/Greek/releases/new>.
 2. Fülle das Formular aus:
    - **Tag:** `v0.1.0` (existiert nach dem Push schon)
-   - **Titel:** `Koukos 0.1.0 – erste Version`
-   - **Beschreibung:** den Abschnitt „0.1.0“ aus [CHANGELOG.md](CHANGELOG.md) einfügen
+   - **Titel:** `LearnGreek 0.1.0 – die erste Version`
+   - **Beschreibung:** den Abschnitt „LearnGreek 0.1.0“ aus [CHANGELOG.md](CHANGELOG.md) einfügen (ohne die Überschrift)
 3. Klicke auf **Publish release**.
 
 Mit der GitHub-CLI (`gh`) geht das auch in einem Befehl:
 
 ```sh
-gh release create v0.1.0 --title "Koukos 0.1.0 – erste Version" --notes-file CHANGELOG.md
+gh release create v0.1.0 --title "LearnGreek 0.1.0 – die erste Version" --notes-file CHANGELOG.md
 ```
