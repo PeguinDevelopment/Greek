@@ -97,6 +97,9 @@
         </button>
       {/each}
     </div>
+    {#if app.backupDue()}
+      <button class="note mt" style="width:100%;text-align:left" onclick={() => router.go('/progress')}><Icon name="download" /><span>Dein Fortschritt liegt nur auf diesem Gerät. Zeit für ein Backup – tippe hier.</span></button>
+    {/if}
     {#if app.storageWarning}<p class="note mt"><Icon name="alert" />{app.storageWarning}</p>{/if}
   </main>
   <TabBar active="home" />

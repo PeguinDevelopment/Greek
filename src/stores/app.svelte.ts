@@ -12,6 +12,8 @@ import { completeLesson, markWordsKnown, type ApplyContext } from '../domain/ses
 import { dayKey } from '../domain/text';
 
 const SAVE_DELAY_MS = 400;
+const BACKUP_REMIND_DAYS = 14;
+const BACKUP_REMIND_AFTER_WORDS = 20;
 
 export class AppStore {
   /** Ganzer Zustand, wird bei jeder Änderung als neues Objekt ersetzt (keine tiefen Proxys) */
@@ -102,7 +104,17 @@ export class AppStore {
   }
 
   exportBackup(): string {
-    return exportBackup(this.state);
+    const text = exportBackup(this.state);
+    this.state = { ...this.state, lastBackupAt: new Date().toISOString() };
+    this.persist();
+    return text;
+  }
+
+  /** Erinnerung, wenn es etwas zu sichern gibt und das letzte Backup lange her ist */
+  backupDue(now = new Date()): boolean {
+    if (this.learnedWords < BACKUP_REMIND_AFTER_WORDS) return false;
+    const last = this.state.lastBackupAt ? new Date(this.state.lastBackupAt).getTime() : 0;
+    return now.getTime() - last > BACKUP_REMIND_DAYS * 86_400_000;
   }
 
   importBackup(text: string): void {

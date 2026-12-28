@@ -110,7 +110,8 @@
 
     <h3 class="sec">Backup</h3>
     <div class="card backup">
-      <p class="small" style="margin-top:0">Dein Fortschritt liegt nur auf diesem Gerät. Mit einem Backup kannst du ihn sichern oder auf ein anderes Gerät mitnehmen.</p>
+      <p class="small" style="margin-top:0">Dein Fortschritt liegt nur auf diesem Gerät. Mit einem Backup kannst du ihn sichern oder auf ein anderes Gerät mitnehmen. Aufnahmen vom Partner sind nicht enthalten.</p>
+      <p class="small">Letztes Backup: {app.state.lastBackupAt ? new Date(app.state.lastBackupAt).toLocaleDateString('de-DE') : 'noch keins'}</p>
       <div class="row-btns">
         <button class="btn secondary" onclick={download}><Icon name="download" />Exportieren</button>
         <button class="btn secondary" onclick={() => fileInput.click()}><Icon name="upload" />Importieren</button>

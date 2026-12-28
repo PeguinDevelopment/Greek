@@ -13,14 +13,14 @@ export interface Settings {
   mascot: boolean;
   /** Sprechtempo der Vorlese-Stimme (0.6–1.2) */
   speechRate: number;
-  /** Griechische Texte zusätzlich in Lautschrift zeigen (Lesehilfe am Anfang) */
-  showHints: boolean;
 }
 
 export interface AppState {
   version: number;
   createdAt: string;
   onboarded: boolean;
+  /** wann zuletzt ein Backup exportiert wurde (für die Erinnerung) */
+  lastBackupAt?: string;
   settings: Settings;
   learner: LearnerState;
 }
@@ -30,7 +30,6 @@ export const defaultSettings: Settings = {
   retention: 0.9,
   mascot: true,
   speechRate: 0.9,
-  showHints: true,
 };
 
 export function emptyLearner(): LearnerState {
@@ -70,12 +69,12 @@ export function migrate(raw: unknown): AppState {
     retention: clamp(s.retention, 0.8, 0.97, defaultSettings.retention),
     mascot: typeof s.mascot === 'boolean' ? s.mascot : defaultSettings.mascot,
     speechRate: clamp(s.speechRate, 0.6, 1.2, defaultSettings.speechRate),
-    showHints: typeof s.showHints === 'boolean' ? s.showHints : defaultSettings.showHints,
   };
   return {
     version: STATE_VERSION,
     createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString(),
     onboarded: raw.onboarded === true,
+    ...(typeof raw.lastBackupAt === 'string' ? { lastBackupAt: raw.lastBackupAt } : {}),
     settings,
     learner: learner as unknown as LearnerState,
   };
