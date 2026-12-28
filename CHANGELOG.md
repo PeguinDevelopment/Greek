@@ -1,5 +1,14 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+### Neu
+- **Viel mehr Inhalt:** 433 neue Wörter in 2991 echten Sätzen aus Tatoeba, mit deutscher Übersetzung. Die Reihenfolge richtet sich nach der Häufigkeit, und in jedem neuen Satz ist nur ein Wort neu.
+- **Quellen:** Unter Fortschritt → Quellen stehen die Angaben zu Tatoeba, Wiktionary und FrequencyWords.
+
+### Behoben
+- Jede Wortstufe hat jetzt volle 25 Wörter. Vorher fehlten in Stufe 3 die Plätze der Familienwörter.
+
 ## 0.1.0 – erste Version (28.12.2026)
 
 Die erste Version von Koukos: Neugriechisch so lernen, wie es heute gesprochen wird, mit Sätzen, Hören und Sprechen statt Vokabelkarten.
