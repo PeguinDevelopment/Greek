@@ -1,6 +1,6 @@
 // Wiederholungsplaner: einzige Stelle, die ts-fsrs kennt.
 // Wenn sich die Bibliothek ändert, muss nur diese Datei angepasst werden.
-import { createEmptyCard, fsrs, Rating, type Card, type Grade as FsrsGrade } from 'ts-fsrs';
+import { createEmptyCard, fsrs, Rating, type Card, type Grade as FsrsGrade, type State } from 'ts-fsrs';
 import type { Grade, MemoryCard } from './model';
 
 const DAY_MS = 86_400_000;
@@ -13,7 +13,7 @@ const toFsrs = (c: MemoryCard): Card => ({
   learning_steps: c.learningSteps,
   reps: c.reps,
   lapses: c.lapses,
-  state: c.state,
+  state: c.state as State,
   last_review: c.lastReview ? new Date(c.lastReview) : undefined,
 });
 
