@@ -74,7 +74,7 @@ Daraus folgt:
 
 ## 3. Wortschatz: welche Wörter und wie viele
 
-- **Reihenfolge nach Häufigkeit**, nicht danach, wie leicht ein Wort ist. Grundlage ist die griechische Untertitel-Frequenzliste SUBTLEX-GR, also Alltagssprache aus Filmen und Serien.
+- **Reihenfolge nach Häufigkeit**, nicht danach, wie leicht ein Wort ist. Grundlage ist eine Häufigkeitsliste aus griechischen Untertiteln (OpenSubtitles, wie SUBTLEX-GR), also Alltagssprache aus Filmen und Serien.
 - **Gezählt werden Grundformen:** *θέλω, θέλεις, ήθελα* zählen als ein Wort.
 - **Erstes Ziel sind 1000 Wörter.** Damit versteht man grob 80–85 % der Wörter in Alltagsgesprächen (≈ A2). Danach kann man auf **2000–3000 Wörter** erweitern, das sind etwa 95 %.
 - **Familien-Paket:** Rund 50–100 Wörter und Wendungen für den Familienalltag werden vorgezogen, auch wenn sie in Untertiteln seltener sind. Dazu gehören Verwandtschaft, Essen, Feste, Glückwünsche und Small Talk mit Schwiegereltern.
@@ -213,7 +213,23 @@ Nach einer Pause:
 
 **Befehle:** `npm run dev` (Entwicklung), `npm test`, `npm run check`, `npm run build`. Icons neu erzeugen: `node scripts/make-icons.mjs`.
 
-**Starter-Inhalt:** Die erste Version enthält rund 75 Wörter in ca. 150 Sätzen, eine Wortstufe umfasst darin 25 statt 100 Wörter. Die Sprachausgabe nutzt vorerst die griechische Stimme des Geräts; die vorab erzeugten Aufnahmen aus Abschnitt 7 kommen mit der Inhalts-Pipeline.
+**Inhalt:** Der von Hand geschriebene Starter-Inhalt (rund 75 Wörter in ca. 150 Sätzen, `src/content/words.ts` und `sentences.ts`) bildet den Anfang. Danach folgen die Wörter aus der Inhalts-Pipeline (`src/content/generated/`, rund 430 Wörter in ca. 3000 Sätzen). Eine Wortstufe umfasst vorerst 25 Wörter. Die Sprachausgabe nutzt vorerst die griechische Stimme des Geräts; die vorab erzeugten Aufnahmen aus Abschnitt 7 kommen später.
+
+### Inhalts-Pipeline (`pipeline/`, Python 3)
+| Schritt | Datei | Was passiert |
+|---|---|---|
+| Quellen laden | `fetch.py` | Häufigkeitsliste (FrequencyWords, OpenSubtitles), Tatoeba-Sätze Griechisch/Deutsch mit Verknüpfungen, englisches Wiktionary (kaikki.org) nach `pipeline/raw/` |
+| Wörterbuch | `lexicon.py` | Form → Grundform (z. B. *είδα* → *βλέπω*), Genus, Formen für die Wortansicht |
+| Aufbau | `build.py` | Häufigkeit je Grundform, Sätze filtern (höchstens 9 Wörter, nur Wörter aus dem Wörterbuch, Akzente, duzen), Artikel und kurze Pronomen nach Satzstellung unterscheiden, Reihenfolge nach i+1 ab dem Starter-Inhalt |
+| Bedeutungen | `glosses_de.txt` | Von Hand gepflegte deutsche Bedeutungen, Gruppen und Hinweise. Nur Wörter mit Eintrag kommen in die App |
+
+Befehle:
+```sh
+python pipeline/fetch.py              # einmalig, lädt ~300 MB
+python pipeline/build.py candidates   # pipeline/build/candidates.tsv: häufige Wörter ohne deutsche Bedeutung
+python pipeline/build.py export       # schreibt src/content/generated/words.json und sentences.json
+```
+Neue Wörter: Zeile in `glosses_de.txt` ergänzen, `export` ausführen, `npm test` prüft i+1, Verweise und Akzente. Satz-IDs sind die Tatoeba-IDs (`t123456`), Wort-IDs eine Umschrift (`pragma`); beides bleibt stabil, solange sich die Quellen nicht ändern.
 
 ---
 
@@ -224,10 +240,10 @@ Für den **privaten Gebrauch** ist alles unten unproblematisch. Wird die App **s
 | Quelle | Lizenz | Bei Veröffentlichung |
 |---|---|---|
 | Common Voice (Aufnahmen) | CC0 | ✅ unkritisch |
-| Tatoeba (Sätze, Text) | CC BY 2.0 FR | ✅ ok mit Namensnennung |
+| Tatoeba (Sätze, Text) | CC BY 2.0 FR | ✅ ok mit Namensnennung (steht in der App unter Fortschritt → Quellen) |
 | Tatoeba (Aufnahmen) | je Aufnahme unterschiedlich | ⚠️ **kritisch:** Aufnahmen mit „NC“ (nicht-kommerziell) oder ohne Lizenz dürfen nicht weitergegeben werden. Man muss pro Datei filtern |
-| SUBTLEX-GR (Frequenzliste) | für Forschungszwecke bereitgestellt | ⚠️ **prüfen:** Die Datenbank selbst nicht mitveröffentlichen, nur die daraus abgeleitete Wortreihenfolge |
-| Griechisches Sprachmodell zur Grundformbestimmung (spaCy) | modellabhängig | ⚠️ **prüfen:** Manche Sprachmodelle sind nur nicht-kommerziell nutzbar. Es wird aber nur in der Vorbereitung genutzt, nicht in der App |
+| FrequencyWords (Häufigkeit aus OpenSubtitles 2018) | CC BY-SA 4.0 | ✅ ok mit Namensnennung; in der App steckt nur die abgeleitete Wortreihenfolge |
+| Wiktionary über kaikki.org (Grundformen, Formen, Genus) | CC BY-SA 3.0 / GFDL | ✅ ok mit Namensnennung; übernommene Formen stehen unter derselben Lizenz |
 | KI-Stimmen aus der Cloud | Nutzungsbedingungen des Anbieters | ⚠️ **prüfen**, ob vorab erzeugte Audiodateien veröffentlicht werden dürfen |
 | Offline-KI-Stimmen | je Stimme unterschiedlich | ⚠️ manche nur nicht-kommerziell |
 | Bilder/Icons | z. B. OpenMoji (CC BY-SA) | ⚠️ „SA“ heißt, abgeleitete Grafiken müssen gleich lizenziert werden |

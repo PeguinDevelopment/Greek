@@ -120,7 +120,16 @@
       {#if message}<p class="small" style="color:var(--{message.ok ? 'ok' : 'bad'})">{message.text}</p>{/if}
       <button class="btn ghost mt" onclick={reset}><Icon name="trash" />Fortschritt zurücksetzen</button>
     </div>
-    <p class="small center-text mb">Koukos · Griechisch lernen · Inhalte und Stimmen siehe KONZEPT.md</p>
+    <h3 class="sec">Quellen</h3>
+    <div class="card">
+      <p class="small" style="margin:0">
+        Beispielsätze und Übersetzungen: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> (CC BY 2.0 FR).
+        Wortformen und Grundformen: <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> über kaikki.org (CC BY-SA).
+        Worthäufigkeit: <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> aus OpenSubtitles (CC BY-SA 4.0).
+        Deutsche Wortbedeutungen und die Sätze der ersten Wörter sind selbst geschrieben.
+      </p>
+    </div>
+    <p class="small center-text mb">Koukos · Griechisch lernen</p>
   </main>
   <TabBar active="progress" />
 </div>
