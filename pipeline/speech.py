@@ -104,6 +104,7 @@ def write_manifest(keys: set[str]) -> None:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows-Konsole: sonst scheitern Umlaute und Pfeile
     key, region = load_env()
     if "--test" in sys.argv:
         data = synthesize(key, region, "Γεια σου! Τι κάνεις;", VOICES["f"])
