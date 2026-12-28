@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 screenshots/_quelle/html/
+pipeline/raw/
+pipeline/__pycache__/
+pipeline/build/
