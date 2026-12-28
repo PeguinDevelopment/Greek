@@ -1,0 +1,96 @@
+/* Ergänzungen für die echte App (Interaktion, Zustände, Bildschirme ohne Mockup-Vorlage). */
+@import './tokens.css';
+@import './base.css';
+
+body { overscroll-behavior: none; }
+.topbar { padding-top: calc(10px + env(safe-area-inset-top)); }
+.topbar .tb-text { flex: 1; min-width: 0; }
+.page-head { padding: calc(14px + env(safe-area-inset-top)) 4px 10px; }
+button, a, .lesson, .reco-item, .area, .choice { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled, .btn:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary:active, .btn.secondary:active, .btn.rate:active, .choice:active, .lesson:active, .reco-item:active, .area:active { transform: scale(.985); }
+.lesson, .reco-item, .area, .media-item { text-align: left; width: 100%; font: inherit; color: inherit; }
+.area { align-items: flex-start; }
+.loading { display: grid; place-items: center; height: 100dvh; color: var(--muted); }
+
+/* Griechische Wörter im Satz: antippbar */
+.w { cursor: pointer; border-radius: 6px; transition: background .15s; }
+.w.unclear { background: color-mix(in srgb, var(--warn) 18%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn) 30%, transparent); }
+.w.focus { text-decoration: underline; text-decoration-color: var(--accent-soft); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.gr-sentence .g::after { font-size: .42em; vertical-align: super; margin-left: 2px; }
+
+/* Rich-Text */
+.rich .g-m, .rich .g-f, .rich .g-n { font-weight: 650; }
+.rich i { font-style: italic; }
+.gtable td .rich { font-family: var(--font-gr); }
+
+/* Abstände */
+.stack { display: grid; gap: 12px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row.between { justify-content: space-between; }
+.grow { flex: 1; }
+.mt { margin-top: 12px; }
+.mb { margin-bottom: 12px; }
+.center-text { text-align: center; }
+.sec-note { font-size: 13px; color: var(--muted); margin: -4px 2px 10px; }
+
+/* Koukos */
+.koukos { display: inline-block; flex: none; }
+.koukos svg { width: 100%; height: 100%; display: block; }
+.koukos-bubble { display: flex; gap: 12px; align-items: center; }
+.bubble { position: relative; background: var(--surface); border: var(--card-border); box-shadow: var(--shadow); border-radius: 16px; padding: 10px 14px; font-size: 14px; }
+.bubble::before { content: ''; position: absolute; left: -7px; top: 50%; margin-top: -7px; width: 14px; height: 14px; background: var(--surface); border-left: var(--card-border); border-bottom: var(--card-border); transform: rotate(45deg); }
+
+/* Willkommen */
+.welcome { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: calc(40px + env(safe-area-inset-top)) 24px 24px; }
+.welcome h1 { font-size: 28px; letter-spacing: -0.02em; }
+.welcome ul { list-style: none; display: grid; gap: 10px; text-align: left; margin: 8px 0 10px; }
+.welcome li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: var(--card-border); border-radius: var(--r-card); padding: 12px 14px; font-size: 14.5px; }
+.welcome li .ic { color: var(--accent); margin-top: 1px; }
+
+/* Bereiche-Liste */
+.area-list { display: grid; gap: 10px; }
+.area-row { display: flex; gap: 12px; align-items: center; background: var(--surface); border: var(--card-border); box-shadow: var(--shadow); border-radius: var(--r-card); padding: 14px; text-align: left; width: 100%; }
+.area-row > span:nth-child(2) { flex: 1; }
+
+/* Formularelemente in den Einstellungen */
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 10px 0 4px; }
+.switch { position: relative; width: 46px; height: 28px; border-radius: 99px; background: var(--track); flex: none; transition: background .2s; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
+.switch.on { background: var(--accent); }
+.switch.on::after { transform: translateX(18px); }
+.set + .set { margin-top: 14px; }
+.seg { display: inline-flex; background: var(--surface2); border-radius: 99px; padding: 3px; }
+.seg button { padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+/* Dialog */
+.dialog { display: grid; gap: 8px; }
+.line { display: flex; gap: 8px; align-items: flex-end; max-width: 88%; }
+.line.du { margin-left: auto; flex-direction: row-reverse; }
+.line .msg { background: var(--surface); border: var(--card-border); border-radius: 16px; padding: 9px 12px; }
+.line.du .msg { background: var(--accent-soft); border-color: transparent; }
+.line .gr { font-family: var(--font-gr); font-size: 17px; }
+.line .de { font-size: 12.5px; color: var(--muted); }
+
+/* Ergebnis */
+.result-big { font-family: var(--font-head); font-size: 40px; font-weight: 750; }
+.score { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+
+/* Wortstufen */
+.stage { display: flex; gap: 12px; align-items: center; }
+.stage .bar { flex: 1; height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.stage .bar div { height: 100%; background: var(--accent); }
+.stage.done .bar div { background: var(--ok); }
+
+/* Tonhöhe */
+.pitch .p-you { stroke-dasharray: none; stroke-width: 3; opacity: .85; }
+.rec-state { font-size: 13px; color: var(--mic); font-weight: 600; }
+
+/* Kleiner Bildschirm */
+@media (max-width: 360px) {
+  .areas { grid-template-columns: 1fr 1fr; }
+  .rate-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

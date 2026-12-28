@@ -1,0 +1,14 @@
+/* Design-Variante 1 „Klar“ (aus screenshots/_quelle/variants.mjs) */
+:root{
+  --font:system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif; --font-head:system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif; --font-gr:system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --bg:#F5F6F8; --surface:#FFFFFF; --surface2:#EFF1F4; --text:#14161A; --muted:#6B7280; --line:#E2E5EA; --track:#E6E9EE;
+  --accent:#4F46E5; --accent-ink:#fff; --accent-soft:#ECEBFF; --accent-strong:#4338CA; --link:#4F46E5;
+  --ok:#16A34A; --warn:#D97706; --bad:#DC2626; --mic:#E11D48; --stress:#4F46E5; --wave:#C9CCF4;
+  --m:#0284C7; --f:#DB2777; --n:#059669; --new-bg:#FEF3C7; --new-ink:#92400E;
+  --asp-point:#4F46E5; --asp-line:#4F46E5;
+  --c1:#4F46E5; --c1-bg:#ECEBFF; --c2:#0284C7; --c2-bg:#E0F2FE; --c3:#9333EA; --c3-bg:#F3E8FF;
+  --c4:#0D9488; --c4-bg:#CCFBF1; --c5:#E11D48; --c5-bg:#FFE4E6; --c6:#D97706; --c6-bg:#FEF3C7;
+  --r-card:16px; --r-btn:12px; --r-icon:10px; --r-dot:50%; --r-sheet:22px;
+  --shadow:0 1px 2px rgba(16,24,40,.05); --card-border:1px solid #E9EBEF; --btn-shadow:none; --btn-border:none; --chip-border:none;
+  --footer-line:1px solid #E6E8EC; --tab-bg:#FFFFFF; --backdrop:rgba(15,18,25,.38);
+}
