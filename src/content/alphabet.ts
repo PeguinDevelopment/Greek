@@ -1,0 +1,147 @@
+import type { AlphabetLesson, Letter } from './types';
+
+// Alle 24 Buchstaben plus Buchstabenkombinationen. Klangbeschreibung für Deutschsprachige.
+export const letters: Letter[] = [
+  // Lektion 1: wie im Deutschen
+  { id: 'α', upper: 'Α', name: 'alfa', sound: 'a', example: { gr: 'Αθήνα', de: 'Athen' } },
+  { id: 'ε', upper: 'Ε', name: 'epsilon', sound: 'e (offen, wie in „Bett“)', example: { gr: 'ελιά', de: 'Olive' } },
+  { id: 'ι', upper: 'Ι', name: 'jota', sound: 'i', example: { gr: 'Ιταλία', de: 'Italien' } },
+  { id: 'ο', upper: 'Ο', name: 'omikron', sound: 'o (offen, wie in „Post“)', example: { gr: 'όνομα', de: 'Name' } },
+  { id: 'κ', upper: 'Κ', name: 'kapa', sound: 'k (ohne Hauch; vor e/i etwas weicher)', example: { gr: 'καφές', de: 'Kaffee' } },
+  { id: 'μ', upper: 'Μ', name: 'mi', sound: 'm', example: { gr: 'μαμά', de: 'Mama' } },
+  { id: 'τ', upper: 'Τ', name: 'taf', sound: 't (ohne Hauch)', example: { gr: 'ταξί', de: 'Taxi' } },
+  // Lektion 2: bekannt aus der Mathematik
+  { id: 'γ', upper: 'Γ', name: 'gama', sound: 'vor a/o/u: stimmhaftes „ch“ · vor e/i: wie „j“', example: { gr: 'γάλα', de: 'Milch' } },
+  { id: 'δ', upper: 'Δ', name: 'delta', sound: 'wie englisch „th“ in „this“ (stimmhaft)', example: { gr: 'δέκα', de: 'zehn' } },
+  { id: 'θ', upper: 'Θ', name: 'thita', sound: 'wie englisch „th“ in „think“ (stimmlos)', example: { gr: 'θέλω', de: 'ich will' } },
+  { id: 'λ', upper: 'Λ', name: 'lamda', sound: 'l', example: { gr: 'λεμόνι', de: 'Zitrone' } },
+  { id: 'π', upper: 'Π', name: 'pi', sound: 'p (ohne Hauch)', example: { gr: 'πίτσα', de: 'Pizza' } },
+  { id: 'σ', upper: 'Σ', name: 'sigma', sound: 's (stimmlos) · am Wortende ς', example: { gr: 'σπίτι', de: 'Haus' } },
+  { id: 'φ', upper: 'Φ', name: 'fi', sound: 'f', example: { gr: 'φίλος', de: 'Freund' } },
+  { id: 'ω', upper: 'Ω', name: 'omega', sound: 'o (genau wie ο)', example: { gr: 'ώρα', de: 'Stunde' } },
+  { id: 'ξ', upper: 'Ξ', name: 'ksi', sound: 'ks', example: { gr: 'ξέρω', de: 'ich weiß' } },
+  { id: 'ψ', upper: 'Ψ', name: 'psi', sound: 'ps', example: { gr: 'ψωμί', de: 'Brot' } },
+  // Lektion 3: falsche Freunde
+  { id: 'ρ', upper: 'Ρ', name: 'ro', sound: 'r (kurz mit der Zungenspitze gerollt)', example: { gr: 'Ρόδος', de: 'Rhodos' }, warning: 'Sieht aus wie P – ist aber ein R' },
+  { id: 'η', upper: 'Η', name: 'ita', sound: 'i', example: { gr: 'ήλιος', de: 'Sonne' }, warning: 'Sieht aus wie H – klingt aber wie i' },
+  { id: 'ν', upper: 'Ν', name: 'ni', sound: 'n', example: { gr: 'νερό', de: 'Wasser' }, warning: 'Klein sieht es aus wie v – ist aber ein n' },
+  { id: 'υ', upper: 'Υ', name: 'ipsilon', sound: 'i', example: { gr: 'ύπνος', de: 'Schlaf' }, warning: 'Sieht aus wie Y oder u – klingt wie i' },
+  { id: 'β', upper: 'Β', name: 'vita', sound: 'w (wie in „Wasser“)', example: { gr: 'βιβλίο', de: 'Buch' }, warning: 'Sieht aus wie B – klingt wie w' },
+  { id: 'χ', upper: 'Χ', name: 'chi', sound: 'ch (vor a/o/u wie in „ach“, vor e/i wie in „ich“)', example: { gr: 'χέρι', de: 'Hand' }, warning: 'Sieht aus wie X – klingt wie ch' },
+  { id: 'ζ', upper: 'Ζ', name: 'zita', sound: 'summendes s (wie in „Sonne“)', example: { gr: 'ζωή', de: 'Leben' }, warning: 'Kein „z“ wie in „Zahl“ – ein summendes s' },
+  // Lektion 4: zwei Buchstaben, ein Laut
+  { id: 'ου', upper: 'ΟΥ', sound: 'u', example: { gr: 'ουρανός', de: 'Himmel' } },
+  { id: 'αι', upper: 'ΑΙ', sound: 'e', example: { gr: 'και', de: 'und' } },
+  { id: 'ει', upper: 'ΕΙ', sound: 'i', example: { gr: 'είναι', de: 'ist' } },
+  { id: 'οι', upper: 'ΟΙ', sound: 'i', example: { gr: 'οικογένεια', de: 'Familie' } },
+  { id: 'υι', upper: 'ΥΙ', sound: 'i', example: { gr: 'υιός', de: 'Sohn (gehoben)' } },
+  { id: 'μπ', upper: 'ΜΠ', sound: 'b (im Wort oft „mb“)', example: { gr: 'μπανάνα', de: 'Banane' } },
+  { id: 'ντ', upper: 'ΝΤ', sound: 'd (im Wort oft „nd“)', example: { gr: 'ντομάτα', de: 'Tomate' } },
+  { id: 'γκ', upper: 'ΓΚ', sound: 'g (im Wort oft „ng“)', example: { gr: 'γκαράζ', de: 'Garage' } },
+  { id: 'γγ', upper: 'ΓΓ', sound: 'ng (wie in „Engel“)', example: { gr: 'Αγγλία', de: 'England' } },
+  { id: 'τσ', upper: 'ΤΣ', sound: 'ts (wie „z“ in „Zahl“)', example: { gr: 'τσάι', de: 'Tee' } },
+  { id: 'τζ', upper: 'ΤΖ', sound: 'ds (wie in „Dschungel“, aber weicher)', example: { gr: 'τζατζίκι', de: 'Tsatsiki' } },
+  // Lektion 5: αυ und ευ
+  { id: 'αυ', upper: 'ΑΥ', sound: 'aw – vor p, t, k, f, th, ch, s, ks, ps aber af', example: { gr: 'αύριο', de: 'morgen' } },
+  { id: 'ευ', upper: 'ΕΥ', sound: 'ew – vor p, t, k, f, th, ch, s, ks, ps aber ef', example: { gr: 'ευχαριστώ', de: 'danke' } },
+];
+
+export const alphabetLessons: AlphabetLesson[] = [
+  {
+    id: 'a1', area: 'alphabet', title: 'Wie im Deutschen', subtitle: 'α ε ι ο κ μ τ', prereqs: [],
+    intro: 'Diese sieben Buchstaben sehen aus und klingen wie im Deutschen. Ein guter Start!',
+    letters: ['α', 'ε', 'ι', 'ο', 'κ', 'μ', 'τ'],
+    read: [
+      { gr: 'μαμά', de: 'Mama', syllables: 'ma-MA' },
+      { gr: 'μάτι', de: 'Auge', syllables: 'MA-ti' },
+      { gr: 'κάτι', de: 'etwas', syllables: 'KA-ti' },
+      { gr: 'κότα', de: 'Huhn', syllables: 'KO-ta' },
+      { gr: 'τότε', de: 'damals, dann', syllables: 'TO-te' },
+    ],
+    info: { title: 'Der kleine Strich', text: 'Der Akzent ´ zeigt die **betonte Silbe**. Er steht auf jedem Wort mit mehr als einer Silbe – eine große Hilfe beim Lesen!' },
+  },
+  {
+    id: 'a2', area: 'alphabet', title: 'Aus der Mathematik', subtitle: 'γ δ θ λ π σ φ ω ξ ψ', prereqs: [{ kind: 'lesson', id: 'a1' }],
+    intro: 'Viele kennst du aus Mathe und Physik. Neu sind vor allem die Laute von γ, δ und θ.',
+    letters: ['γ', 'δ', 'θ', 'λ', 'π', 'σ', 'φ', 'ω', 'ξ', 'ψ'],
+    read: [
+      { gr: 'γάλα', de: 'Milch', syllables: 'GHA-la' },
+      { gr: 'δέκα', de: 'zehn', syllables: 'DHE-ka' },
+      { gr: 'θέλω', de: 'ich will', syllables: 'THE-lo' },
+      { gr: 'ψωμί', de: 'Brot', syllables: 'pso-MI' },
+      { gr: 'φίλος', de: 'Freund', syllables: 'FI-los' },
+      { gr: 'ξέρω', de: 'ich weiß', syllables: 'KSE-ro' },
+    ],
+    info: { title: 'Zwei Formen von Sigma', text: 'Am Wortende schreibt man **ς**, sonst **σ**: _σπίτι_, aber _φίλος_.' },
+  },
+  {
+    id: 'a3', area: 'alphabet', title: 'Falsche Freunde', subtitle: 'ρ η ν υ β χ ζ', prereqs: [{ kind: 'lesson', id: 'a2' }],
+    intro: 'Diese Buchstaben sehen aus wie deutsche – klingen aber anders. Hier lohnt sich genaues Hinsehen.',
+    letters: ['ρ', 'η', 'ν', 'υ', 'β', 'χ', 'ζ'],
+    read: [
+      { gr: 'Ρόδος', de: 'Rhodos', syllables: 'RO-dhos' },
+      { gr: 'νερό', de: 'Wasser', syllables: 'ne-RO' },
+      { gr: 'ήλιος', de: 'Sonne', syllables: 'I-li-os' },
+      { gr: 'χέρι', de: 'Hand', syllables: 'CHE-ri' },
+      { gr: 'βιβλίο', de: 'Buch', syllables: 'wi-WLI-o' },
+      { gr: 'ζωή', de: 'Leben', syllables: 'so-I' },
+    ],
+  },
+  {
+    id: 'a4', area: 'alphabet', title: 'Zwei Buchstaben, ein Laut', subtitle: 'ου αι ει οι μπ ντ γκ τσ τζ', prereqs: [{ kind: 'lesson', id: 'a3' }],
+    intro: 'Manche Laute schreibt man mit zwei Buchstaben. Die meisten kommen ständig vor.',
+    letters: ['ου', 'αι', 'ει', 'οι', 'υι', 'μπ', 'ντ', 'γκ', 'γγ', 'τσ', 'τζ'],
+    read: [
+      { gr: 'ουρανός', de: 'Himmel', syllables: 'u-ra-NOS' },
+      { gr: 'είναι', de: 'ist', syllables: 'I-ne' },
+      { gr: 'μπανάνα', de: 'Banane', syllables: 'ba-NA-na' },
+      { gr: 'ντομάτα', de: 'Tomate', syllables: 'do-MA-ta' },
+      { gr: 'τσάι', de: 'Tee', syllables: 'TSA-i' },
+      { gr: 'Αγγλία', de: 'England', syllables: 'ang-GLI-a' },
+    ],
+    info: {
+      title: 'Gut zu wissen',
+      text: 'Alle diese Schreibweisen klingen wie **i**. Lesen ist also leicht – welche man beim Schreiben nimmt, kommt später in einer Vertiefung.',
+      chips: ['ι', 'η', 'υ', 'ει', 'οι', 'υι'],
+    },
+  },
+  {
+    id: 'a5', area: 'alphabet', title: 'αυ und ευ', subtitle: 'mal „aw“, mal „af“', prereqs: [{ kind: 'lesson', id: 'a4' }],
+    intro: 'αυ und ευ klingen wie „aw/ew“ – vor stimmlosen Lauten (p, t, k, f, th, ch, s) aber wie „af/ef“.',
+    letters: ['αυ', 'ευ'],
+    read: [
+      { gr: 'αύριο', de: 'morgen', syllables: 'AW-ri-o' },
+      { gr: 'αυτός', de: 'er, dieser', syllables: 'af-TOS' },
+      { gr: 'ευχαριστώ', de: 'danke', syllables: 'ef-cha-ri-STO' },
+      { gr: 'Ευρώπη', de: 'Europa', syllables: 'ew-RO-pi' },
+    ],
+  },
+  {
+    id: 'a6', area: 'alphabet', title: 'Betonung', subtitle: 'πότε oder ποτέ?', prereqs: [{ kind: 'lesson', id: 'a1' }],
+    intro: 'Die Betonung kann die Bedeutung ändern. Achte immer auf den Akzent!',
+    letters: [],
+    read: [
+      { gr: 'πότε', de: 'wann?', syllables: 'PO-te' },
+      { gr: 'ποτέ', de: 'nie', syllables: 'po-TE' },
+      { gr: 'άλλα', de: 'andere', syllables: 'A-la' },
+      { gr: 'αλλά', de: 'aber', syllables: 'a-LA' },
+      { gr: 'γέρος', de: 'alter Mann', syllables: 'JE-ros' },
+      { gr: 'γερός', de: 'kräftig', syllables: 'je-ROS' },
+    ],
+    info: { title: 'Griechisch ist silbenzählend', text: 'Unbetonte Silben werden **nicht verschluckt** wie im Deutschen – jede Silbe bekommt etwa gleich viel Zeit.' },
+  },
+  {
+    id: 'a7', area: 'alphabet', title: 'Lesetraining', subtitle: 'Wörter, die du schon kennst', prereqs: [{ kind: 'lesson', id: 'a5' }, { kind: 'lesson', id: 'a6' }],
+    intro: 'Diese Wörter verstehst du sofort – jetzt kannst du sie auch lesen.',
+    letters: [],
+    read: [
+      { gr: 'ταξί', de: 'Taxi', syllables: 'ta-KSI' },
+      { gr: 'καφές', de: 'Kaffee', syllables: 'ka-FES' },
+      { gr: 'τηλέφωνο', de: 'Telefon', syllables: 'ti-LE-fo-no' },
+      { gr: 'Ελλάδα', de: 'Griechenland', syllables: 'e-LA-dha' },
+      { gr: 'μουσική', de: 'Musik', syllables: 'mu-si-KI' },
+      { gr: 'σοκολάτα', de: 'Schokolade', syllables: 'so-ko-LA-ta' },
+      { gr: 'μετρό', de: 'U-Bahn', syllables: 'me-TRO' },
+    ],
+  },
+];
