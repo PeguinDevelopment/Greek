@@ -40,6 +40,8 @@ git push origin --delete test-conn
 
 Die App ist danach unter <https://peguindevelopment.github.io/Greek/> erreichbar. Auf dem Handy kannst du sie über „Zum Startbildschirm hinzufügen“ installieren.
 
+**Weiße Seite?** Dann steht die Source noch auf „Deploy from a branch“. GitHub zeigt in diesem Fall die Quelldateien statt der gebauten App: Im Seitenquelltext steht `src="./src/main.ts"`, und unter Actions erscheint ein Lauf „pages build and deployment“. Stell die Source auf **GitHub Actions** um und starte den Workflow **Deploy** neu.
+
 **Hinweis:** Bei einem kostenlosen GitHub-Konto funktioniert Pages nur für öffentliche Repositories. Ist das Repository privat, brauchst du GitHub Pro oder musst es öffentlich machen.
 
 ## 3. Release anlegen
