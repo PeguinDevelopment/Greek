@@ -1,9 +1,10 @@
 <script lang="ts">
   // Kurztest zum Überspringen einer Wortstufe: Wort hören und lesen, Bedeutung wählen.
   // Ab 80 % richtig gelten alle noch offenen Wörter der Stufe als bekannt.
+  import { untrack } from 'svelte';
   import { STAGE_SIZE, words } from '../../content';
   import { itemId } from '../../domain/model';
-  import { stageOf } from '../../domain/progress';
+  import { stageWords } from '../../domain/progress';
   import { app } from '../../stores/app.svelte';
   import { router } from '../../stores/router.svelte';
   import Choices from '../components/Choices.svelte';
@@ -17,7 +18,8 @@
   const PASS = 0.8;
 
   const shuffle = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
-  const inStage = words.filter((w) => !w.family && stageOf(w, STAGE_SIZE) === stage);
+  // Der Test wird beim Öffnen einmal zusammengestellt und bleibt dann fest.
+  const inStage = untrack(() => stageWords(words, stage, STAGE_SIZE));
   const open = inStage.filter((w) => !app.learner.items[itemId('word', w.id)]);
   const sample = shuffle(open).slice(0, 10);
   const questions = sample.map((w) => {

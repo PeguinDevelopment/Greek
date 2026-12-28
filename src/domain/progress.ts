@@ -4,8 +4,10 @@ import { COST_SECONDS, isFundament } from './planner';
 import type { MemoryScheduler } from './scheduler';
 import { dayKey } from './text';
 
-export function stageOf(word: Word, stageSize: number): number {
-  return Math.ceil(word.rank / stageSize);
+/** Wörter einer Wortstufe: die Wörter ohne Familien-Paket, nach Rang, in Blöcken zu `stageSize`. */
+export function stageWords(words: readonly Word[], stage: number, stageSize: number): Word[] {
+  const regular = words.filter((w) => !w.family).sort((a, b) => a.rank - b.rank);
+  return regular.slice((stage - 1) * stageSize, stage * stageSize);
 }
 
 export interface StageInfo {
@@ -20,15 +22,15 @@ export interface StageInfo {
 
 export function stages(words: readonly Word[], state: LearnerState, stageSize: number): StageInfo[] {
   const regular = words.filter((w) => !w.family);
-  const max = Math.max(0, ...regular.map((w) => stageOf(w, stageSize)));
+  const max = Math.ceil(regular.length / stageSize);
   const out: StageInfo[] = [];
   for (let s = 1; s <= max; s++) {
-    const inStage = regular.filter((w) => stageOf(w, stageSize) === s).sort((a, b) => a.rank - b.rank);
+    const inStage = stageWords(regular, s, stageSize);
     const learned = inStage.filter((w) => state.items[itemId('word', w.id)]).length;
     out.push({
       stage: s,
       from: (s - 1) * stageSize + 1,
-      to: s * stageSize,
+      to: (s - 1) * stageSize + inStage.length,
       total: inStage.length,
       learned,
       done: inStage.length > 0 && learned === inStage.length,

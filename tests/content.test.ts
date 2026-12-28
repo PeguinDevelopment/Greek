@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  allLessons, alphabetLessons, familySituations, getLesson, getSentence, grammarLessons, letters, sentences, shadowLessons, soundSets, words,
+  allLessons, alphabetLessons, familySituations, getLesson, getSentence, grammarLessons, letters, sentences, shadowLessons, soundSets, STAGE_SIZE, words,
 } from '../src/content';
+import { stages } from '../src/domain/progress';
+import type { LearnerState } from '../src/domain/model';
+
+const emptyLearner = (): LearnerState => ({ items: {}, lessons: {}, history: [] });
 import { tokenize } from '../src/domain/text';
 
 const wordById = new Map(words.map((w) => [w.id, w]));
@@ -28,6 +32,11 @@ describe('Wörter', () => {
   it('haben eindeutige IDs und Ränge', () => {
     expect(new Set(words.map((w) => w.id)).size).toBe(words.length);
     expect(new Set(words.map((w) => w.rank)).size).toBe(words.length);
+  });
+  it('Wortstufen sind voll, nur die letzte darf kürzer sein (Familien-Wörter zählen nicht mit)', () => {
+    const list = stages(words, emptyLearner(), STAGE_SIZE);
+    expect(list.length).toBeGreaterThan(2);
+    for (const s of list.slice(0, -1)) expect(s.total, `Stufe ${s.stage}`).toBe(STAGE_SIZE);
   });
   it('Nomen haben ein Genus', () => {
     for (const w of words.filter((x) => x.pos === 'noun')) expect(w.gender, w.id).toBeDefined();
