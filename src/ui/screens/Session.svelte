@@ -3,6 +3,7 @@
   // Bewertet wird nur das Übungsziel; angetippte Wörter zählen als unklar, alle anderen Wörter im Satz
   // werden still mitgelernt (siehe domain/session.ts).
   import { untrack } from 'svelte';
+  import { speaker } from '../../services/speech';
   import { getLesson, getLetter, getSentence, getWord, type GrammarLesson } from '../../content';
   import type { Grade } from '../../domain/model';
   import type { SessionStep } from '../../domain/planner';
@@ -33,6 +34,11 @@
 
   const step = $derived(queue[index]);
   const finished = $derived(index >= queue.length);
+  // Aufnahmen der Runde vorab laden (offline nutzbar, kein Warten beim Abspielen)
+  $effect(() => {
+    const texts = queue.flatMap((st) => ('sentenceId' in st ? [getSentence(st.sentenceId)?.gr ?? ''] : []));
+    untrack(() => speaker.prefetch(texts));
+  });
   const sentence = $derived(step && 'sentenceId' in step ? getSentence(step.sentenceId) : undefined);
   const speak = $derived(!!step && (step.kind === 'review' || step.kind === 'practice') && step.mode === 'speak');
   const remainingMin = $derived(Math.max(1, Math.round(queue.slice(index).length * 0.4)));

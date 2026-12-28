@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { version } from '../../../package.json';
   import { words } from '../../content';
   import { StateFormatError } from '../../data/appState';
   import { backupFileName } from '../../data/backup';
@@ -100,11 +101,15 @@
         <button class={['switch', { on: app.settings.mascot }]} role="switch" aria-checked={app.settings.mascot} aria-label="Koukos anzeigen" onclick={() => app.setSettings({ mascot: !app.settings.mascot })}></button>
       </div>
       <div class="set">
-        <span>Griechische Stimmen</span>
+        <span>Aufnahmen (Athina, Nestoras)</span>
+        <span class="val">{speaker.recordingCount()}</span>
+      </div>
+      <div class="set">
+        <span>Griechische Stimmen im Gerät</span>
         <span class="val">{speaker.voiceCount()}</span>
       </div>
       {#if speaker.voiceCount() === 0}
-        <p class="note mt"><Icon name="alert" />Keine griechische Stimme gefunden. Unter Android: Einstellungen → Sprache → Text-in-Sprache → Google, Sprachdaten „Griechisch“ laden. Unter iOS: Bedienungshilfen → Gesprochene Inhalte → Stimmen.</p>
+        <p class="note mt"><Icon name="alert" />Keine griechische Stimme im Gerät gefunden. Sie spricht nur Texte, für die es keine Aufnahme gibt. Unter Android: Einstellungen → Sprache → Text-in-Sprache → Google, Sprachdaten „Griechisch“ laden. Unter iOS: Bedienungshilfen → Gesprochene Inhalte → Stimmen.</p>
       {/if}
     </div>
 
@@ -126,10 +131,11 @@
         Beispielsätze und Übersetzungen: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> (CC BY 2.0 FR).
         Wortformen und Grundformen: <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> über kaikki.org (CC BY-SA).
         Worthäufigkeit: <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> aus OpenSubtitles (CC BY-SA 4.0).
+        Aufnahmen: künstliche Stimmen von Microsoft Azure (Athina, Nestoras).
         Deutsche Wortbedeutungen und die Sätze der ersten Wörter sind selbst geschrieben.
       </p>
     </div>
-    <p class="small center-text mb">Koukos · Griechisch lernen</p>
+    <p class="small center-text mb">LearnGreek {version} · mit Koukos</p>
   </main>
   <TabBar active="progress" />
 </div>

@@ -1,6 +1,13 @@
-// Vorlesen über die Web Speech API mit griechischer Stimme.
+// Vorlesen: zuerst vorab erzeugte Aufnahmen (public/audio, siehe pipeline/speech.py),
+// sonst die griechische Stimme des Geräts (Web Speech API).
 // Für das Hörtraining (HVPT) wechseln die Stimmen, wenn mehrere vorhanden sind.
-// Später ersetzbar durch vorab erzeugte Audiodateien: die UI nutzt nur diese Schnittstelle.
+import recordings from '../content/generated/audio.json';
+import { speechKey } from '../domain/text';
+
+/** Schlüssel → vorhandene Stimmen ("f" Athina, "m" Nestoras) */
+const audioFiles = recordings as Record<string, string>;
+/** Tempo, in dem die Aufnahmen gesprochen sind (entspricht dem Standard-Sprechtempo) */
+const RECORDED_RATE = 0.9;
 
 export interface SpeakOptions {
   rate?: number;
@@ -15,11 +22,16 @@ export interface Speaker {
   speak(text: string, opts?: SpeakOptions): Promise<void>;
   stop(): void;
   voiceCount(): number;
+  /** Anzahl Texte mit vorab erzeugter Aufnahme */
+  recordingCount(): number;
+  /** Aufnahmen im Hintergrund laden, damit sie auch offline da sind (der Service Worker speichert sie) */
+  prefetch(texts: readonly string[]): void;
 }
 
 class BrowserSpeaker implements Speaker {
   private voices: SpeechSynthesisVoice[] = [];
   private turn = 0;
+  private fileTurn = 0;
   private audio: HTMLAudioElement | undefined;
 
   constructor() {
@@ -41,9 +53,35 @@ class BrowserSpeaker implements Speaker {
     return this.voices.length;
   }
 
+  recordingCount(): number {
+    return Object.keys(audioFiles).length;
+  }
+
+  prefetch(texts: readonly string[]): void {
+    if (typeof fetch === 'undefined') return;
+    const urls = [...new Set(texts)].flatMap((t) => {
+      const key = speechKey(t);
+      return [...(audioFiles[key] ?? '')].map((v) => `./audio/${key}-${v}.mp3`);
+    });
+    // nacheinander, damit die erste Aufnahme der Runde nicht warten muss
+    void urls.reduce((p, url) => p.then(() => fetch(url).then(() => undefined, () => undefined)), Promise.resolve());
+  }
+
   speak(text: string, opts: SpeakOptions = {}): Promise<void> {
     this.stop();
-    if (opts.recording) return this.play(opts.recording);
+    if (opts.recording) return this.play(URL.createObjectURL(opts.recording), 1, true).then(() => undefined);
+    const key = speechKey(text);
+    const voices = audioFiles[key];
+    if (voices) {
+      if (opts.vary) this.fileTurn++;
+      const voice = voices[this.fileTurn % voices.length]!;
+      const rate = (opts.rate ?? RECORDED_RATE) / RECORDED_RATE;
+      return this.play(`./audio/${key}-${voice}.mp3`, rate).then((ok) => (ok ? undefined : this.synth(text, opts)));
+    }
+    return this.synth(text, opts);
+  }
+
+  private synth(text: string, opts: SpeakOptions): Promise<void> {
     if (!this.available) return Promise.resolve();
     return new Promise((resolve) => {
       const u = new SpeechSynthesisUtterance(text);
@@ -61,18 +99,28 @@ class BrowserSpeaker implements Speaker {
     });
   }
 
-  private play(blob: Blob): Promise<void> {
+  /** Spielt eine Datei ab. `false`, wenn sie nicht geladen werden konnte (dann übernimmt die Gerätestimme). */
+  private play(url: string, rate: number, revoke = false): Promise<boolean> {
     return new Promise((resolve) => {
-      const url = URL.createObjectURL(blob);
       const audio = new Audio(url);
+      audio.playbackRate = Math.min(2, Math.max(0.5, rate));
+      audio.preservesPitch = true;
       this.audio = audio;
-      const done = () => {
-        URL.revokeObjectURL(url);
-        resolve();
+      let started = false;
+      const done = (ok: boolean) => {
+        if (revoke) URL.revokeObjectURL(url);
+        if (this.audio === audio) this.audio = undefined;
+        resolve(ok);
       };
-      audio.onended = done;
-      audio.onerror = done;
-      audio.play().catch(done);
+      audio.onplaying = () => (started = true);
+      audio.onended = () => done(true);
+      audio.onerror = () => done(started);
+      audio.onpause = () => {
+        if (audio.ended) return;
+        done(true); // gestoppt (stop()): nicht auf die Gerätestimme ausweichen
+      };
+      // AbortError: durch stop() unterbrochen; sonst (z. B. Autoplay gesperrt) die Gerätestimme versuchen
+      audio.play().catch((e: unknown) => done(e instanceof DOMException && e.name === 'AbortError'));
     });
   }
 
