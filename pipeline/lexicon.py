@@ -6,7 +6,7 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from greek import lower
+from greek import fold, lower
 
 RAW = Path(__file__).parent / "raw" / "en-wikt-el.jsonl"
 CACHE = Path(__file__).parent / "build" / "lexicon.json"
@@ -72,6 +72,15 @@ def _pick_forms(pos: str, forms: list[dict]) -> tuple[dict[str, str], str | None
     return out, once
 
 
+def _plausible(form: str, lemma: str) -> bool:
+    """Formen aus Tabellen enthalten manchmal Endungen (ας, ε) oder ganz andere Wörter (εγώ in der Tabelle von τα).
+    Echte Formen beginnen wie die Grundform, höchstens mit Augment (έπαιρνα ← παίρνω)."""
+    f, l = fold(form), fold(lemma)
+    if " " in form or not f or (len(f) < 3 and len(l) >= 3):
+        return False
+    return f[0] == l[0] or f[1:2] == l[0] or (f[0] in "εη" and l[0] in "αεοιυη")
+
+
 def build() -> dict:
     lemmas: dict[str, dict] = {}
     form_map: dict[str, set[str]] = {}
@@ -104,9 +113,9 @@ def build() -> dict:
             add_form(word, key)
             for fo in e.get("forms", []):
                 tags = set(fo.get("tags", []))
-                if fo.get("source") and not tags & {"table-tags", "inflection-template", "romanization"}:
-                    add_form(fo["form"], key)
-                elif tags & {"feminine", "neuter", "plural", "past"} and not tags & {"romanization"}:
+                if tags & {"table-tags", "inflection-template", "romanization"} or not _plausible(fo["form"], word):
+                    continue
+                if fo.get("source") or tags & {"feminine", "neuter", "plural", "past"}:
                     add_form(fo["form"], key)
     # nur Verweise auf existierende Grundformen behalten
     clean = {form: sorted(k for k in keys if k in lemmas) for form, keys in form_map.items()}
