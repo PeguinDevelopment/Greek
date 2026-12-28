@@ -81,10 +81,9 @@
             <div class="divider">Gesprochen</div>
             <p class="pair">„{it.spoken}“</p>
             <div class="row">
-              <PlayButton text={it.written} slow label="Langsam" />
-              <PlayButton text={it.written} label="Normal" />
+              <PlayButton text={it.written} slow label="langsam" variant="text" />
+              <PlayButton text={it.written} label="normal" variant="text" />
             </div>
-            <small>links langsam, rechts normales Tempo</small>
           </div>
         {:else if cur.it.kind === 'north'}
           {const it = $derived(cur.it)}

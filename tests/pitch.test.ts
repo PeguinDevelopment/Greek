@@ -42,3 +42,10 @@ describe('Melodie', () => {
     expect(Math.max(...q)).toBe(q[3]);
   });
 });
+
+describe('Einsilbige Wörter', () => {
+  it('γεια ist betont, σου lehnt sich an', () => {
+    expect(syllables('Γεια σου!').map((s) => s.stressed)).toEqual([true, false]);
+    expect(syllables('Τι κάνεις;').map((s) => s.stressed)).toEqual([true, true, false]);
+  });
+});

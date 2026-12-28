@@ -95,6 +95,8 @@ export interface Syllable {
 }
 
 const VOWELS = 'αεηιουωάέήίόύώϊϋΐΰ';
+/** Einsilbige Wörter, die sich an das Nachbarwort anlehnen und unbetont sind */
+const CLITICS = new Set(['ο', 'η', 'το', 'τα', 'τον', 'την', 'τη', 'της', 'του', 'των', 'οι', 'μου', 'σου', 'μας', 'σας', 'τους', 'με', 'σε', 'σ', 'να', 'θα', 'δεν', 'μη', 'μην', 'και', 'κι', 'στο', 'στη', 'στην', 'στον', 'στα', 'στις', 'στους', 'απ', 'για', 'ως']);
 const DIGRAPHS = ['ου', 'ού', 'αι', 'αί', 'ει', 'εί', 'οι', 'οί', 'υι', 'αυ', 'αύ', 'ευ', 'εύ'];
 
 /** Grobe Silbentrennung nach Vokalgruppen, für die Melodiekurve ausreichend. */
@@ -132,8 +134,8 @@ export function syllables(sentence: string): Syllable[] {
       }
     }
     if (current && nuclei.length) nuclei[nuclei.length - 1]!.text += current;
-    // einsilbige Wörter ohne Akzent: betont, wenn sie allein stehen
-    if (nuclei.length === 1 && !nuclei.some((n) => n.stressed) && sentence.trim().split(/\s+/).length === 1) nuclei[0]!.stressed = true;
+    // einsilbige Wörter ohne Akzent sind betont, außer sie lehnen sich an (Artikel, kurze Pronomen …)
+    if (nuclei.length === 1 && !nuclei[0]!.stressed && !CLITICS.has(word)) nuclei[0]!.stressed = true;
     out.push(...nuclei);
   }
   return out;

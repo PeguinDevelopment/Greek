@@ -16,11 +16,13 @@
   import PlayButton from '../components/PlayButton.svelte';
   import ProgressBar from '../components/ProgressBar.svelte';
   import WordSheet from '../components/WordSheet.svelte';
-  import { todaysPlan } from '../plan';
+  import { EXTRA_ROUND, hasUnlearnedWords, todaysPlan } from '../plan';
 
   const MAX_STEP_SECONDS = 120;
 
-  let queue = $state<SessionStep[]>(untrack(() => todaysPlan(app).steps));
+  let { more = false }: { more?: boolean } = $props();
+
+  let queue = $state<SessionStep[]>(untrack(() => todaysPlan(app, new Date(), more ? EXTRA_ROUND : 0).steps));
   let index = $state(0);
   let revealed = $state(false);
   let unclear = $state<string[]>([]);
@@ -71,8 +73,8 @@
     sheet = wordId;
   }
 
-  function more() {
-    queue = todaysPlan(app).steps;
+  function moreRound() {
+    queue = todaysPlan(app, new Date(), EXTRA_ROUND).steps;
     index = 0;
     summary = { answers: 0, correct: 0, newWords: 0 };
   }
@@ -104,13 +106,14 @@
   <main class="scroll">
     {#if finished}
       {#if queue.length === 0}
-        <DoneCard title="Für heute ist alles erledigt" text="Es gibt gerade nichts Neues und nichts ist fällig. Schau gern in die anderen Bereiche.">
+        <DoneCard title="Für heute ist alles erledigt" text="Gerade ist nichts fällig. Du kannst freiwillig ein paar neue Wörter lernen oder in die anderen Bereiche schauen.">
           <button class="btn primary big" onclick={() => router.go('/', { replace: true })}>Zur Startseite</button>
+          {#if hasUnlearnedWords(app)}<button class="btn secondary big" onclick={moreRound}>Neue Wörter lernen</button>{/if}
         </DoneCard>
       {:else}
         <DoneCard title="Toll gemacht!" text="{summary.newWords} neue Wörter · {summary.correct} von {summary.answers} sicher verstanden">
           <button class="btn primary big" onclick={() => router.go('/', { replace: true })}>Zur Startseite</button>
-          <button class="btn secondary big" onclick={more}>Noch eine Runde</button>
+          {#if hasUnlearnedWords(app)}<button class="btn secondary big" onclick={moreRound}>Noch eine Runde</button>{/if}
         </DoneCard>
       {/if}
     {:else if step && sentence && !speak}
@@ -118,7 +121,7 @@
       <span class="cardtype"><Icon name="headphones" />Hören → Verstehen{step.kind === 'practice' ? ' · nochmal' : ''}</span>
       <div class="card sentence-card">
         {#key index}<PlayButton text={sentence.gr} size="xl" autoplay vary={step.kind !== 'new'} />{/key}
-        <PlayButton text={sentence.gr} size="sm" slow label="Langsam anhören" />
+        <PlayButton text={sentence.gr} slow label="langsam" variant="text" />
         {#if revealed}
           <div class="divider">Aufgedeckt</div>
           <GreekSentence {sentence} newWord={newWord?.id} focus={focusIds} {unclear} ontap={tap} />

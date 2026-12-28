@@ -57,6 +57,10 @@ describe('Tagesplanung', () => {
     for (const step of p1.steps) st = applyStep(st, step, { grade: 'good' }, { now: t0, scheduler: sch, sentence: (id) => sentences.find((x) => x.id === id) });
     const p2 = plan(st, new Date(t0.getTime() + 3_600_000));
     expect(p2.newWordIds.length).toBe(0);
+    // freiwillig mehr
+    const p3 = planSession({ now: new Date(t0.getTime() + 3_600_000), minutes: 20, words, sentences, state: st, scheduler: sch, targetRetention: 0.9, extraNew: 2 });
+    expect(p3.newWordIds.length).toBe(2);
+    expect(p3.newWordIds.some((id) => p1.newWordIds.includes(id))).toBe(false);
   });
 
   it('fällige Wörter werden in neuen Sätzen mitgelernt statt eigener Karten', () => {

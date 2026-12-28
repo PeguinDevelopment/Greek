@@ -7,7 +7,7 @@
   import Icon from '../components/Icon.svelte';
   import Koukos from '../components/Koukos.svelte';
   import TabBar from '../components/TabBar.svelte';
-  import { todaysPlan } from '../plan';
+  import { hasUnlearnedWords, todaysPlan } from '../plan';
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Καλημέρα!' : hour < 18 ? 'Γεια σου!' : 'Καλησπέρα!';
@@ -46,12 +46,17 @@
       <div class="hero-top">
         <div>
           <div class="eyebrow">Heute lernen</div>
-          <div class="hero-title">ca. {plan.estimatedMinutes} Minuten</div>
+          <div class="hero-title">{plan.steps.length === 0 ? 'Tagesziel geschafft' : `ca. ${plan.estimatedMinutes} ${plan.estimatedMinutes === 1 ? 'Minute' : 'Minuten'}`}</div>
         </div>
         <div class="ring" style="--p:{todayPercent}"><span>{todayPercent}%</span></div>
       </div>
       {#if plan.steps.length === 0}
-        <p class="small">Für heute ist alles geschafft. Neue Wörter kommen, sobald es neue Inhalte gibt – schau gern in die anderen Bereiche.</p>
+        {#if hasUnlearnedWords(app)}
+          <p class="small">Schön! Für heute ist nichts mehr fällig. Wenn du Lust hast, kannst du freiwillig weiterlernen.</p>
+          <button class="btn secondary big mt" onclick={() => router.go('/session?more=1')}>Noch ein paar neue Wörter <Icon name="arrow" /></button>
+        {:else}
+          <p class="small">Du hast alle Wörter dieser Version gelernt. Wiederholungen kommen von selbst wieder – schau gern in die anderen Bereiche.</p>
+        {/if}
       {:else}
         <ul class="hero-list">
           <li><b>{plan.newWordIds.length}</b> neue Wörter <em>· in neuen Sätzen</em></li>

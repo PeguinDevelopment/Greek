@@ -29,7 +29,7 @@
 {:else if first === 'lesson'}
   <LessonScreen id={second} test={r.query.get('test') === '1'} />
 {:else if first === 'session'}
-  <Session />
+  <Session more={r.query.get('more') === '1'} />
 {:else if first === 'words'}
   <WordsOverview />
 {:else if first === 'words-test'}

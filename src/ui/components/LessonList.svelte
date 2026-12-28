@@ -13,6 +13,10 @@
   const optional = $derived(lessons.filter((l) => l.optional));
   let modal = $state<LessonMeta | null>(null);
 
+  /** Fehlt nur die vorige Lektion desselben Bereichs, ist das die normale Reihenfolge – kein Warnhinweis. */
+  const ids = $derived(new Set(lessons.map((l) => l.id)));
+  const isSoft = (st: LessonState | undefined) => !!st && st.missing.every((p) => p.kind === 'lesson' && ids.has(p.id));
+
   function open(l: LessonMeta) {
     const st = states.get(l.id);
     if (st?.status === 'missing') modal = l;
@@ -23,16 +27,16 @@
 {#snippet item(l: LessonMeta, n: number)}
   {const st = $derived(states.get(l.id))}
   <button
-    class={['lesson', { done: st?.status === 'done', current: st?.status === 'recommended', missing: st?.status === 'missing', opt: l.optional }]}
+    class={['lesson', { done: st?.status === 'done', current: st?.status === 'recommended', missing: st?.status === 'missing', soft: isSoft(st), opt: l.optional }]}
     onclick={() => open(l)}>
     <span class="dot">
-      {#if st?.status === 'done'}<Icon name="check" />{:else if st?.status === 'missing'}<Icon name="alert" />{:else if l.optional}{''}{:else}{n}{/if}
+      {#if st?.status === 'done'}<Icon name="check" />{:else if l.optional}{''}{:else}{n}{/if}
     </span>
     <span class="l-main">
       <b>{l.title}</b>
       {#if l.subtitle}<small lang="el">{l.subtitle}</small>{/if}
-      {#if st?.status === 'recommended'}<span class="badge rec"><Icon name="arrow" />Empfohlen</span>{/if}
-      {#if st?.status === 'missing'}<span class="badge miss"><Icon name="info" />Erst {st.missing.length === 1 ? 'eine Sache' : `${st.missing.length} Sachen`} lernen</span>{/if}
+      {#if st?.status === 'recommended'}<span class="badge rec"><Icon name="arrow" />{l.recommendAtWords ? 'Empfohlen – deine Wörter brauchen das jetzt' : 'Empfohlen'}</span>{/if}
+      {#if st?.status === 'missing' && !isSoft(st)}<span class="badge miss"><Icon name="alert" />Voraussetzung fehlt</span>{/if}
     </span>
   </button>
 {/snippet}

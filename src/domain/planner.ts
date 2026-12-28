@@ -41,6 +41,8 @@ export interface PlanInput {
   /** Erfolgsquote der letzten Tage (0–1), falls bekannt */
   recentAccuracy?: number;
   targetRetention: number;
+  /** freiwillig mehr: so viele neue Wörter zusätzlich zum Tagesziel */
+  extraNew?: number;
 }
 
 export interface SessionPlan {
@@ -107,7 +109,8 @@ export function planSession(input: PlanInput): SessionPlan {
   const coverage = (s: Sentence) => s.lemmas.reduce((n, l) => n + (uncovered.has(l) ? 1 : 0), 0);
 
   // ── neue Wörter
-  const wanted = Math.max(0, Math.max(MIN_NEW, Math.min(MAX_NEW, dailyNewTarget(input.recentAccuracy, input.targetRetention))) - introducedToday);
+  const dailyTarget = Math.max(MIN_NEW, Math.min(MAX_NEW, dailyNewTarget(input.recentAccuracy, input.targetRetention)));
+  const wanted = Math.max(0, dailyTarget - introducedToday) + (input.extraNew ?? 0);
   const newSteps: SessionStep[] = [];
   const practiceSteps: SessionStep[] = [];
   const newWordIds: string[] = [];

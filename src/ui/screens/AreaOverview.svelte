@@ -14,6 +14,8 @@
   const states = $derived(app.lessonStates(area));
   const done = $derived(lessons.filter((l) => !l.optional && app.isLessonDone(l.id)).length);
   const total = $derived(lessons.filter((l) => !l.optional).length);
+  const optTotal = $derived(lessons.filter((l) => l.optional).length);
+  const optDone = $derived(lessons.filter((l) => l.optional && app.isLessonDone(l.id)).length);
 
   const familyWords = words.filter((w) => w.family);
   const familyLearned = $derived(familyWords.filter((w) => app.learner.items[itemId('word', w.id)]).length);
@@ -21,7 +23,7 @@
 </script>
 
 <div class="app">
-  <TopBar title={info.title} sub="{done} von {total} erledigt" />
+  <TopBar title={info.title} sub="{done} von {total} erledigt{optTotal ? ` · ${optDone} von ${optTotal} Vertiefungen` : ''}" />
   <main class="scroll">
     <p class="sec-note" style="margin:0 2px 12px">{info.description}</p>
     <LessonList {lessons} {states} />

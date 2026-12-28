@@ -17,11 +17,11 @@
       <p><Rich text={b.text} /></p>
     {:else if b.type === 'table'}
       <div class="card">
-        <table class="gtable">
+        <table class={['gtable', { 'data-first': b.head[0] !== '' }]}>
           <thead><tr>{#each b.head as h, j (j)}<th>{h}</th>{/each}</tr></thead>
           <tbody>
             {#each b.rows as row, r (r)}
-              <tr>{#each row as cell, c (c)}<td lang={c > 0 ? 'el' : undefined}><Rich text={cell} /></td>{/each}</tr>
+              <tr>{#each row as cell, c (c)}<td lang={c > 0 || b.head[0] !== '' ? 'el' : undefined}><Rich text={cell} /></td>{/each}</tr>
             {/each}
           </tbody>
         </table>

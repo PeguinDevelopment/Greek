@@ -49,8 +49,8 @@
         <p class="gr-sentence" lang="el">{s.gr}</p>
         <p class="de-sentence">{s.de}</p>
         <div class="row">
-          <PlayButton text={s.gr} slow label="Langsam anhören" />
-          <PlayButton text={s.gr} label="Normal anhören" />
+          <PlayButton text={s.gr} slow label="langsam" variant="text" />
+          <PlayButton text={s.gr} label="normal" variant="text" />
         </div>
       </div>
       <div class="card">

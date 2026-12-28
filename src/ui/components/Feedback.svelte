@@ -9,7 +9,7 @@
 <div class="feedback {correct ? 'good' : 'bad'}">
   <div class="row">
     <div class="grow">
-      <b><Icon name={correct ? 'check' : 'info'} />{correct ? 'Richtig!' : 'Nicht ganz'}</b>
+      <b class="fb-title"><Icon name={correct ? 'check' : 'info'} />{correct ? 'Richtig!' : 'Nicht ganz'}</b>
       {#if text}<p><Rich {text} /></p>{/if}
     </div>
     {#if correct && praise}<Koukos mood="happy" size={44} />{/if}

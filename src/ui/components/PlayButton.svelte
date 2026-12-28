@@ -12,7 +12,18 @@
     recording,
     label = 'Anhören',
     autoplay = false,
-  }: { text: string; size?: 'sm' | 'normal' | 'xl'; slow?: boolean; vary?: boolean; recording?: Blob; label?: string; autoplay?: boolean } = $props();
+    variant = 'round',
+  }: {
+    text: string;
+    size?: 'sm' | 'normal' | 'xl';
+    slow?: boolean;
+    vary?: boolean;
+    recording?: Blob;
+    label?: string;
+    autoplay?: boolean;
+    /** round = runder Knopf, text = kleiner Knopf mit Beschriftung */
+    variant?: 'round' | 'text';
+  } = $props();
 
   let playing = $state(false);
 
@@ -30,6 +41,10 @@
   });
 </script>
 
-<button class={[`btn round ${size === 'xl' ? 'xl' : size === 'sm' ? 'sm' : ''}`, { playing }]} aria-label={label} onclick={play}>
+{#if variant === 'text'}
+  <button class="btn secondary sm" onclick={play}><Icon name={slow ? 'slow' : 'play'} />{label}</button>
+{:else}
+  <button class={[`btn round ${size === 'xl' ? 'xl' : size === 'sm' ? 'sm' : ''}`, { playing }]} aria-label={label} onclick={play}>
   <Icon name={playing ? 'speaker' : 'play'} />
 </button>
+{/if}

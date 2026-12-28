@@ -21,6 +21,13 @@ button:disabled, .btn:disabled { opacity: .45; cursor: default; }
 .gr-sentence .g::after { font-size: .42em; vertical-align: super; margin-left: 2px; }
 
 /* Rich-Text */
+.gtable.data-first td:first-child { font-size: inherit; width: auto; text-align: left; padding-left: 14px; }
+.rich .hl { padding: 0 1px; border-radius: 4px; }
+.ilink { text-align: left; }
+.feedback .fb-title { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.feedback.good .fb-title { color: var(--ok); }
+.feedback.bad .fb-title { color: var(--warn); }
+.lesson.missing.soft .dot { background: var(--surface2); color: var(--muted); }
 .rich .g-m, .rich .g-f, .rich .g-n { font-weight: 650; }
 .rich i { font-style: italic; }
 .gtable td .rich { font-family: var(--font-gr); }
