@@ -48,13 +48,24 @@ Die App ist danach unter <https://peguindevelopment.github.io/Greek/> erreichbar
 
 1. Öffne <https://github.com/PeguinDevelopment/Greek/releases/new>.
 2. Fülle das Formular aus:
-   - **Tag:** `v0.1.0` (existiert nach dem Push schon)
-   - **Titel:** `LearnGreek 0.1.0 – die erste Version`
-   - **Beschreibung:** den Abschnitt „LearnGreek 0.1.0“ aus [CHANGELOG.md](CHANGELOG.md) einfügen (ohne die Überschrift)
+   - **Tag:** `v1.0.0` (existiert nach dem Push schon)
+   - **Titel:** `LearnGreek 1.0.0 – jetzt mit echten Stimmen`
+   - **Beschreibung:** den Abschnitt „LearnGreek 1.0.0“ aus [CHANGELOG.md](CHANGELOG.md) einfügen (ohne die Überschrift)
 3. Klicke auf **Publish release**.
 
-Mit der GitHub-CLI (`gh`) geht das auch in einem Befehl:
+Mit der GitHub-CLI (`gh`) geht das auch per Befehl. Einmalig installieren und mit dem Konto **PeguinDevelopment** anmelden:
 
-```sh
-gh release create v0.1.0 --title "LearnGreek 0.1.0 – die erste Version" --notes-file CHANGELOG.md
+```powershell
+winget install --id GitHub.cli
+gh auth login
+```
+
+Dann das Release anlegen (PowerShell, im Projektordner). Der Befehl nimmt nur den Abschnitt der neuesten Version aus der CHANGELOG.md, also alles zwischen der ersten und der zweiten `## `-Überschrift:
+
+```powershell
+$log = Get-Content CHANGELOG.md -Encoding utf8
+$heads = @(0..($log.Count - 1) | Where-Object { $log[$_] -like '## *' })
+$log[($heads[0] + 1)..($heads[1] - 1)] -join "`n" | Set-Content release-notes.md -Encoding utf8
+gh release create v1.0.0 --repo PeguinDevelopment/Greek --title "LearnGreek 1.0.0 – jetzt mit echten Stimmen" --notes-file release-notes.md --latest
+Remove-Item release-notes.md
 ```
