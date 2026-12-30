@@ -24,6 +24,8 @@
   const modeInfo = $derived(TODAY_MODES.find((m) => m.id === mode)!);
   const todayPercent = $derived(Math.min(100, Math.round((app.secondsToday / 60 / app.settings.minutesPerDay) * 100)));
   const recommended = $derived(app.recommended().slice(0, 3));
+  /** Themen-Lektion „Alle Pronomen“: empfohlen, sobald die Grammatik-Lektion zu den Pronomen erledigt ist */
+  const pronounsNext = $derived(app.isLessonDone('g3') && !app.learner.vocab['pronouns']);
   const alphabetFirst = $derived(!app.isLessonDone('a3'));
 
   function areaStatus(a: AreaInfo): { text: string; done?: boolean } {
@@ -84,9 +86,16 @@
       {/if}
     </section>
 
-    {#if recommended.length}
+    {#if recommended.length || pronounsNext}
       <h2 class="sec">Als Nächstes empfohlen</h2>
       <div class="reco">
+        {#if pronounsNext}
+          <button class="reco-item" onclick={() => router.go('/round/learn/pronouns')}>
+            <AreaIcon area={areaInfo('words')} />
+            <span><b>Alle Pronomen</b><small>Wortschatz · Themen-Lektion nach der Grammatik</small></span>
+            <Icon name="arrow" cls="chev" />
+          </button>
+        {/if}
         {#each recommended as r (r.lessonId)}
           {const l = $derived(getLesson(r.lessonId))}
           {#if l}
