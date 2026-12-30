@@ -9,6 +9,10 @@ import { lessonStates, type LessonState, type PrereqContext } from '../domain/pr
 import { stages } from '../domain/progress';
 import { MemoryScheduler } from '../domain/scheduler';
 import { completeLesson, markWordsKnown, type ApplyContext } from '../domain/session';
+import { applyRound, setMnemonic, type RoundResult } from '../domain/round';
+import { completeStageLessons, type VocabLesson } from '../domain/lessons';
+import { recordAnswer, setManual, type Prompt, type Verdict } from '../domain/conjugation';
+import { recordBest } from '../domain/memory';
 import { dayKey } from '../domain/text';
 
 const SAVE_DELAY_MS = 400;
@@ -84,6 +88,35 @@ export class AppStore {
 
   markWordsKnown(ids: readonly string[]): void {
     this.setLearner(markWordsKnown(this.state.learner, ids, this.ctx()));
+  }
+
+  /** Stufen-Test bestanden: Wörter gelten als bekannt, Lektionen der Stufe als sicher */
+  passStage(ids: readonly string[], lessons: readonly VocabLesson[]): void {
+    const now = new Date();
+    this.setLearner(completeStageLessons(markWordsKnown(this.state.learner, ids, this.ctx(now)), lessons, now));
+  }
+
+  finishRound(result: RoundResult): void {
+    this.setLearner(applyRound(this.state.learner, result, this.ctx()));
+  }
+
+  setMnemonic(wordId: string, text: string): void {
+    this.setLearner(setMnemonic(this.state.learner, wordId, text));
+  }
+
+  setConjugationChoice(kind: 'verbs' | 'tenses', patch: Record<string, boolean>): void {
+    this.setLearner(setManual(this.state.learner, kind, patch));
+  }
+
+  recordConjugation(p: Prompt, verdict: Verdict): void {
+    this.setLearner(recordAnswer(this.state.learner, p, verdict, new Date()));
+  }
+
+  /** Memory-Runde fertig: gibt zurück, ob es die beste Runde für diese Einstellung war */
+  recordMemory(key: string, moves: number, seconds: number): boolean {
+    const r = recordBest(this.state.learner, key, moves, seconds);
+    if (r.best) this.setLearner(r.state);
+    return r.best;
   }
 
   isLessonDone(id: string): boolean {

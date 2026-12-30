@@ -8,7 +8,7 @@
   import LessonScreen from './ui/screens/LessonScreen.svelte';
   import Listening from './ui/screens/Listening.svelte';
   import Progress from './ui/screens/Progress.svelte';
-  import Session from './ui/screens/Session.svelte';
+  import RoundRoute from './ui/screens/RoundRoute.svelte';
   import StageTest from './ui/screens/StageTest.svelte';
   import Welcome from './ui/screens/Welcome.svelte';
   import WordsOverview from './ui/screens/WordsOverview.svelte';
@@ -28,8 +28,8 @@
   {#key second}<AreaOverview area={second as keyof typeof lessonsByArea} />{/key}
 {:else if first === 'lesson'}
   <LessonScreen id={second} test={r.query.get('test') === '1'} />
-{:else if first === 'session'}
-  <Session more={r.query.get('more') === '1'} />
+{:else if first === 'round'}
+  {#key r.path}<RoundRoute kind={second} a={r.parts[2]} b={r.parts[3]} />{/key}
 {:else if first === 'words'}
   <WordsOverview />
 {:else if first === 'words-test'}

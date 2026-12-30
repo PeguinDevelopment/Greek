@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { getVerb, letterKind, letters, formOf, verbs, words } from '../src/content';
 import { emptyLearner } from '../src/data/appState';
-import { checkAnswer, countToday, nextPrompt, optionsFor, promptPool, recordAnswer, setManual, tenseActive, verbActive, weakest } from '../src/domain/conjugation';
+import { checkAnswer, countToday, nextPrompt, optionsFor, promptPool, recordAnswer, setManual, tenseActive, verbActive, weakest, type Prompt } from '../src/domain/conjugation';
 import { buildDeck, isPair, recordBest } from '../src/domain/memory';
 import { itemId } from '../src/domain/model';
 import { MemoryScheduler } from '../src/domain/scheduler';
@@ -62,7 +62,7 @@ describe('Konjugations-Training', () => {
   });
   it('Abfragen mischen: nie zweimal hintereinander dasselbe Verb', () => {
     const pool = promptPool([getVerb('grafo')!, getVerb('leo')!, getVerb('kano')!], ['present', 'aorist']);
-    let last;
+    let last: Prompt | undefined;
     const r = rng(3);
     for (let i = 0; i < 30; i++) {
       const p = nextPrompt(pool, {}, last, r)!;

@@ -3,7 +3,9 @@
 //   #/areas               Bereiche
 //   #/area/<areaId>       Übersicht eines Bereichs
 //   #/lesson/<id>?test=1  Lektion (optional als Kurztest)
-//   #/session             Heute lernen
+//   #/round/today/<modus> Heute lernen (recommended, new, solo, sentences)
+//   #/round/learn/<lektion>, #/round/review/<lektion>/<solo|sentences>
+//   #/round/due/<modus>, #/round/problems/<modus>
 //   #/words, #/words-test/<stufe>, #/listen, #/progress
 
 export interface Route {

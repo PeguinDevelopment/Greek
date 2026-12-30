@@ -85,7 +85,7 @@ export function migrate(raw: unknown): AppState {
     stats: isObject(conj.stats) ? conj.stats : {},
     day: isObject(conj.day) && typeof conj.day.day === 'string' && typeof conj.day.count === 'number' ? conj.day : empty.conjugation.day,
   };
-  for (const [key, p] of Object.entries(learner.items)) {
+  for (const [key, p] of Object.entries(learner.items as Record<string, unknown>)) {
     if (!/^(word|letter|grammar):/.test(key) || !isObject(p) || !isObject(p.card) || typeof p.card.due !== 'string') {
       throw new StateFormatError(`Ungültiger Eintrag: ${key}`);
     }

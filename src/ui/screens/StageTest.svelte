@@ -13,6 +13,7 @@
   import PlayButton from '../components/PlayButton.svelte';
   import ProgressBar from '../components/ProgressBar.svelte';
   import TopBar from '../components/TopBar.svelte';
+  import { catalog } from '../vocab';
 
   let { stage }: { stage: number } = $props();
   const PASS = 0.8;
@@ -38,7 +39,7 @@
   function next() {
     if (index + 1 >= questions.length) {
       finished = true;
-      if (passed) app.markWordsKnown(open.map((w) => w.id));
+      if (passed) app.passStage(open.map((w) => w.id), catalog.stages.find((x) => x.stage === stage)?.lessons ?? []);
     } else {
       index++;
       picked = null;

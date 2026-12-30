@@ -13,6 +13,8 @@ import type { Letter } from './types';
 export * from './types';
 export * from './verbs';
 export { LETTER_KINDS, letterKind, type LetterKind } from './alphabet';
+export { hasImage, imageOf } from './images';
+export { PRONOUN_TABLE, PRONOUN_WORDS } from './pronouns';
 
 // Starter-Inhalt (von Hand) plus Inhalt aus der Pipeline (pipeline/build.py, Tatoeba + Wiktionary).
 // Die Pipeline-Wörter kommen nach den Starter-Wörtern, in i+1-Reihenfolge.
@@ -29,7 +31,7 @@ export { alphabetLessons, letters, grammarLessons, familySituations, familyTasks
 export const STAGE_SIZE = 25;
 
 /** Alle Lektionen, die in Übersichten erscheinen, je Bereich in Anzeigereihenfolge */
-export const lessonsByArea: Record<Exclude<AreaId, 'words' | 'listening'>, readonly LessonMeta[]> = {
+export const lessonsByArea: Record<Exclude<AreaId, 'words' | 'listening' | 'verbs'>, readonly LessonMeta[]> = {
   alphabet: alphabetLessons,
   grammar: grammarLessons,
   sounds: soundSets,

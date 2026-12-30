@@ -30,6 +30,10 @@ export const ICONS = {
   chev: '<path d="M9 5l7 7-7 7"/>',
   refresh: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>',
   skip: '<path d="M5 5l9 7-9 7zM17 5v14"/>',
+  verb: '<path d="M4 6h10M4 12h7M4 18h10"/><path d="M15 14l3 3 4-6"/>',
+  cards: '<rect x="3" y="6" width="11" height="14" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v12"/>',
+  keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 } as const;
 
 export type IconName = keyof typeof ICONS;

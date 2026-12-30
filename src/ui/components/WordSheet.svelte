@@ -1,9 +1,10 @@
 <script lang="ts">
-  // Wortansicht als Bottom-Sheet: Bedeutung, Formen, Beispielsätze, Gedächtnisstand.
+  // Wortansicht als Bottom-Sheet: Bedeutung, Formen, Beispielsätze, eigene Eselsbrücke, Gedächtnisstand.
   import { getWord, sentencesWith } from '../../content';
   import { itemId } from '../../domain/model';
   import { app } from '../../stores/app.svelte';
   import Icon from './Icon.svelte';
+  import Mnemonic from './Mnemonic.svelte';
   import PlayButton from './PlayButton.svelte';
 
   let {
@@ -57,6 +58,7 @@
         {/each}
       </ul>
     {/if}
+    <div class="mt"><Mnemonic {wordId} /></div>
     {#if progress}
       <div class="memory">
         <span>Im Gedächtnis</span>

@@ -7,14 +7,21 @@
   import Icon from '../components/Icon.svelte';
   import Koukos from '../components/Koukos.svelte';
   import TabBar from '../components/TabBar.svelte';
-  import { hasUnlearnedWords, todaysPlan } from '../plan';
+  import { today, TODAY_MODES } from '../vocab';
+  import { planEmpty, type TodayMode } from '../../domain/today';
+  import { PASSES } from '../../domain/lessons';
+  import { countToday } from '../../domain/conjugation';
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Καλημέρα!' : hour < 18 ? 'Γεια σου!' : 'Καλησπέρα!';
 
-  const plan = $derived(todaysPlan(app));
+  let mode = $state<TodayMode>('recommended');
+  let choosing = $state(false);
+  const plan = $derived(today(app, mode));
+  const empty = $derived(planEmpty(plan));
   const reviews = $derived(plan.reviewWordIds.length);
-  const grammarDue = $derived(plan.steps.filter((s) => s.kind === 'grammar' || s.kind === 'letter').length);
+  const grammarDue = $derived(plan.letterIds.length + plan.grammarIds.length);
+  const modeInfo = $derived(TODAY_MODES.find((m) => m.id === mode)!);
   const todayPercent = $derived(Math.min(100, Math.round((app.secondsToday / 60 / app.settings.minutesPerDay) * 100)));
   const recommended = $derived(app.recommended().slice(0, 3));
   const alphabetFirst = $derived(!app.isLessonDone('a3'));
@@ -25,6 +32,7 @@
       return { text: `Stufe ${current} · ${app.learnedWords} Wörter` };
     }
     if (a.id === 'listening') return { text: 'Podcasts & Videos' };
+    if (a.id === 'verbs') return { text: `${countToday(app.learner, new Date())}/${app.settings.conjugationGoal} heute` };
     const list = lessonsByArea[a.id].filter((l) => !l.optional);
     const done = list.filter((l) => app.isLessonDone(l.id)).length;
     if (done === list.length) return { text: 'abgeschlossen', done: true };
@@ -46,24 +54,30 @@
       <div class="hero-top">
         <div>
           <div class="eyebrow">Heute lernen</div>
-          <div class="hero-title">{plan.steps.length === 0 ? 'Tagesziel geschafft' : `ca. ${plan.estimatedMinutes} ${plan.estimatedMinutes === 1 ? 'Minute' : 'Minuten'}`}</div>
+          <div class="hero-title">{empty ? 'Tagesziel geschafft' : `ca. ${plan.estimatedMinutes} ${plan.estimatedMinutes === 1 ? 'Minute' : 'Minuten'}`}</div>
         </div>
         <div class="ring" style="--p:{todayPercent}"><span>{todayPercent}%</span></div>
       </div>
-      {#if plan.steps.length === 0}
-        {#if hasUnlearnedWords(app)}
-          <p class="small">Schön! Für heute ist nichts mehr fällig. Wenn du Lust hast, kannst du freiwillig weiterlernen.</p>
-          <button class="btn secondary big mt" onclick={() => router.go('/session?more=1')}>Noch ein paar neue Wörter <Icon name="arrow" /></button>
-        {:else}
-          <p class="small">Du hast alle Wörter dieser Version gelernt. Wiederholungen kommen von selbst wieder – schau gern in die anderen Bereiche.</p>
-        {/if}
+      {#if empty}
+        <p class="small">{mode === 'recommended' ? 'Schön! Für heute ist nichts mehr fällig.' : `„${modeInfo.title}“: gerade nichts dran.`} Du kannst eine Lektion unter Wortschatz frei wiederholen oder etwas anderes wählen.</p>
       {:else}
         <ul class="hero-list">
-          <li><b>{plan.newWordIds.length}</b> neue Wörter <em>· in neuen Sätzen</em></li>
-          {#if reviews > 0}<li><b>{reviews}</b> Wiederholungen {#if plan.coveredByNew > 0}<em>· davon {plan.coveredByNew} in den neuen Sätzen</em>{/if}</li>{/if}
+          {#if plan.lesson}<li><b>{plan.lesson.lesson.title}</b> <em>· Durchgang {plan.lesson.pass} von {PASSES}{plan.lesson.pass === 1 ? ` · ${plan.lesson.lesson.wordIds.length} neue Wörter` : ''}</em></li>{/if}
+          {#if reviews > 0}<li><b>{reviews}</b> Wiederholungen <em>· {mode === 'solo' ? 'solo' : mode === 'sentences' ? 'in Sätzen' : 'solo und in Sätzen'}</em></li>{/if}
           {#if grammarDue > 0}<li><b>{grammarDue}</b> Buchstaben & Grammatik <em>· kurz auffrischen</em></li>{/if}
         </ul>
-        <button class="btn primary big" onclick={() => router.go('/session')}>Los geht's <Icon name="arrow" /></button>
+        <button class="btn primary big" onclick={() => router.go(`/round/today/${mode}`)}>Los geht's <Icon name="arrow" /></button>
+      {/if}
+      <button class="ilink" onclick={() => (choosing = !choosing)}><Icon name="chev" />{mode === 'recommended' ? 'Anders lernen?' : `Gewählt: ${modeInfo.title}`}</button>
+      {#if choosing}
+        <div class="modes">
+          {#each TODAY_MODES as m (m.id)}
+            <button class={['mode', { on: m.id === mode }]} onclick={() => { mode = m.id; choosing = false; }}>
+              <span><b>{m.title}</b><small class="muted-t">{m.text}</small></span>
+              {#if m.id === mode}<Icon name="check" />{/if}
+            </button>
+          {/each}
+        </div>
       {/if}
       {#if alphabetFirst}
         <button class="ilink" onclick={() => router.go('/area/alphabet')}><Icon name="info" />Tipp: Lern zuerst die Buchstaben – dann kannst du alles lesen.</button>

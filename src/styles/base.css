@@ -108,6 +108,7 @@ b { font-weight: 650; }
 .a-gram { background: var(--c3-bg); color: var(--c3); } .a-laute { background: var(--c4-bg); color: var(--c4); }
 .a-nach { background: var(--c5-bg); color: var(--c5); } .a-hoer { background: var(--c6-bg); color: var(--c6); }
 .a-fam { background: var(--c6-bg); color: var(--c6); }
+.a-verb { background: var(--c3-bg); color: var(--c3); }
 .areas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .area { background: var(--surface); border-radius: var(--r-card); padding: 11px 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); border: var(--card-border); }
 .area b { font-size: 12.5px; line-height: 1.25; }

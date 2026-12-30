@@ -14,6 +14,7 @@ export interface AreaInfo {
 export const AREAS: AreaInfo[] = [
   { id: 'alphabet', title: 'Alphabet & Aussprache', description: 'Buchstaben lesen und richtig aussprechen', icon: 'alpha', cls: 'a-alpha', path: '/area/alphabet' },
   { id: 'words', title: 'Wortschatz', description: 'Die häufigsten Wörter in echten Sätzen', icon: 'book', cls: 'a-words', path: '/words' },
+  { id: 'verbs', title: 'Verben konjugieren', description: 'Verbtabellen und Formen-Training', icon: 'verb', cls: 'a-verb', path: '/verbs' },
   { id: 'grammar', title: 'Grammatik', description: 'Kurz, farbig und nur das Wichtige', icon: 'table', cls: 'a-gram', path: '/area/grammar' },
   { id: 'sounds', title: 'Laute unterscheiden', description: 'Hörtraining für schwierige Laute', icon: 'ear', cls: 'a-laute', path: '/area/sounds' },
   { id: 'shadowing', title: 'Nachsprechen', description: 'Mitsprechen und die Satzmelodie vergleichen', icon: 'wave', cls: 'a-nach', path: '/area/shadowing' },

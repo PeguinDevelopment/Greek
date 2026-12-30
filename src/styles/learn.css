@@ -1,0 +1,139 @@
+/* Wortschatz-Lektionen, Übungsrunden, Alphabet-Übersicht, Memory und Konjugation (Version 1.1) */
+
+/* Bild zu einem Wort */
+.word-img { display: block; margin: 0 auto; width: var(--img, 96px); height: var(--img, 96px); }
+
+/* Bausteine (Buchstaben und Wörter) */
+.tile-answer { min-height: 58px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px; border-bottom: 2px solid var(--line); margin-bottom: 14px; }
+.tile-ph { color: var(--muted); font-size: 13px; }
+.tile-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
+.tile { font-family: var(--font-gr); font-size: 19px; min-width: 42px; padding: 9px 12px; border-radius: var(--r-btn); background: var(--surface); border: 2px solid var(--line); box-shadow: var(--shadow); }
+.tile:disabled { opacity: .25; }
+.tile.on { border-color: var(--accent); background: var(--accent-soft); }
+.tile-answer.good .tile { border-color: var(--ok); }
+.tile-answer.bad .tile { border-color: var(--bad); }
+
+/* Satz mit Lücke / Wörter zum Antippen */
+.gap-sentence { font-family: var(--font-gr); font-size: 21px; line-height: 1.6; text-align: center; margin: 6px 0 4px; }
+.gap-sentence .blank { display: inline-block; min-width: 64px; border-bottom: 3px solid var(--accent); color: var(--accent-strong); font-weight: 650; }
+.tap-sentence { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 14px; }
+.tap-sentence .tile.good { border-color: var(--ok); background: #DCFCE7; }
+.tap-sentence .tile.bad { border-color: var(--bad); background: #FEE2E2; }
+
+.ex-card { text-align: center; display: grid; gap: 10px; justify-items: center; padding: 20px 16px; }
+.ex-card .read-word { font-size: 40px; line-height: 1.1; }
+.ex-card .de-prompt { font-size: 22px; font-weight: 650; }
+.ex-card .sub { color: var(--muted); font-size: 13px; }
+
+/* Eselsbrücke */
+.mnemo { width: 100%; text-align: left; }
+.mnemo label { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.mnemo label .ic { width: 16px; height: 16px; color: var(--warn); }
+.mnemo textarea { width: 100%; min-height: 56px; resize: vertical; font: inherit; font-size: 14px; padding: 9px 11px; border-radius: var(--r-icon); border: 1.5px solid var(--line); background: var(--surface); color: var(--text); }
+.mnemo textarea:focus { outline: none; border-color: var(--accent); }
+.mnemo-show { display: flex; gap: 6px; font-size: 13.5px; margin-top: 8px; }
+.mnemo-show .ic { width: 16px; height: 16px; color: var(--warn); flex: none; margin-top: 1px; }
+
+/* Lektionen im Wortschatz */
+.vlessons { display: grid; gap: 10px; }
+.vlesson { display: flex; gap: 12px; align-items: center; background: var(--surface); border-radius: var(--r-card); padding: 12px 14px; box-shadow: var(--shadow); border: var(--card-border); text-align: left; width: 100%; }
+.vlesson.current { outline: 2px solid var(--accent); }
+.vlesson .l-main { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.vlesson .l-words { font-family: var(--font-gr); font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.passdots { display: flex; gap: 5px; align-items: center; }
+.passdots i { width: 22px; height: 6px; border-radius: 99px; background: var(--track); }
+.passdots i.on { background: var(--ok); }
+.passdots i.next { background: var(--accent-soft); outline: 1.5px solid var(--accent); }
+.passdots small { margin-left: 6px; }
+.stage-head { display: flex; align-items: baseline; gap: 8px; margin: 18px 2px 8px; }
+.stage-head b { font-family: var(--font-head); font-size: 15px; }
+.stage-head small { margin-left: auto; }
+.review-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.review-row .btn { justify-content: flex-start; }
+.sheet-list { display: grid; gap: 8px; margin: 10px 0 14px; }
+.sheet-list .btn { justify-content: flex-start; text-align: left; }
+.sheet-list .btn small { margin-left: auto; color: inherit; opacity: .75; }
+.word-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+
+/* Pronomen-Tabelle */
+.ptable td:not(:first-child) { font-family: var(--font-gr); }
+
+/* Heute lernen: Auswahl */
+.modes { display: grid; gap: 8px; margin-top: 12px; }
+.mode { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: var(--r-btn); background: var(--surface2); text-align: left; width: 100%; border: 2px solid transparent; }
+.mode.on { border-color: var(--accent); background: var(--accent-soft); }
+.mode span { flex: 1; display: grid; }
+.mode small { font-size: 12px; }
+
+/* Alphabet-Übersicht */
+.legend-kinds { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; margin-bottom: 10px; }
+.legend-kinds span { display: inline-flex; align-items: center; gap: 5px; }
+.legend-kinds i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.abc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.abc .wide { grid-column: span 2; }
+.lt { position: relative; display: grid; justify-items: center; gap: 1px; padding: 10px 4px 8px; border-radius: var(--r-icon); border: 2px solid transparent; font-family: var(--font-gr); }
+.lt b { font-size: 22px; font-weight: 600; }
+.lt small { font-family: var(--font); font-size: 11.5px; color: var(--text); opacity: .8; }
+.lt .warn { position: absolute; top: 4px; right: 5px; width: 14px; height: 14px; color: var(--bad); }
+.lt .done { position: absolute; top: 4px; left: 5px; width: 13px; height: 13px; color: var(--ok); }
+.k-same { background: #DCFCE7; border-color: #86EFAC; }
+.k-math { background: #DBEAFE; border-color: #93C5FD; }
+.k-false { background: #FEE2E2; border-color: #FCA5A5; }
+.k-combo { background: #F3E8FF; border-color: #D8B4FE; }
+.k-variable { background: #FFEDD5; border-color: #FDBA74; }
+
+/* Memory */
+.mem-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 8px; }
+.mem-card { aspect-ratio: 3 / 4; border-radius: var(--r-icon); display: grid; place-items: center; font-family: var(--font-gr); font-size: 24px; font-weight: 600; background: var(--accent); color: var(--accent-ink); box-shadow: var(--shadow); padding: 4px; text-align: center; overflow-wrap: anywhere; }
+.mem-card.open { background: var(--surface); color: var(--text); border: 2px solid var(--accent); }
+.mem-card.found { background: #DCFCE7; color: var(--text); border: 2px solid var(--ok); }
+.mem-card .sound { font-family: var(--font); font-size: 13px; font-weight: 650; }
+.mem-card .word { font-size: 14px; }
+.mem-card .ic { width: 26px; height: 26px; }
+.mem-stats { display: flex; justify-content: space-between; font-size: 13px; font-weight: 650; color: var(--muted); margin-bottom: 10px; }
+.opt-group { margin-bottom: 14px; }
+.opt-group > b { display: block; font-size: 13px; margin-bottom: 6px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { padding: 7px 12px; border-radius: 99px; background: var(--surface2); font-size: 13.5px; font-weight: 600; border: 2px solid transparent; }
+.seg button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+
+/* Verben */
+.verb-list { display: grid; gap: 6px; }
+.verb-row { display: flex; align-items: center; gap: 10px; background: var(--surface); border: var(--card-border); border-radius: var(--r-icon); padding: 10px 12px; text-align: left; width: 100%; }
+.verb-row .grow { display: grid; }
+.verb-row b { font-family: var(--font-gr); font-size: 16px; }
+.irr-mark { color: var(--bad); font-weight: 800; }
+.check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; flex: none; background: var(--surface); }
+.check.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.check .ic { width: 15px; height: 15px; }
+.conj-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.conj-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.conj-table td:first-child { color: var(--muted); font-size: 12.5px; width: 38%; }
+.conj-table td.f { font-family: var(--font-gr); }
+.conj-table .irr { color: var(--bad); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.conj-table .none { color: var(--muted); }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tabs button { flex: 1; padding: 9px; border-radius: var(--r-btn); background: var(--surface2); font-weight: 650; }
+.tabs button.on { background: var(--accent); color: var(--accent-ink); }
+.conj-prompt { text-align: center; display: grid; gap: 6px; padding: 22px 16px; }
+.conj-prompt .who { font-family: var(--font-gr); font-size: 22px; font-weight: 650; }
+.conj-prompt .verb { font-family: var(--font-gr); font-size: 30px; font-weight: 700; }
+.conj-prompt .tense { display: inline-block; justify-self: center; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: 13px; padding: 4px 11px; border-radius: 99px; }
+.conj-input { width: 100%; font-family: var(--font-gr); font-size: 22px; padding: 12px 14px; border-radius: var(--r-btn); border: 2px solid var(--line); background: var(--surface); color: var(--text); text-align: center; }
+.conj-input:focus { outline: none; border-color: var(--accent); }
+.conj-input.good { border-color: var(--ok); }
+.conj-input.almost { border-color: var(--warn); }
+.conj-input.bad { border-color: var(--bad); }
+.kbd { display: grid; gap: 6px; margin-top: 10px; }
+.kbd-row { display: flex; gap: 4px; justify-content: center; }
+.kbd button { flex: 1; max-width: 40px; padding: 10px 0; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-family: var(--font-gr); font-size: 17px; }
+.kbd button.wide { max-width: 72px; font-family: var(--font); font-size: 13px; font-weight: 650; }
+.goal { display: flex; align-items: center; gap: 10px; }
+.goal .bar { flex: 1; height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
+.goal .bar div { height: 100%; background: var(--ok); }
+.feedback.almost { background: #FEF3C7; }
+.feedback.almost b { color: var(--new-ink); }
+.sheet-title { font-family: var(--font-head); font-size: 20px; margin: 0; }
+.vlesson .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); font-weight: 750; flex: none; }
+.vlesson.done .num { background: var(--ok); color: #fff; }
+.vlesson .num .ic { width: 18px; height: 18px; }
