@@ -154,6 +154,13 @@ const list: [gr: string, de: string, lemmas: string][] = [
   ['Ο παππούς μου μιλάει πολύ.', 'Mein Opa redet viel.', 'o pappous mou milao poly'],
   ['Αγαπώ την οικογένειά σου.', 'Ich liebe deine Familie.', 'agapo o oikogeneia sou'],
   ['Η οικογένειά μου είναι εκεί.', 'Meine Familie ist dort.', 'o oikogeneia mou eimai ekei'],
+  // Themen-Lektion „Alle Pronomen“
+  ['Εσείς τι θέλετε;', 'Was wollt ihr?', 'eseis ti thelo'],
+  ['Και εσείς;', 'Und ihr? / Und Sie?', 'kai eseis'],
+  ['Αυτοί είναι φίλοι μου.', 'Das sind meine Freunde.', 'aftoi eimai filos mou'],
+  ['Αυτοί δεν ξέρουν.', 'Sie wissen es nicht.', 'aftoi den xero'],
+  ['Με ξέρεις;', 'Kennst du mich?', 'me_pron xero'],
+  ['Δεν με θέλει.', 'Er will mich nicht.', 'den me_pron thelo'],
 ];
 
 export const sentences: Sentence[] = list.map(([gr, de, lemmas], i) => ({

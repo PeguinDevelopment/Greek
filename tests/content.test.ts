@@ -3,9 +3,7 @@ import {
   allLessons, alphabetLessons, familySituations, getLesson, getSentence, grammarLessons, letters, sentences, shadowLessons, soundSets, STAGE_SIZE, words,
 } from '../src/content';
 import { stages } from '../src/domain/progress';
-import type { LearnerState } from '../src/domain/model';
-
-const emptyLearner = (): LearnerState => ({ items: {}, lessons: {}, history: [] });
+import { emptyLearner } from '../src/data/appState';
 import { tokenize } from '../src/domain/text';
 
 const wordById = new Map(words.map((w) => [w.id, w]));

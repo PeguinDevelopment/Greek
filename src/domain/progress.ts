@@ -1,12 +1,13 @@
 // Kennzahlen für Übersichten und „Fortschritt“.
 import { itemId, parseItemId, type ItemId, type LearnerState, type Word } from './model';
-import { COST_SECONDS, isFundament } from './planner';
+import { isFundament, SECONDS_PER_EXERCISE } from './today';
+import { REVIEW_REPS } from './exercises';
 import type { MemoryScheduler } from './scheduler';
 import { dayKey } from './text';
 
 /** Wörter einer Wortstufe: die Wörter ohne Familien-Paket, nach Rang, in Blöcken zu `stageSize`. */
 export function stageWords(words: readonly Word[], stage: number, stageSize: number): Word[] {
-  const regular = words.filter((w) => !w.family).sort((a, b) => a.rank - b.rank);
+  const regular = words.filter(inStages).sort((a, b) => a.rank - b.rank);
   return regular.slice((stage - 1) * stageSize, stage * stageSize);
 }
 
@@ -20,8 +21,11 @@ export interface StageInfo {
   examples: string[];
 }
 
+/** Wörter in den Stufen: ohne Familien-Paket und Themen-Wörter */
+export const inStages = (w: Word): boolean => !w.family && !w.theme;
+
 export function stages(words: readonly Word[], state: LearnerState, stageSize: number): StageInfo[] {
-  const regular = words.filter((w) => !w.family);
+  const regular = words.filter(inStages);
   const max = Math.ceil(regular.length / stageSize);
   const out: StageInfo[] = [];
   for (let s = 1; s <= max; s++) {
@@ -94,14 +98,15 @@ export function forecast(
     const d = Math.floor((new Date(p.card.due).getTime() - start.getTime()) / 86_400_000);
     dueByDay[Math.max(0, Math.min(days - 1, d))]! += d < days ? 1 : 0;
   }
-  // Neue Sätze kosten jeden Tag etwa gleich viel
-  const newSeconds = 7 * (COST_SECONDS.new + COST_SECONDS.practice);
+  // Ein Durchgang einer Lektion kostet jeden Tag etwa gleich viel (8 Wörter × 5 Übungen)
+  const newSeconds = 8 * 5 * SECONDS_PER_EXERCISE;
+  const perReview = REVIEW_REPS * SECONDS_PER_EXERCISE;
   const budget = minutesPerDay * 60;
   let carry = 0;
   return dueByDay.map((n, i) => {
     const reviews = n + carry;
-    const reviewSeconds = Math.min(reviews * COST_SECONDS.review, Math.max(0, budget - newSeconds));
-    carry = reviews - Math.floor(reviewSeconds / COST_SECONDS.review);
+    const reviewSeconds = Math.min(reviews * perReview, Math.max(0, budget - newSeconds));
+    carry = reviews - Math.floor(reviewSeconds / perReview);
     const d = new Date(start.getTime() + i * 86_400_000);
     return { day: dayKey(d), minutes: Math.round((newSeconds + reviewSeconds) / 60) };
   });

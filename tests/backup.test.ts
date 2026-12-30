@@ -39,6 +39,20 @@ describe('Migration', () => {
     expect(s.settings.retention).toBe(0.9);
     expect(s.settings.mascot).toBe(true);
   });
+  it('Version 1: Wort-Fortschritt wird zurückgesetzt, Alphabet und Grammatik bleiben', () => {
+    const raw = sampleState() as unknown as { version: number; learner: Record<string, unknown> & { items: Record<string, unknown> } };
+    raw.version = 1;
+    raw.learner.items['letter:α'] = raw.learner.items['word:nai'];
+    delete raw.learner.vocab;
+    delete raw.learner.conjugation;
+    const s = migrate(raw);
+    expect(s.learner.items['word:nai']).toBeUndefined();
+    expect(s.learner.items['letter:α']).toBeDefined();
+    expect(s.learner.lessons.a1).toBeDefined();
+    expect(s.learner.vocab).toEqual({});
+    expect(s.learner.conjugation.day).toEqual({ day: '', count: 0 });
+    expect(s.version).toBe(2);
+  });
   it('erkennt kaputte Einträge', () => {
     const raw = sampleState() as unknown as { learner: { items: Record<string, unknown> } };
     raw.learner.items['word:x'] = { card: null };

@@ -84,4 +84,8 @@ export const words: Word[] = [
   w({ id: 'giagia', gr: 'γιαγιά', de: 'Oma', pos: 'noun', gender: 'f', family: true, group: 'grosseltern' }),
   w({ id: 'pappous', gr: 'παππούς', de: 'Opa', pos: 'noun', gender: 'm', family: true, group: 'grosseltern' }),
   w({ id: 'oikogeneia', gr: 'οικογένεια', de: 'Familie', pos: 'noun', gender: 'f', family: true }),
+  // nur in der Themen-Lektion „Alle Pronomen“
+  w({ id: 'eseis', gr: 'εσείς', de: 'ihr; Sie (höflich)', pos: 'pron', theme: 'pronouns' }),
+  w({ id: 'aftoi', gr: 'αυτοί', de: 'sie (Mehrzahl)', pos: 'pron', theme: 'pronouns', forms: { 'm': 'αυτοί', 'f': 'αυτές', 'n': 'αυτά' } }),
+  w({ id: 'me_pron', gr: 'με', de: 'mich', pos: 'pron', theme: 'pronouns', group: 'pron-kurz', note: 'Steht vor dem Verb: „με ξέρεις“ = du kennst mich' }),
 ];

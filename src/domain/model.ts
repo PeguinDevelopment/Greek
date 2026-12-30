@@ -17,6 +17,8 @@ export interface Word {
   group?: string;
   /** Teil des Familien-Pakets */
   family?: boolean;
+  /** nur in einer Themen-Lektion, nicht in den Stufen */
+  theme?: 'pronouns';
   /** z. B. { 'Akkusativ': 'τον καφέ', 'Mehrzahl': 'οι καφέδες' } */
   forms?: Record<string, string>;
   /** Verben: andauernde und einmalige Form (Aspekt) */
@@ -34,7 +36,7 @@ export interface Sentence {
   intonation?: 'statement' | 'question' | 'exclamation';
 }
 
-export type AreaId = 'alphabet' | 'words' | 'grammar' | 'sounds' | 'shadowing' | 'listening' | 'family';
+export type AreaId = 'alphabet' | 'words' | 'grammar' | 'verbs' | 'sounds' | 'shadowing' | 'listening' | 'family';
 
 export type Prerequisite =
   | { kind: 'lesson'; id: string }
@@ -97,10 +99,40 @@ export interface DayLog {
   seconds: number;
 }
 
+/** Fortschritt einer Wortschatz-Lektion: erledigte Durchgänge (0–4) */
+export interface VocabProgress {
+  passes: number;
+  lastPassAt: string;
+}
+
+export interface ConjugationStats {
+  /** Abfragen und richtige Antworten (ohne Akzentfehler mitgezählt) */
+  n: number;
+  ok: number;
+  last: string;
+}
+
+export interface ConjugationState {
+  /** von Hand gesetzte Haken; fehlt ein Eintrag, gilt die Automatik */
+  verbs: Record<string, boolean>;
+  tenses: Record<string, boolean>;
+  /** `${verbId}|${tense}` */
+  stats: Record<string, ConjugationStats>;
+  /** Abfragen heute (für das Tagesziel) */
+  day: { day: string; count: number };
+}
+
 export interface LearnerState {
   items: Partial<Record<ItemId, ItemProgress>>;
   lessons: Record<string, LessonProgress>;
   history: DayLog[];
+  /** Wortschatz-Lektionen */
+  vocab: Record<string, VocabProgress>;
+  /** eigene Eselsbrücken je Wort */
+  mnemonics: Record<string, string>;
+  conjugation: ConjugationState;
+  /** beste Memory-Runde je Einstellung */
+  memory: Record<string, { moves: number; seconds: number }>;
 }
 
 export type Grade = 'again' | 'hard' | 'good' | 'easy';
