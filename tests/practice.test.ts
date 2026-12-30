@@ -1,6 +1,6 @@
 // Konjugations-Training, Verbtabellen und Alphabet-Memory.
 import { describe, expect, it } from 'vitest';
-import { getLetter, getVerb, letterKind, letters, lettersInOrder, formOf, verbs, words } from '../src/content';
+import { getLetter, getVerb, letterHighlight, letterKind, letters, lettersInOrder, formOf, verbs, words } from '../src/content';
 import { emptyLearner } from '../src/data/appState';
 import { checkAnswer, countToday, nextPrompt, optionsFor, promptPool, recordAnswer, setManual, tenseActive, verbActive, weakest, type Prompt } from '../src/domain/conjugation';
 import { buildRound, recordBest } from '../src/domain/match';
@@ -104,6 +104,13 @@ describe('Alphabet', () => {
     expect(lettersInOrder.slice(24).every((l) => l.id.length > 1)).toBe(true);
     expect(lettersInOrder.length).toBe(letters.length);
     for (const l of lettersInOrder.slice(0, 24)) expect(l.nameGr, l.id).toBeTruthy();
+  });
+  it('Übersicht: nur falsche Freunde und überraschende Laute sind farbig', () => {
+    expect(letterHighlight('ρ')).toBe('false');
+    expect(letterHighlight('γ')).toBe('different');
+    expect(letterHighlight('μπ')).toBe('different');
+    expect(letterHighlight('α')).toBeUndefined();
+    expect(letterHighlight('τσ')).toBeUndefined();
   });
   it('Zuordnen: links und rechts dieselben Buchstaben, jeder Laut nur einmal (η, ι, υ klingen gleich)', () => {
     const r = buildRound(letters, 'sound', 8, rng(7));

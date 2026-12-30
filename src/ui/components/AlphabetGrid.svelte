@@ -1,6 +1,7 @@
 <script lang="ts">
-  // Alle Buchstaben auf einen Blick, in der Reihenfolge des Alphabets (danach die Kombinationen), farbig nach Art (KONZEPT.md 4.1). Antippen spielt den Laut und öffnet ein Blatt.
-  import { letterKind, lettersInOrder, LETTER_KINDS, type LetterKind } from '../../content';
+  // Alle Buchstaben auf einen Blick, in der Reihenfolge des Alphabets (danach die Kombinationen).
+  // Farbig sind nur falsche Freunde und Buchstaben, die ganz anders klingen, als man sie lesen würde (KONZEPT.md 4.1). Antippen spielt den Laut und öffnet ein Blatt.
+  import { letterHighlight, lettersInOrder } from '../../content';
   import type { Letter } from '../../content/types';
   import { itemId } from '../../domain/model';
   import { speaker } from '../../services/speech';
@@ -8,8 +9,7 @@
   import Icon from './Icon.svelte';
   import PlayButton from './PlayButton.svelte';
 
-  const KIND_COLOR: Record<LetterKind, string> = { same: '#22C55E', math: '#3B82F6', false: '#EF4444', combo: '#A855F7', variable: '#F97316' };
-  const kindTitle = (k: LetterKind) => LETTER_KINDS.find((x) => x.id === k)!.title;
+  const HL_TEXT = { false: 'falscher Freund', different: 'klingt anders, als man denkt' } as const;
   let open = $state<Letter | null>(null);
 
   function tap(l: Letter) {
@@ -21,13 +21,14 @@
 </script>
 
 <div class="legend-kinds">
-  {#each LETTER_KINDS as k (k.id)}<span><i style="background:{KIND_COLOR[k.id]}"></i>{k.title}</span>{/each}
+  <span><i class="hl-false"></i>falscher Freund: sieht aus wie ein deutscher Buchstabe, klingt anders</span>
+  <span><i class="hl-different"></i>klingt ganz anders, als man es lesen würde</span>
 </div>
 <div class="abc">
   {#each lettersInOrder as l (l.id)}
-    {const kind = $derived(letterKind(l.id))}
-    <button class={['lt', `k-${kind}`]} onclick={() => tap(l)} aria-label="{l.upper} {l.id}, {l.short}">
-      {#if kind === 'false'}<Icon name="alert" cls="warn" />{/if}
+    {const hl = $derived(letterHighlight(l.id))}
+    <button class={['lt', hl && `hl-${hl}`]} onclick={() => tap(l)} aria-label="{l.upper} {l.id}, {l.short}">
+      {#if hl === 'false'}<Icon name="alert" cls="warn" />{/if}
       {#if learned(l.id)}<Icon name="check" cls="done" />{/if}
       <b lang="el">{l.id.length > 1 ? l.id : `${l.upper} ${l.id}`}</b>
       {#if l.name}<span class="lt-name">{cap(l.name)}</span>{/if}
@@ -37,7 +38,7 @@
 </div>
 
 {#if open}
-  {const kind = $derived(letterKind(open.id))}
+  {const hl = $derived(letterHighlight(open.id))}
   <div class="backdrop" role="presentation" onclick={() => (open = null)}></div>
   <div class="sheet" role="dialog" aria-label="Buchstabe {open.id}">
     <div class="grabber"></div>
@@ -48,7 +49,7 @@
       </div>
       <PlayButton text={open.sample} />
     </div>
-    <div class="chips"><span class="chip" style="color:{KIND_COLOR[kind]}">{kindTitle(kind)}</span>{#if learned(open.id)}<span class="chip ok"><Icon name="check" />gelernt</span>{/if}</div>
+    <div class="chips">{#if hl}<span class="chip hl-chip-{hl}">{HL_TEXT[hl]}</span>{/if}{#if learned(open.id)}<span class="chip ok"><Icon name="check" />gelernt</span>{/if}</div>
     <p>{open.sound}</p>
     {#if open.warning}<p class="note"><Icon name="alert" />{open.warning}</p>{/if}
     <div class="card row mt">

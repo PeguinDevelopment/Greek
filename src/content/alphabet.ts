@@ -157,6 +157,18 @@ export const LETTER_KINDS: { id: LetterKind; title: string; lessonId: string }[]
   { id: 'variable', title: 'klingt je nach Umgebung', lessonId: 'a5' },
 ];
 
+/**
+ * Hervorhebung in der Übersicht: nur was überrascht.
+ * false = falscher Freund (sieht aus wie ein deutscher Buchstabe, klingt anders),
+ * different = klingt ganz anders, als man es lesen würde. Alles andere bleibt neutral.
+ */
+export type LetterHighlight = 'false' | 'different';
+const SOUNDS_DIFFERENT = new Set(['γ', 'δ', 'ου', 'αι', 'ει', 'οι', 'υι', 'μπ', 'ντ', 'γκ', 'γγ', 'τζ', 'αυ', 'ευ']);
+export function letterHighlight(letterId: string): LetterHighlight | undefined {
+  if (letterKind(letterId) === 'false') return 'false';
+  return SOUNDS_DIFFERENT.has(letterId) ? 'different' : undefined;
+}
+
 /** Reihenfolge im griechischen Alphabet; Kombinationen stehen danach in der Reihenfolge der Lektionen */
 const ALPHABET = 'αβγδεζηθικλμνξοπρστυφχψω';
 export const lettersInOrder: Letter[] = [...letters].sort((a, b) => {

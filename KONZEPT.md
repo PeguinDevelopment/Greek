@@ -190,17 +190,14 @@ Griechisch wird fast immer so ausgesprochen, wie es geschrieben ist. Wer die Reg
 Die Alphabet-Übersicht hat drei Teile, von oben nach unten: **Lektionen**, **Alle Buchstaben**, **Buchstaben zuordnen**.
 
 ### 4.1 Alle Buchstaben (Übersicht)
-Ein Raster mit allen Buchstaben **in der Reihenfolge des Alphabets** (Α Β Γ … Ω), danach die Kombinationen. Alle Kacheln sind gleich groß. Jede Kachel zeigt groß/klein, darunter den griechischen Namen in deutschen Buchstaben (Alfa, Vita …), den Laut in Kurzform und ist **farbig nach Art** markiert. Die Arten entsprechen den Lektionen:
+Ein Raster mit allen Buchstaben **in der Reihenfolge des Alphabets** (Α Β Γ … Ω), danach die Kombinationen. Alle Kacheln sind gleich groß. Jede Kachel zeigt groß/klein, darunter den griechischen Namen in deutschen Buchstaben (Alfa, Vita …), den Laut in Kurzform und ist nur dann farbig, wenn der Buchstabe überrascht. Alle anderen Kacheln bleiben weiß:
 
-| Farbe | Art | Buchstaben |
+| Farbe | Bedeutung | Buchstaben |
 |---|---|---|
-| Grün | wie im Deutschen | α ε ι ο κ μ τ |
-| Blau | bekannt aus der Mathematik (mit eigenem Laut: γ δ θ) | γ δ θ λ π σ φ ω ξ ψ |
 | Rot + Warnsymbol | **falsche Freunde**: sehen aus wie ein deutscher Buchstabe, klingen anders | ρ η ν υ β χ ζ |
-| Lila | zwei Buchstaben, ein Laut | ου αι ει οι υι μπ ντ γκ γγ τσ τζ |
-| Orange | klingt je nach Umgebung anders | αυ ευ |
+| Orange | klingt ganz anders, als man es lesen würde | γ δ ου αι ει οι υι μπ ντ γκ γγ τζ αυ ευ |
 
-- Eine **Legende** steht über dem Raster. Die Farbe ist nie das einzige Merkmal: Falsche Freunde tragen zusätzlich das Warnsymbol, Kombinationen stehen gesammelt am Ende und bestehen sichtbar aus zwei Buchstaben (Abschnitt 5, Farbregeln).
+- Eine **Legende** steht über dem Raster. Die Farbe ist nie das einzige Merkmal: Falsche Freunde tragen zusätzlich das Warnsymbol (Abschnitt 5, Farbregeln). Die Arten der Lektionen (wie im Deutschen, aus der Mathematik …) gibt es weiterhin für die Lektionen und zur Auswahl beim Zuordnen.
 - Antippen spielt den Laut und öffnet ein kleines Blatt mit Name, Laut, Beispielwort (mit Aufnahme) und dem Warnhinweis.
 - Schon gelernte Buchstaben haben einen kleinen Haken.
 
