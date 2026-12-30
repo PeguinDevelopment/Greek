@@ -93,9 +93,9 @@
 .mem-stats { display: flex; justify-content: space-between; font-size: 13px; font-weight: 650; color: var(--muted); margin-bottom: 10px; }
 .opt-group { margin-bottom: 14px; }
 .opt-group > b { display: block; font-size: 13px; margin-bottom: 6px; }
-.seg { display: flex; flex-wrap: wrap; gap: 6px; }
-.seg button { padding: 7px 12px; border-radius: 99px; background: var(--surface2); font-size: 13.5px; font-weight: 600; border: 2px solid transparent; }
-.seg button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills button { padding: 7px 12px; border-radius: 99px; background: var(--surface2); font-size: 13.5px; font-weight: 600; border: 2px solid transparent; }
+.pills button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
 
 /* Verben */
 .verb-list { display: grid; gap: 6px; }
@@ -110,7 +110,7 @@
 .conj-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
 .conj-table td:first-child { color: var(--muted); font-size: 12.5px; width: 38%; }
 .conj-table td.f { font-family: var(--font-gr); }
-.conj-table .irr { color: var(--bad); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.conj-table .irr, .form-btn.irr { color: var(--bad); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .conj-table .none { color: var(--muted); }
 .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
 .tabs button { flex: 1; padding: 9px; border-radius: var(--r-btn); background: var(--surface2); font-weight: 650; }
@@ -137,3 +137,13 @@
 .vlesson .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); font-weight: 750; flex: none; }
 .vlesson.done .num { background: var(--ok); color: #fff; }
 .vlesson .num .ic { width: 18px; height: 18px; }
+.search { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-btn); padding: 8px 12px; margin-bottom: 10px; }
+.search .ic { width: 18px; height: 18px; color: var(--muted); }
+.search input { flex: 1; border: 0; background: transparent; font: inherit; color: var(--text); outline: none; }
+.verb-row { cursor: pointer; }
+.pills button .ic { width: 14px; height: 14px; margin-right: 3px; vertical-align: -2px; }
+.conj-card { margin-bottom: 12px; }
+.conj-card h4 { margin: 0 0 6px; font-size: 14px; display: flex; gap: 8px; align-items: baseline; }
+.conj-card h4 small { font-weight: 500; }
+.form-btn { font: inherit; background: none; padding: 0; text-align: left; color: inherit; }
+.irr-form { color: var(--bad); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }

@@ -6,7 +6,8 @@
 //   #/round/today/<modus> Heute lernen (recommended, new, solo, sentences)
 //   #/round/learn/<lektion>, #/round/review/<lektion>/<solo|sentences>
 //   #/round/due/<modus>, #/round/problems/<modus>
-//   #/words, #/words-test/<stufe>, #/listen, #/progress
+//   #/words, #/words-test/<stufe>, #/listen, #/progress, #/memory
+//   #/verbs, #/verb/<id>, #/conjugate?weak=1
 
 export interface Route {
   path: string;

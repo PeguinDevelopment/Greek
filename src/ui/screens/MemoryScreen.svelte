@@ -88,13 +88,13 @@
     {#if !deck}
       <div class="card">
         <div class="opt-group"><b>Paare</b>
-          <div class="seg">{#each TYPES as t (t.id)}<button class={{ on: type === t.id }} onclick={() => (type = t.id)}>{t.title}</button>{/each}</div>
+          <div class="pills">{#each TYPES as t (t.id)}<button class={{ on: type === t.id }} onclick={() => (type = t.id)}>{t.title}</button>{/each}</div>
         </div>
         <div class="opt-group"><b>Anzahl</b>
-          <div class="seg">{#each PAIR_SIZES as n (n)}<button class={{ on: pairs === n }} onclick={() => (pairs = n)}>{n} Paare</button>{/each}</div>
+          <div class="pills">{#each PAIR_SIZES as n (n)}<button class={{ on: pairs === n }} onclick={() => (pairs = n)}>{n} Paare</button>{/each}</div>
         </div>
         <div class="opt-group"><b>Buchstaben</b>
-          <div class="seg">{#each SELECTIONS as s (s.id)}<button class={{ on: selection === s.id }} onclick={() => (selection = s.id)}>{s.title}</button>{/each}</div>
+          <div class="pills">{#each SELECTIONS as s (s.id)}<button class={{ on: selection === s.id }} onclick={() => (selection = s.id)}>{s.title}</button>{/each}</div>
         </div>
         {#if pool.length < 2}
           <p class="small"><Icon name="info" /> {selection === 'learned' ? 'Du hast noch zu wenige Buchstaben gelernt. Wähle „alle“ oder eine Art.' : 'Zu wenige Buchstaben in dieser Auswahl.'}</p>
