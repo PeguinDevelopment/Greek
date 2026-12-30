@@ -4,6 +4,9 @@
   import { itemId } from '../../domain/model';
   import { app } from '../../stores/app.svelte';
   import { areaInfo } from '../areas';
+  import { router } from '../../stores/router.svelte';
+  import AlphabetGrid from '../components/AlphabetGrid.svelte';
+  import Icon from '../components/Icon.svelte';
   import LessonList from '../components/LessonList.svelte';
   import PlayButton from '../components/PlayButton.svelte';
   import TopBar from '../components/TopBar.svelte';
@@ -28,10 +31,20 @@
     <p class="sec-note" style="margin:0 2px 12px">{info.description}</p>
     <LessonList {lessons} {states} />
 
+    {#if area === 'alphabet'}
+      <h3 class="sec">Alle Buchstaben</h3>
+      <AlphabetGrid />
+      <button class="vlesson mt" onclick={() => router.go('/memory')}>
+        <span class="num"><Icon name="cards" /></span>
+        <span class="l-main"><b>Buchstaben-Memory</b><small class="muted-t">Paare finden: groß ↔ klein, Laut oder Wort</small></span>
+        <Icon name="chev" cls="chev" />
+      </button>
+    {/if}
+
     {#if area === 'family'}
       <h3 class="sec">Familien-Wörter</h3>
       <div class="card">
-        <p>{familyLearned} von {familyWords.length} gelernt. Sie kommen ganz normal in „Heute lernen“ dran.</p>
+        <p>{familyLearned} von {familyWords.length} gelernt. Du lernst sie in den Familien-Lektionen unter Wortschatz → Themen.</p>
         <div class="chips mt">
           {#each familyWords as w (w.id)}<span class={['chip', { ok: !!app.learner.items[itemId('word', w.id)] }]} lang="el">{w.gr}</span>{/each}
         </div>

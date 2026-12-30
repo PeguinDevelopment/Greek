@@ -7,6 +7,7 @@
   import Home from './ui/screens/Home.svelte';
   import LessonScreen from './ui/screens/LessonScreen.svelte';
   import Listening from './ui/screens/Listening.svelte';
+  import MemoryScreen from './ui/screens/MemoryScreen.svelte';
   import Progress from './ui/screens/Progress.svelte';
   import RoundRoute from './ui/screens/RoundRoute.svelte';
   import StageTest from './ui/screens/StageTest.svelte';
@@ -34,6 +35,8 @@
   <WordsOverview />
 {:else if first === 'words-test'}
   {#key second}<StageTest stage={Number(second)} />{/key}
+{:else if first === 'memory'}
+  <MemoryScreen />
 {:else if first === 'listen'}
   <Listening />
 {:else if first === 'progress'}
