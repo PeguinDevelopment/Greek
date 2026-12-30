@@ -130,6 +130,8 @@
       <p class="small" style="margin:0">
         Beispielsätze und Übersetzungen: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> (CC BY 2.0 FR).
         Wortformen und Grundformen: <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> über kaikki.org (CC BY-SA).
+        Verbtabellen: Wiktionary über kaikki.org (CC BY-SA).
+        Bilder: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a> (CC BY-SA 4.0).
         Worthäufigkeit: <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> aus OpenSubtitles (CC BY-SA 4.0).
         Aufnahmen: künstliche Stimmen von Microsoft Azure (Athina, Nestoras).
         Deutsche Wortbedeutungen und die Sätze der ersten Wörter sind selbst geschrieben.

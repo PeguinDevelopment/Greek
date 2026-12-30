@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { existsSync } from 'node:fs';
+import { WORD_IMAGES } from '../src/content/images';
 import {
-  allLessons, alphabetLessons, familySituations, getLesson, getSentence, grammarLessons, letters, sentences, shadowLessons, soundSets, STAGE_SIZE, words,
+  allLessons, alphabetLessons, familySituations, getLesson, getSentence, getWord, grammarLessons, letters, sentences, shadowLessons, soundSets, STAGE_SIZE, words,
 } from '../src/content';
 import { stages } from '../src/domain/progress';
 import { emptyLearner } from '../src/data/appState';
@@ -103,5 +105,18 @@ describe('Lektionen', () => {
   });
   it('Nachsprechen verweist auf existierende Sätze', () => {
     for (const l of shadowLessons) for (const id of l.sentenceIds) expect(getSentence(id), id).toBeDefined();
+  });
+});
+
+describe('Bilder', () => {
+  it('jedes Bild gehört zu einem Wort und liegt als Datei vor', () => {
+    for (const [id, code] of Object.entries(WORD_IMAGES)) {
+      expect(getWord(id), id).toBeDefined();
+      expect(existsSync(`public/img/${code}.svg`), code).toBe(true);
+    }
+  });
+  it('kein Bild doppelt (sonst wären Bild-Aufgaben mehrdeutig)', () => {
+    const codes = Object.values(WORD_IMAGES);
+    expect(new Set(codes).size).toBe(codes.length);
   });
 });

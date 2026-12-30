@@ -398,6 +398,7 @@ Für den **privaten Gebrauch** ist alles unten unproblematisch. Wird die App **s
 | Tatoeba (Aufnahmen) | je Aufnahme unterschiedlich | ⚠️ **kritisch:** Aufnahmen mit „NC“ (nicht-kommerziell) oder ohne Lizenz dürfen nicht weitergegeben werden. Man muss pro Datei filtern |
 | FrequencyWords (Häufigkeit aus OpenSubtitles 2018) | CC BY-SA 4.0 | ✅ ok mit Namensnennung; in der App steckt nur die abgeleitete Wortreihenfolge |
 | Wiktionary über kaikki.org (Grundformen, Formen, Genus) | CC BY-SA 3.0 / GFDL | ✅ ok mit Namensnennung; übernommene Formen stehen unter derselben Lizenz |
+| OpenMoji (Bilder zu Wörtern) | CC BY-SA 4.0 | ✅ ok mit Namensnennung (steht in der App unter Fortschritt → Quellen) |
 | KI-Stimmen aus der Cloud (Azure Speech, Athina/Nestoras) | Nutzungsbedingungen von Microsoft | ⚠️ **prüfen** vor einer kommerziellen Nutzung; in der App wird die Herkunft der Aufnahmen genannt |
 | Offline-KI-Stimmen | je Stimme unterschiedlich | ⚠️ manche nur nicht-kommerziell |
 | Bilder/Icons | z. B. OpenMoji (CC BY-SA) | ⚠️ „SA“ heißt, abgeleitete Grafiken müssen gleich lizenziert werden |
