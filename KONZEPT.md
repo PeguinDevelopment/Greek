@@ -12,8 +12,8 @@
 | Bereich | Was man dort macht |
 |---|---|
 | **1. Alphabet & Aussprache** | Der Einstieg: Buchstaben, Laute und Betonung lernen und sofort echte Wörter lesen. Dazu eine farbige Alphabet-Übersicht und ein Memory-Spiel |
-| **2. Heute lernen** | Die tägliche Einheit. Was genau sie enthält, ist noch offen (Abschnitt 3.6) |
-| **Wortschatz** | Lektionen mit je 8 Wörtern. Jede kann man in Sätzen und solo lernen und wiederholen, in 4 Durchgängen (Abschnitt 3) |
+| **2. Heute lernen** | Die tägliche Einheit: ein Vorschlag aus nächstem Durchgang und fälligen Wiederholungen, oder man wählt selbst (Abschnitt 3.7) |
+| **Wortschatz** | Lektionen mit 8–9 Wörtern in 4 aufbauenden Durchgängen. Wiederholen geht solo oder in Sätzen (Abschnitt 3) |
 | **3. Grammatik** | Kurze Lektionen mit Farbtabellen und Hörübungen. Sie werden freigeschaltet, sobald man sie braucht |
 | **Verben konjugieren** | Übersicht pro Verb mit allen Zeiten und markierten Unregelmäßigkeiten, dazu Konjugations-Training (Abschnitt 5.1) |
 | **4. Laute unterscheiden** | Hörtraining für ähnliche Laute und die Betonung, gesprochen von vielen verschiedenen Stimmen |
@@ -89,18 +89,17 @@ Daraus folgt:
 - **Stufen** umfassen je 25 Wörter und sind in **3 Lektionen** aufgeteilt (8, 8 und 9 Wörter). Jede Stufe hat einen **Test zum Überspringen**. Wer davon mindestens 90 % kann, überspringt die Stufe. Zusätzlich gibt es auf jeder Karte einen „Kenn ich schon“-Knopf.
 
 ### 3.1 Die Wortschatz-Übersicht
-Unter „Wortschatz“ stehen die Stufen untereinander, darin ihre Lektionen. Jede Lektion zeigt ihre 8 Wörter (klein, griechisch) und zwei Fortschrittsreihen mit je 4 Punkten: **Sätze** und **Solo**. Tippt man eine Lektion an, öffnet sich ein Blatt mit vier Knöpfen:
+Unter „Wortschatz“ stehen die Stufen untereinander, darin ihre Lektionen. Jede Lektion zeigt ihre Wörter (klein, griechisch) und eine Fortschrittsreihe mit **4 Punkten** für die Durchgänge. Tippt man eine Lektion an, öffnet sich ein Blatt mit drei Knöpfen:
 
 | Knopf | Was passiert |
 |---|---|
-| **Neu lernen · in Sätzen** | Nächster Durchgang der Lektion mit Satzübungen |
-| **Neu lernen · solo** | Nächster Durchgang der Lektion mit Einzelwort-Übungen |
-| **Wiederholen · in Sätzen** | Gemischte Satzübungen zu den Wörtern dieser Lektion |
+| **Weiterlernen** (Durchgang 1–4) | Der nächste Durchgang. Hier gibt es **keine Auswahl**: Die Durchgänge bauen aufeinander auf, Sätze kommen ab Durchgang 2 von selbst dazu (Abschnitt 3.4) |
 | **Wiederholen · solo** | Gemischte Einzelwort-Übungen zu den Wörtern dieser Lektion |
+| **Wiederholen · in Sätzen** | Gemischte Satzübungen zu den Wörtern dieser Lektion |
 
-**Beide Wege bleiben immer offen.** Wer eine Lektion in Sätzen gelernt hat, kann sie trotzdem solo lernen und umgekehrt. Kein Wort verschwindet, weil es in einem der beiden Wege schon dran war. Fertige Lektionen bleiben mit allen vier Knöpfen erreichbar.
+**Beide Wiederholen-Knöpfe sind immer offen**, sobald Durchgang 1 erledigt ist, auch bei fertigen Lektionen. Kein Wort verschwindet, weil es schon in Sätzen dran war.
 
-Oben in der Übersicht gibt es zusätzlich **„Alles Fällige wiederholen“** und **„Problemwörter üben“**, jeweils in Sätzen oder solo. Diese Runden mischen Wörter aus allen gelernten Lektionen.
+Oben in der Übersicht gibt es zusätzlich **„Alles Fällige wiederholen“** und **„Problemwörter üben“**, jeweils solo oder in Sätzen. Diese Runden mischen Wörter aus allen gelernten Lektionen.
 
 ### 3.2 Ablauf einer Runde
 1. **Kennenlernen** (nur beim ersten Durchgang eines Wortes): Karte mit Bild (falls vorhanden), griechischem Wort, Aufnahme, Bedeutung, Beispielsatz und einem Feld für die **eigene Eselsbrücke**.
@@ -129,16 +128,16 @@ Falsche Antwortmöglichkeiten stammen aus derselben Lektion oder aus schon geler
 **Bilder:** Freie Emoji-Grafiken (OpenMoji, CC BY-SA 4.0), nur für Wörter, die man eindeutig zeigen kann. Wörter wie *την, για, ότι* bekommen kein Bild. Bei ihnen stehen nur Wörter, alle anderen Übungen gibt es trotzdem.
 
 ### 3.4 Vier Durchgänge
-Jede Lektion hat pro Weg (Sätze, Solo) **4 Durchgänge**. Sie werden von Durchgang zu Durchgang schwerer, vom Erkennen zum Selbst-Bilden:
+Jede Lektion hat **4 Durchgänge**. Sie werden von Durchgang zu Durchgang schwerer, vom Erkennen zum Selbst-Bilden, und von einzelnen Wörtern hin zu Sätzen:
 
 | Durchgang | Schwerpunkt | Übungsarten |
 |---|---|---|
-| 1 | **Erkennen** | Kennenlernen, dann nur Auswählen mit Text (Griechisch → Deutsch, Bild → Wort, Lücke) |
-| 2 | **Hören** | Wie 1, aber mit Hören statt Lesen (Hören → Bedeutung, Satz hören → Übersetzung) |
-| 3 | **Selbst bilden** | Deutsch → Griechisch, Buchstaben- und Wort-Bausteine |
-| 4 | **Ohne Hilfe** | Nur hören und dann selbst zusammensetzen, keine Auswahl mehr |
+| 1 | **Erkennen** (solo) | Kennenlernen, dann Auswählen mit Text: Griechisch → Deutsch, Bild → Wort |
+| 2 | **Hören**, erste Sätze | Hören → Bedeutung, Deutsch → Griechisch wählen, Lücke im Satz füllen, Satz hören → Übersetzung |
+| 3 | **Selbst bilden** | Wort aus Buchstaben-Bausteinen, Satz aus Wort-Bausteinen, Satz hören → das neue Wort antippen |
+| 4 | **Ohne Hilfe**, vor allem Sätze | Nur hören, dann Wort oder Satz selbst zusammensetzen, keine Auswahl mehr |
 
-Der nächste Durchgang wird **ab dem nächsten Tag empfohlen**, weil Abstand mehr bringt als noch eine Runde am selben Tag (Kim & Webb 2022). Gesperrt ist er nicht. Nach dem 4. Durchgang gilt die Lektion in diesem Weg als **sicher** (Haken).
+Der nächste Durchgang wird **ab dem nächsten Tag empfohlen**, weil Abstand mehr bringt als noch eine Runde am selben Tag (Kim & Webb 2022). Gesperrt ist er nicht. Nach dem 4. Durchgang gilt die Lektion als **sicher** (Haken). Danach pflegt der Wiederholungsplaner die Wörter weiter.
 
 ### 3.5 Eselsbrücken
 - Man schreibt sie **selbst**. Die App gibt keine vor.
@@ -148,9 +147,23 @@ Der nächste Durchgang wird **ab dem nächsten Tag empfohlen**, weil Abstand meh
 
 ### 3.6 Zusammenspiel mit dem Wiederholungsplaner
 - Jedes Wort hat **ein** Gedächtnis (FSRS), egal ob in Sätzen oder solo geübt.
-- Gewertet wird nach richtig/falsch in den Übungen: erster Versuch richtig = „gut“, erst nach Wiederholung richtig = „schwer“, falsch = „nochmal“. Pro Wort und Tag zählt nur der **erste** Versuch, weitere Abrufe am selben Tag ändern die Abstände nicht.
-- **„Heute lernen“:** *noch offen, siehe Fragen.*
+- Gewertet wird nach richtig/falsch in den Übungen, pro Wort und Runde: alle Abrufe richtig = „gut“, einzelne Fehler = „schwer“, mehr als die Hälfte falsch = „nochmal“. Pro Wort und Tag zählt nur die **erste** Runde, weitere Runden am selben Tag ändern die Abstände nicht.
 - **Bisheriger Fortschritt bei Wörtern** wird beim Umstieg zurückgesetzt. Alphabet- und Grammatik-Fortschritt bleiben erhalten.
+
+### 3.7 „Heute lernen“
+Auf der Startseite steht ein **Vorschlag** für heute und darunter die Wahl, wie man heute lernen möchte:
+
+| Auswahl | Inhalt |
+|---|---|
+| **Empfohlen** (vorausgewählt) | Der nächste fällige Durchgang, danach die fälligen Wiederholungen, im Wechsel solo und in Sätzen |
+| **Nur Neues** | Der nächste Durchgang, ohne Wiederholungen |
+| **Nur wiederholen · solo** | Fällige Wörter, Einzelwort-Übungen |
+| **Nur wiederholen · in Sätzen** | Fällige Wörter, Satzübungen |
+
+Das Zeitbudget (Abschnitt 6.4) gilt weiter. Was nicht hineinpasst, wird still auf die nächsten Tage verschoben.
+
+### 3.8 Themen-Lektion „Alle Pronomen“
+Eine Ausnahme von der Regel „ähnliche Wörter nie zusammen“: In einer eigenen Lektion lernt man **alle Pronomen auf einen Blick**, z. B. *εγώ, εσύ, αυτός …*, die kurzen Formen *με, σε, τον, την …* und *μου, σου, του …*. Sie beginnt mit einer Übersichtstabelle (Person × Form) und läuft dann wie jede andere Lektion mit 4 Durchgängen. Sie steht in der Wortschatz-Übersicht über den Stufen und wird nach Grammatik-Lektion 3 (kurze Pronomen) empfohlen. Pronomen, die man so schon gelernt hat, zählen in den Stufen als gelernt.
 
 ---
 
@@ -227,7 +240,19 @@ Wo es geht, stützt sich die Auswahl auf echte Lernerfehler aus dem *Greek Learn
 **Neu: Lektion „Imperfekt“** (was gerade lief oder immer wieder war: *έγραφα, πήγαινα*). Sie kommt nach Lektion 6 und schaltet das Imperfekt im Konjugations-Training frei.
 
 ### 5.1 Verben konjugieren
-Ein eigener Bereich mit zwei Teilen: **Verb-Übersicht** und **Training**. Vorbild ist die App Conjugato (Spanisch). *Wie dort die Verb-Übersicht und das Training im Detail aussehen, muss noch geklärt werden (siehe Fragen).* Bis dahin gilt dieser Entwurf:
+Ein eigener Bereich mit zwei Teilen: **Verb-Übersicht** und **Training**. Vorbild ist die App Conjugato (Spanisch): eine Verbseite mit allen Formen, Unregelmäßiges in Rot, und ein tägliches Training mit den angehakten Verben und Zeiten. Die Auswahl der Zeiten wird später noch verfeinert.
+
+**Verb-Übersicht**
+- **Liste aller Verben** aus dem Wortschatz (etwa 140), sortiert nach Häufigkeit, mit Suche. Jedes Verb zeigt seine Gruppe (γράφω-, αγαπάω-, μπορώ-, -ομαι-Verben) und einen Haken, wenn es im Training aktiv ist.
+- **Verb antippen** öffnet die Verbseite mit zwei Seiten zum Wischen:
+  - **Kopf:** Bedeutung, Aufnahme, beide Stämme (andauernd/einmalig)
+  - **Seite 1 · Zeiten:** je eine Tabelle mit allen Personen (εγώ … αυτοί) für Präsens, Imperfekt, Vergangenheit (Aorist), Zukunft andauernd und einmalig (*θα γράφω / θα γράψω*)
+  - **Seite 2 · Besondere Formen:** Befehlsform (einmalig und andauernd), *να*-Form, Partizip (*γράφοντας*), bei *-ομαι*-Verben die Passiv-Vergangenheit
+  - Jede Form mit Aufnahme. Die Endung ist farbig wie in der Grammatik
+  - **Unregelmäßig in Rot:** Formen, die nicht nach dem Muster der Gruppe gebildet werden, sind rot und zusätzlich unterstrichen (Farbe nie allein). Ein Verb mit unregelmäßigen Formen trägt in der Liste ein rotes Zeichen
+  - Knopf „Dieses Verb üben“
+
+**Training**. Vorbild ist die App Conjugato (Spanisch): eine Verbseite mit allen Formen, Unregelmäßiges in Rot, und ein tägliches Training mit den angehakten Verben und Zeiten. Die Auswahl der Zeiten wird später noch verfeinert.
 
 **Verb-Übersicht**
 - **Liste aller Verben** aus dem Wortschatz (etwa 140), sortiert nach Häufigkeit, mit Suche. Jedes Verb zeigt seine Gruppe (γράφω-, αγαπάω-, μπορώ-, -ομαι-Verben) und einen Haken, wenn es im Training aktiv ist.
@@ -242,6 +267,7 @@ Ein eigener Bereich mit zwei Teilen: **Verb-Übersicht** und **Training**. Vorbi
 - **Abfrage:** Person, Verb und Zeit, z. B. *εσύ · γράφω · Vergangenheit*. Man **tippt** die Form ein. Eine einblendbare griechische Tastatur mit Akzent-Taste hilft (die Handy-Tastatur geht auch). Alternativ **Auswahl aus 4 Formen**.
 - **Akzente:** Stimmt alles bis auf den Akzent, zählt es als **„fast richtig“** mit Hinweis, wo er hingehört.
 - **Mischen:** Personen, Zeiten und Verben werden gemischt, weil Mischen bei Verbformen nachweislich hilft (Abschnitt 2). Falsche Formen kommen am Ende der Runde wieder.
+- **Tagesziel:** eine einstellbare Zahl an Abfragen pro Tag (25, 50 oder 100, Standard 50) aus den angehakten Verben und Zeiten. Ein Zähler zeigt, wie viele heute schon geschafft sind. Mehr ist jederzeit möglich.
 - **Statistik:** welche Verben und Zeiten noch nicht sitzen. Daraus gibt es eine Runde „Schwache Formen üben“.
 
 **Auswahl, was trainiert wird**
@@ -390,7 +416,7 @@ Für den **privaten Gebrauch** ist alles unten unproblematisch. Wird die App **s
 | **2: Wörter 1–300 + Familien-Paket** | Inhalte vorbereiten, „Heute lernen“, Grammatik-Lektionen 1–4 |
 | **3: Wörter 300–1000** | Grammatik 5–7, „Nachsprechen“ mit Satzmelodie, „Zuhören“-Empfehlungen |
 | **4: Mit der Familie sprechen** | Situationsdialoge, Aufnahmefunktion für den Partner |
-| **Version 1.1** | In dieser Reihenfolge, jeder Schritt einzeln committet: 1. Übungsbausteine und Lektionsmodell mit Tests · 2. Wortschatz-Lektionen mit vier Knöpfen, Durchgängen und Eselsbrücken · 3. Bilder · 4. Alphabet-Übersicht und Memory · 5. Konjugationsdaten aus der Pipeline, Lektion „Imperfekt“, Verb-Übersicht und Training · 6. Aufnahmen der neuen Texte, Tests, Release Notes |
+| **Version 1.1** | In dieser Reihenfolge, jeder Schritt einzeln committet: 1. Übungsbausteine und Lektionsmodell mit Tests · 2. Wortschatz-Lektionen mit Durchgängen, Wiederholen, „Heute lernen“, Pronomen-Lektion und Eselsbrücken · 3. Bilder · 4. Alphabet-Übersicht und Memory · 5. Konjugationsdaten aus der Pipeline, Lektion „Imperfekt“, Verb-Übersicht und Training · 6. Aufnahmen der neuen Texte, Tests, Release Notes |
 
 ---
 
