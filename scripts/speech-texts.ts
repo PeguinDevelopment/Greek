@@ -3,7 +3,7 @@
 // voices: "both" = beide Stimmen (Wörter und Hörübungen mit wechselnden Stimmen), "one" = eine Stimme.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import {
-  alphabetLessons, familySituations, familyTasks, grammarLessons, letters, sentences, soundSets, words,
+  alphabetLessons, familySituations, familyTasks, grammarLessons, letters, sentences, soundSets, verbs, verbTexts, words,
 } from '../src/content';
 import { speechText } from '../src/domain/text';
 import { plainRich } from '../src/ui/rich';
@@ -22,7 +22,10 @@ for (const w of words) {
   if (w.gender) add(`${article[w.gender]} ${w.gr}`, 'both');
 }
 for (const s of sentences) add(s.gr, 'one');
-for (const l of letters) add(l.example.gr, 'both');
+for (const l of letters) {
+  add(l.example.gr, 'both');
+  add(l.sample, 'both');
+}
 for (const l of alphabetLessons) for (const r of l.read) add(r.gr, 'both');
 for (const l of grammarLessons) {
   for (const c of l.checks) add(c.audio, 'both');
@@ -39,6 +42,7 @@ for (const s of soundSets) {
 }
 for (const f of familySituations) for (const l of f.lines) add(l.gr, 'one');
 for (const t of familyTasks) add(t.gr, 'one');
+for (const v of verbs) for (const t of verbTexts(v)) add(t, 'one');
 
 mkdirSync('pipeline/build', { recursive: true });
 const list = [...out].map(([text, voices]) => ({ text, voices }));

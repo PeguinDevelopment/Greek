@@ -3,47 +3,47 @@ import type { AlphabetLesson, Letter } from './types';
 // Alle 24 Buchstaben plus Buchstabenkombinationen. Klangbeschreibung für Deutschsprachige.
 export const letters: Letter[] = [
   // Lektion 1: wie im Deutschen
-  { id: 'α', upper: 'Α', name: 'alfa', sound: 'a', example: { gr: 'Αθήνα', de: 'Athen' } },
-  { id: 'ε', upper: 'Ε', name: 'epsilon', sound: 'e (offen, wie in „Bett“)', example: { gr: 'ελιά', de: 'Olive' } },
-  { id: 'ι', upper: 'Ι', name: 'jota', sound: 'i', example: { gr: 'Ιταλία', de: 'Italien' } },
-  { id: 'ο', upper: 'Ο', name: 'omikron', sound: 'o (offen, wie in „Post“)', example: { gr: 'όνομα', de: 'Name' } },
-  { id: 'κ', upper: 'Κ', name: 'kapa', sound: 'k (ohne Hauch; vor e/i etwas weicher)', example: { gr: 'καφές', de: 'Kaffee' } },
-  { id: 'μ', upper: 'Μ', name: 'mi', sound: 'm', example: { gr: 'μαμά', de: 'Mama' } },
-  { id: 'τ', upper: 'Τ', name: 'taf', sound: 't (ohne Hauch)', example: { gr: 'ταξί', de: 'Taxi' } },
+  { id: 'α', upper: 'Α', short: 'a', sample: 'α', name: 'alfa', sound: 'a', example: { gr: 'Αθήνα', de: 'Athen' } },
+  { id: 'ε', upper: 'Ε', short: 'e', sample: 'ε', name: 'epsilon', sound: 'e (offen, wie in „Bett“)', example: { gr: 'ελιά', de: 'Olive' } },
+  { id: 'ι', upper: 'Ι', short: 'i', sample: 'ι', name: 'jota', sound: 'i', example: { gr: 'Ιταλία', de: 'Italien' } },
+  { id: 'ο', upper: 'Ο', short: 'o', sample: 'ο', name: 'omikron', sound: 'o (offen, wie in „Post“)', example: { gr: 'όνομα', de: 'Name' } },
+  { id: 'κ', upper: 'Κ', short: 'k', sample: 'κα', name: 'kapa', sound: 'k (ohne Hauch; vor e/i etwas weicher)', example: { gr: 'καφές', de: 'Kaffee' } },
+  { id: 'μ', upper: 'Μ', short: 'm', sample: 'μα', name: 'mi', sound: 'm', example: { gr: 'μαμά', de: 'Mama' } },
+  { id: 'τ', upper: 'Τ', short: 't', sample: 'τα', name: 'taf', sound: 't (ohne Hauch)', example: { gr: 'ταξί', de: 'Taxi' } },
   // Lektion 2: bekannt aus der Mathematik
-  { id: 'γ', upper: 'Γ', name: 'gama', sound: 'vor a/o/u: stimmhaftes „ch“ · vor e/i: wie „j“', example: { gr: 'γάλα', de: 'Milch' } },
-  { id: 'δ', upper: 'Δ', name: 'delta', sound: 'wie englisch „th“ in „this“ (stimmhaft)', example: { gr: 'δέκα', de: 'zehn' } },
-  { id: 'θ', upper: 'Θ', name: 'thita', sound: 'wie englisch „th“ in „think“ (stimmlos)', example: { gr: 'θέλω', de: 'ich will' } },
-  { id: 'λ', upper: 'Λ', name: 'lamda', sound: 'l', example: { gr: 'λεμόνι', de: 'Zitrone' } },
-  { id: 'π', upper: 'Π', name: 'pi', sound: 'p (ohne Hauch)', example: { gr: 'πίτσα', de: 'Pizza' } },
-  { id: 'σ', upper: 'Σ', name: 'sigma', sound: 's (stimmlos) · am Wortende ς', example: { gr: 'σπίτι', de: 'Haus' } },
-  { id: 'φ', upper: 'Φ', name: 'fi', sound: 'f', example: { gr: 'φίλος', de: 'Freund' } },
-  { id: 'ω', upper: 'Ω', name: 'omega', sound: 'o (genau wie ο)', example: { gr: 'ώρα', de: 'Stunde' } },
-  { id: 'ξ', upper: 'Ξ', name: 'ksi', sound: 'ks', example: { gr: 'ξέρω', de: 'ich weiß' } },
-  { id: 'ψ', upper: 'Ψ', name: 'psi', sound: 'ps', example: { gr: 'ψωμί', de: 'Brot' } },
+  { id: 'γ', upper: 'Γ', short: 'gh / j', sample: 'γα', name: 'gama', sound: 'vor a/o/u: stimmhaftes „ch“ · vor e/i: wie „j“', example: { gr: 'γάλα', de: 'Milch' } },
+  { id: 'δ', upper: 'Δ', short: 'th (this)', sample: 'δα', name: 'delta', sound: 'wie englisch „th“ in „this“ (stimmhaft)', example: { gr: 'δέκα', de: 'zehn' } },
+  { id: 'θ', upper: 'Θ', short: 'th (think)', sample: 'θα', name: 'thita', sound: 'wie englisch „th“ in „think“ (stimmlos)', example: { gr: 'θέλω', de: 'ich will' } },
+  { id: 'λ', upper: 'Λ', short: 'l', sample: 'λα', name: 'lamda', sound: 'l', example: { gr: 'λεμόνι', de: 'Zitrone' } },
+  { id: 'π', upper: 'Π', short: 'p', sample: 'πα', name: 'pi', sound: 'p (ohne Hauch)', example: { gr: 'πίτσα', de: 'Pizza' } },
+  { id: 'σ', upper: 'Σ', short: 's', sample: 'σα', name: 'sigma', sound: 's (stimmlos) · am Wortende ς', example: { gr: 'σπίτι', de: 'Haus' } },
+  { id: 'φ', upper: 'Φ', short: 'f', sample: 'φα', name: 'fi', sound: 'f', example: { gr: 'φίλος', de: 'Freund' } },
+  { id: 'ω', upper: 'Ω', short: 'o', sample: 'ω', name: 'omega', sound: 'o (genau wie ο)', example: { gr: 'ώρα', de: 'Stunde' } },
+  { id: 'ξ', upper: 'Ξ', short: 'ks', sample: 'ξα', name: 'ksi', sound: 'ks', example: { gr: 'ξέρω', de: 'ich weiß' } },
+  { id: 'ψ', upper: 'Ψ', short: 'ps', sample: 'ψα', name: 'psi', sound: 'ps', example: { gr: 'ψωμί', de: 'Brot' } },
   // Lektion 3: falsche Freunde
-  { id: 'ρ', upper: 'Ρ', name: 'ro', sound: 'r (kurz mit der Zungenspitze gerollt)', example: { gr: 'Ρόδος', de: 'Rhodos' }, warning: 'Sieht aus wie P – ist aber ein R' },
-  { id: 'η', upper: 'Η', name: 'ita', sound: 'i', example: { gr: 'ήλιος', de: 'Sonne' }, warning: 'Sieht aus wie H – klingt aber wie i' },
-  { id: 'ν', upper: 'Ν', name: 'ni', sound: 'n', example: { gr: 'νερό', de: 'Wasser' }, warning: 'Klein sieht es aus wie v – ist aber ein n' },
-  { id: 'υ', upper: 'Υ', name: 'ipsilon', sound: 'i', example: { gr: 'ύπνος', de: 'Schlaf' }, warning: 'Sieht aus wie Y oder u – klingt wie i' },
-  { id: 'β', upper: 'Β', name: 'vita', sound: 'w (wie in „Wasser“)', example: { gr: 'βιβλίο', de: 'Buch' }, warning: 'Sieht aus wie B – klingt wie w' },
-  { id: 'χ', upper: 'Χ', name: 'chi', sound: 'ch (vor a/o/u wie in „ach“, vor e/i wie in „ich“)', example: { gr: 'χέρι', de: 'Hand' }, warning: 'Sieht aus wie X – klingt wie ch' },
-  { id: 'ζ', upper: 'Ζ', name: 'zita', sound: 'summendes s (wie in „Sonne“)', example: { gr: 'ζωή', de: 'Leben' }, warning: 'Kein „z“ wie in „Zahl“ – ein summendes s' },
+  { id: 'ρ', upper: 'Ρ', short: 'r', sample: 'ρα', name: 'ro', sound: 'r (kurz mit der Zungenspitze gerollt)', example: { gr: 'Ρόδος', de: 'Rhodos' }, warning: 'Sieht aus wie P – ist aber ein R' },
+  { id: 'η', upper: 'Η', short: 'i', sample: 'η', name: 'ita', sound: 'i', example: { gr: 'ήλιος', de: 'Sonne' }, warning: 'Sieht aus wie H – klingt aber wie i' },
+  { id: 'ν', upper: 'Ν', short: 'n', sample: 'να', name: 'ni', sound: 'n', example: { gr: 'νερό', de: 'Wasser' }, warning: 'Klein sieht es aus wie v – ist aber ein n' },
+  { id: 'υ', upper: 'Υ', short: 'i', sample: 'υ', name: 'ipsilon', sound: 'i', example: { gr: 'ύπνος', de: 'Schlaf' }, warning: 'Sieht aus wie Y oder u – klingt wie i' },
+  { id: 'β', upper: 'Β', short: 'w', sample: 'βα', name: 'vita', sound: 'w (wie in „Wasser“)', example: { gr: 'βιβλίο', de: 'Buch' }, warning: 'Sieht aus wie B – klingt wie w' },
+  { id: 'χ', upper: 'Χ', short: 'ch', sample: 'χα', name: 'chi', sound: 'ch (vor a/o/u wie in „ach“, vor e/i wie in „ich“)', example: { gr: 'χέρι', de: 'Hand' }, warning: 'Sieht aus wie X – klingt wie ch' },
+  { id: 'ζ', upper: 'Ζ', short: 'summendes s', sample: 'ζα', name: 'zita', sound: 'summendes s (wie in „Sonne“)', example: { gr: 'ζωή', de: 'Leben' }, warning: 'Kein „z“ wie in „Zahl“ – ein summendes s' },
   // Lektion 4: zwei Buchstaben, ein Laut
-  { id: 'ου', upper: 'ΟΥ', sound: 'u', example: { gr: 'ουρανός', de: 'Himmel' } },
-  { id: 'αι', upper: 'ΑΙ', sound: 'e', example: { gr: 'και', de: 'und' } },
-  { id: 'ει', upper: 'ΕΙ', sound: 'i', example: { gr: 'είναι', de: 'ist' } },
-  { id: 'οι', upper: 'ΟΙ', sound: 'i', example: { gr: 'οικογένεια', de: 'Familie' } },
-  { id: 'υι', upper: 'ΥΙ', sound: 'i', example: { gr: 'υιός', de: 'Sohn (gehoben)' } },
-  { id: 'μπ', upper: 'ΜΠ', sound: 'b (im Wort oft „mb“)', example: { gr: 'μπανάνα', de: 'Banane' } },
-  { id: 'ντ', upper: 'ΝΤ', sound: 'd (im Wort oft „nd“)', example: { gr: 'ντομάτα', de: 'Tomate' } },
-  { id: 'γκ', upper: 'ΓΚ', sound: 'g (im Wort oft „ng“)', example: { gr: 'γκαράζ', de: 'Garage' } },
-  { id: 'γγ', upper: 'ΓΓ', sound: 'ng (wie in „Engel“)', example: { gr: 'Αγγλία', de: 'England' } },
-  { id: 'τσ', upper: 'ΤΣ', sound: 'ts (wie „z“ in „Zahl“)', example: { gr: 'τσάι', de: 'Tee' } },
-  { id: 'τζ', upper: 'ΤΖ', sound: 'ds (wie in „Dschungel“, aber weicher)', example: { gr: 'τζατζίκι', de: 'Tsatsiki' } },
+  { id: 'ου', upper: 'ΟΥ', short: 'u', sample: 'ου', sound: 'u', example: { gr: 'ουρανός', de: 'Himmel' } },
+  { id: 'αι', upper: 'ΑΙ', short: 'e', sample: 'αι', sound: 'e', example: { gr: 'και', de: 'und' } },
+  { id: 'ει', upper: 'ΕΙ', short: 'i', sample: 'ει', sound: 'i', example: { gr: 'είναι', de: 'ist' } },
+  { id: 'οι', upper: 'ΟΙ', short: 'i', sample: 'οι', sound: 'i', example: { gr: 'οικογένεια', de: 'Familie' } },
+  { id: 'υι', upper: 'ΥΙ', short: 'i', sample: 'υι', sound: 'i', example: { gr: 'υιός', de: 'Sohn (gehoben)' } },
+  { id: 'μπ', upper: 'ΜΠ', short: 'b / mb', sample: 'μπα', sound: 'b (im Wort oft „mb“)', example: { gr: 'μπανάνα', de: 'Banane' } },
+  { id: 'ντ', upper: 'ΝΤ', short: 'd / nd', sample: 'ντα', sound: 'd (im Wort oft „nd“)', example: { gr: 'ντομάτα', de: 'Tomate' } },
+  { id: 'γκ', upper: 'ΓΚ', short: 'g / ng', sample: 'γκα', sound: 'g (im Wort oft „ng“)', example: { gr: 'γκαράζ', de: 'Garage' } },
+  { id: 'γγ', upper: 'ΓΓ', short: 'ng', sample: 'άγγελος', sound: 'ng (wie in „Engel“)', example: { gr: 'Αγγλία', de: 'England' } },
+  { id: 'τσ', upper: 'ΤΣ', short: 'ts', sample: 'τσα', sound: 'ts (wie „z“ in „Zahl“)', example: { gr: 'τσάι', de: 'Tee' } },
+  { id: 'τζ', upper: 'ΤΖ', short: 'dsch', sample: 'τζα', sound: 'ds (wie in „Dschungel“, aber weicher)', example: { gr: 'τζατζίκι', de: 'Tsatsiki' } },
   // Lektion 5: αυ und ευ
-  { id: 'αυ', upper: 'ΑΥ', sound: 'aw – vor p, t, k, f, th, ch, s, ks, ps aber af', example: { gr: 'αύριο', de: 'morgen' } },
-  { id: 'ευ', upper: 'ΕΥ', sound: 'ew – vor p, t, k, f, th, ch, s, ks, ps aber ef', example: { gr: 'ευχαριστώ', de: 'danke' } },
+  { id: 'αυ', upper: 'ΑΥ', short: 'aw / af', sample: 'αύριο', sound: 'aw – vor p, t, k, f, th, ch, s, ks, ps aber af', example: { gr: 'αύριο', de: 'morgen' } },
+  { id: 'ευ', upper: 'ΕΥ', short: 'ew / ef', sample: 'ευχαριστώ', sound: 'ew – vor p, t, k, f, th, ch, s, ks, ps aber ef', example: { gr: 'ευχαριστώ', de: 'danke' } },
 ];
 
 export const alphabetLessons: AlphabetLesson[] = [
@@ -145,3 +145,22 @@ export const alphabetLessons: AlphabetLesson[] = [
     ],
   },
 ];
+
+// ───────────── Arten (für die Übersicht und das Memory) ─────────────
+export type LetterKind = 'same' | 'math' | 'false' | 'combo' | 'variable';
+
+export const LETTER_KINDS: { id: LetterKind; title: string; lessonId: string }[] = [
+  { id: 'same', title: 'wie im Deutschen', lessonId: 'a1' },
+  { id: 'math', title: 'aus der Mathematik', lessonId: 'a2' },
+  { id: 'false', title: 'falsche Freunde', lessonId: 'a3' },
+  { id: 'combo', title: 'zwei Buchstaben, ein Laut', lessonId: 'a4' },
+  { id: 'variable', title: 'klingt je nach Umgebung', lessonId: 'a5' },
+];
+
+/** Art eines Buchstabens, abgeleitet aus der Lektion, in der er vorkommt. Kombinationen ohne eigene Lektion zählen zu „zwei Buchstaben“. */
+export function letterKind(letterId: string): LetterKind {
+  for (const k of LETTER_KINDS) {
+    if (alphabetLessons.find((l) => l.id === k.lessonId)?.letters.includes(letterId)) return k.id;
+  }
+  return 'combo';
+}

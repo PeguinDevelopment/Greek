@@ -139,6 +139,26 @@ export const grammarLessons: GrammarLesson[] = [
       { de: 'Schöner Tag!', gr: 'Ωραία μέρα!' },
     ],
   },
+  {
+    id: 'g8', area: 'grammar', title: 'Imperfekt', subtitle: 'έτρωγα · πηγαίναμε',
+    prereqs: [{ kind: 'lesson', id: 'g6' }], recommendAtWords: 100,
+    blocks: [
+      { type: 'p', text: 'Das **Imperfekt** erzählt, was **gerade lief** oder **immer wieder** war. Es baut auf der **andauernden** Form auf, die Vergangenheit (έφαγα) auf der einmaligen.' },
+      { type: 'timeline', once: 'έφαγα – ich habe gegessen', ongoing: 'έτρωγα – ich aß (gerade, immer wieder)' },
+      { type: 'table', head: ['andauernd', 'Imperfekt'], rows: [['γράφω', '[hl|έ]γραφα'], ['τρώω', '[hl|έ]τρωγα'], ['λέω', '[hl|έ]λεγα'], ['μιλάω', 'μιλ[hl|ούσα]'], ['πηγαίνω', '[hl|πή]γαινα']], note: 'Verben wie μιλάω bekommen -ούσα. Die anderen haben dieselben Endungen wie die Vergangenheit: -α, -ες, -ε, -αμε, -ατε, -αν.' },
+      { type: 'example', gr: 'Κάθε καλοκαίρι [hl|πηγαίναμε] στη Θεσσαλονίκη.', de: 'Jeden Sommer fuhren wir nach Thessaloniki.' },
+      { type: 'tip', text: '**Immer wieder** oder **gerade dabei** → Imperfekt. **Einmal und abgeschlossen** → Vergangenheit.' },
+    ],
+    checks: [
+      { audio: 'Κάθε μέρα έπινα καφέ.', question: 'Einmal oder andauernd?', options: [{ label: 'einmal', visual: 'point' }, { label: 'andauernd', visual: 'line' }], answer: 1, explain: '[hl|έπινα] – jeden Tag, immer wieder.' },
+      { audio: 'Χθες ήπια έναν καφέ.', question: 'Einmal oder andauernd?', options: [{ label: 'einmal', visual: 'point' }, { label: 'andauernd', visual: 'line' }], answer: 0, explain: '[hl|ήπια] – einmal, abgeschlossen.' },
+      { audio: 'Μιλούσαμε για σένα.', question: 'Wer hat gesprochen?', options: [{ label: 'ich' }, { label: 'wir' }, { label: 'sie' }], answer: 1, explain: 'μιλ[hl|ούσαμε] – wir.' },
+    ],
+    production: [
+      { de: 'Jeden Sommer fuhren wir nach Thessaloniki.', gr: 'Κάθε καλοκαίρι πηγαίναμε στη Θεσσαλονίκη.' },
+      { de: 'Ich aß gerade, als du angerufen hast.', gr: 'Έτρωγα, όταν πήρες τηλέφωνο.' },
+    ],
+  },
   // ───────────── Vertiefungen (optional) ─────────────
   {
     id: 'v1', area: 'grammar', title: 'Aspekt im Alltag', subtitle: 'Gewohnheiten und Nebensätze', optional: true,

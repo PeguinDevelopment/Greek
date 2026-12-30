@@ -11,6 +11,8 @@ import { words as starterWords } from './words';
 import type { Letter } from './types';
 
 export * from './types';
+export * from './verbs';
+export { LETTER_KINDS, letterKind, type LetterKind } from './alphabet';
 
 // Starter-Inhalt (von Hand) plus Inhalt aus der Pipeline (pipeline/build.py, Tatoeba + Wiktionary).
 // Die Pipeline-Wörter kommen nach den Starter-Wörtern, in i+1-Reihenfolge.

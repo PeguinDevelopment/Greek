@@ -9,6 +9,10 @@ export interface Letter {
   upper: string;
   /** wie es klingt, auf Deutsch beschrieben */
   sound: string;
+  /** Laut in Kurzform, z. B. „th (think)“ (Übersicht, Memory) */
+  short: string;
+  /** kurzer Text, der den Laut hörbar macht: Vokal allein, Konsonant mit α (θα), sonst ein Beispielwort */
+  sample: string;
   name?: string;
   example: { gr: string; de: string };
   /** Warnhinweis bei falschen Freunden */
