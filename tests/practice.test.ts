@@ -1,9 +1,9 @@
 // Konjugations-Training, Verbtabellen und Alphabet-Memory.
 import { describe, expect, it } from 'vitest';
-import { getVerb, letterKind, letters, formOf, verbs, words } from '../src/content';
+import { getLetter, getVerb, letterKind, letters, lettersInOrder, formOf, verbs, words } from '../src/content';
 import { emptyLearner } from '../src/data/appState';
 import { checkAnswer, countToday, nextPrompt, optionsFor, promptPool, recordAnswer, setManual, tenseActive, verbActive, weakest, type Prompt } from '../src/domain/conjugation';
-import { buildDeck, isPair, recordBest } from '../src/domain/memory';
+import { buildRound, recordBest } from '../src/domain/match';
 import { itemId } from '../src/domain/model';
 import { MemoryScheduler } from '../src/domain/scheduler';
 
@@ -99,27 +99,32 @@ describe('Alphabet', () => {
     expect(letterKind('αυ')).toBe('variable');
     for (const l of letters) expect(l.short && l.sample, l.id).toBeTruthy();
   });
-  it('Memory: richtige Anzahl Paare, jedes Paar genau zweimal', () => {
-    const deck = buildDeck(letters, 'case', 6, rng(4));
-    expect(deck.length).toBe(12);
-    const ids = deck.map((c) => c.letterId);
-    for (const id of new Set(ids)) expect(ids.filter((x) => x === id).length).toBe(2);
-    const [a] = deck;
-    expect(isPair(a!, deck.find((c) => c.letterId === a!.letterId && c.key !== a!.key)!)).toBe(true);
-    expect(isPair(a!, a!)).toBe(false);
+  it('Übersicht: Buchstaben in der Reihenfolge des Alphabets, Kombinationen danach', () => {
+    expect(lettersInOrder.slice(0, 24).map((l) => l.id).join('')).toBe('αβγδεζηθικλμνξοπρστυφχψω');
+    expect(lettersInOrder.slice(24).every((l) => l.id.length > 1)).toBe(true);
+    expect(lettersInOrder.length).toBe(letters.length);
   });
-  it('Memory mit Lauten: kein Laut doppelt (η, ι, υ klingen gleich)', () => {
-    const deck = buildDeck(letters, 'sound', 8, rng(7));
-    const sounds = deck.filter((c) => c.face === 'sound').map((c) => c.text);
+  it('Zuordnen: links und rechts dieselben Buchstaben, jeder Laut nur einmal (η, ι, υ klingen gleich)', () => {
+    const r = buildRound(letters, 'sound', 8, rng(7));
+    expect(r.left.length).toBe(8);
+    expect(new Set(r.left.map((c) => c.letterId))).toEqual(new Set(r.right.map((c) => c.letterId)));
+    const sounds = r.right.map((c) => c.text);
     expect(new Set(sounds).size).toBe(sounds.length);
   });
-  it('Memory: beste Runde merken', () => {
-    let { state, best } = recordBest(emptyLearner(), 'case|6|all', 14, 60);
+  it('Zuordnen mit Namen: nur Einzelbuchstaben, Name → Laut', () => {
+    const r = buildRound(letters, 'nameSound', 8, rng(3));
+    expect(r.left.every((c) => c.latin && getLetter(c.letterId)?.name)).toBe(true);
+    const alfa = buildRound(letters.filter((l) => l.id === 'α' || l.id === 'υ'), 'nameSound', 4, rng(1));
+    expect(alfa.left.map((c) => c.text).sort()).toEqual(['Alfa', 'Ipsilon']);
+    expect(alfa.right.find((c) => c.letterId === 'α')?.text).toBe('a');
+  });
+  it('Zuordnen: beste Runde merken (weniger Fehler, dann schneller)', () => {
+    let { state, best } = recordBest(emptyLearner(), 'sound|6|all', 3, 60);
     expect(best).toBe(true);
-    ({ state, best } = recordBest(state, 'case|6|all', 16, 30));
+    ({ state, best } = recordBest(state, 'sound|6|all', 4, 30));
     expect(best).toBe(false);
-    ({ state, best } = recordBest(state, 'case|6|all', 14, 50));
+    ({ state, best } = recordBest(state, 'sound|6|all', 3, 50));
     expect(best).toBe(true);
-    expect(state.memory['case|6|all']).toEqual({ moves: 14, seconds: 50 });
+    expect(state.match['sound|6|all']).toEqual({ mistakes: 3, seconds: 50 });
   });
 });

@@ -12,7 +12,7 @@ import { completeLesson, markWordsKnown, type ApplyContext } from '../domain/ses
 import { applyRound, setMnemonic, type RoundResult } from '../domain/round';
 import { completeStageLessons, type VocabLesson } from '../domain/lessons';
 import { recordAnswer, setManual, type Prompt, type Verdict } from '../domain/conjugation';
-import { recordBest } from '../domain/memory';
+import { recordBest } from '../domain/match';
 import { dayKey } from '../domain/text';
 
 const SAVE_DELAY_MS = 400;
@@ -112,9 +112,9 @@ export class AppStore {
     this.setLearner(recordAnswer(this.state.learner, p, verdict, new Date()));
   }
 
-  /** Memory-Runde fertig: gibt zurück, ob es die beste Runde für diese Einstellung war */
-  recordMemory(key: string, moves: number, seconds: number): boolean {
-    const r = recordBest(this.state.learner, key, moves, seconds);
+  /** Zuordnen-Runde fertig: gibt zurück, ob es die beste Runde für diese Einstellung war */
+  recordMatch(key: string, mistakes: number, seconds: number): boolean {
+    const r = recordBest(this.state.learner, key, mistakes, seconds);
     if (r.best) this.setLearner(r.state);
     return r.best;
   }

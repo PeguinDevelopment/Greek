@@ -45,7 +45,7 @@ export function emptyLearner(): LearnerState {
     vocab: {},
     mnemonics: {},
     conjugation: { verbs: {}, tenses: {}, stats: {}, day: { day: '', count: 0 } },
-    memory: {},
+    match: {},
   };
 }
 
@@ -78,7 +78,9 @@ export function migrate(raw: unknown): AppState {
   const conj = isObject(learner.conjugation) ? learner.conjugation : {};
   learner.vocab = isObject(learner.vocab) ? learner.vocab : empty.vocab;
   learner.mnemonics = isObject(learner.mnemonics) ? learner.mnemonics : empty.mnemonics;
-  learner.memory = isObject(learner.memory) ? learner.memory : empty.memory;
+  // Das Memory aus 1.1.0 wurde durch „Zuordnen“ ersetzt; seine Bestwerte passen nicht mehr
+  delete learner.memory;
+  learner.match = isObject(learner.match) ? learner.match : empty.match;
   learner.conjugation = {
     verbs: isObject(conj.verbs) ? conj.verbs : {},
     tenses: isObject(conj.tenses) ? conj.tenses : {},

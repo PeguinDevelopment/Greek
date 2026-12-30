@@ -34,9 +34,9 @@
     {#if area === 'alphabet'}
       <h3 class="sec">Alle Buchstaben</h3>
       <AlphabetGrid />
-      <button class="vlesson mt" onclick={() => router.go('/memory')}>
-        <span class="num"><Icon name="cards" /></span>
-        <span class="l-main"><b>Buchstaben-Memory</b><small class="muted-t">Paare finden: groß ↔ klein, Laut oder Wort</small></span>
+      <button class="vlesson mt" onclick={() => router.go('/match')}>
+        <span class="num"><Icon name="link" /></span>
+        <span class="l-main"><b>Buchstaben zuordnen</b><small class="muted-t">Buchstabe, Laut und Name: was gehört zusammen?</small></span>
         <Icon name="chev" cls="chev" />
       </button>
     {/if}

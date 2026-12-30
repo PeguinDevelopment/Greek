@@ -11,7 +11,7 @@
 
 | Bereich | Was man dort macht |
 |---|---|
-| **1. Alphabet & Aussprache** | Der Einstieg: Buchstaben, Laute und Betonung lernen und sofort echte Wörter lesen. Dazu eine farbige Alphabet-Übersicht und ein Memory-Spiel |
+| **1. Alphabet & Aussprache** | Der Einstieg: Buchstaben, Laute und Betonung lernen und sofort echte Wörter lesen. Dazu eine farbige Alphabet-Übersicht und ein Zuordnen-Spiel |
 | **2. Heute lernen** | Die tägliche Einheit: ein Vorschlag aus nächstem Durchgang und fälligen Wiederholungen, oder man wählt selbst (Abschnitt 3.7) |
 | **Wortschatz** | Lektionen mit 8–9 Wörtern in 4 aufbauenden Durchgängen. Wiederholen geht solo oder in Sätzen (Abschnitt 3) |
 | **3. Grammatik** | Kurze Lektionen mit Farbtabellen und Hörübungen. Sie werden freigeschaltet, sobald man sie braucht |
@@ -187,10 +187,10 @@ Griechisch wird fast immer so ausgesprochen, wie es geschrieben ist. Wer die Reg
 
 **Ablauf:** Buchstaben kommen in kleinen Gruppen. Dazu liest man sofort echte Wörter, die man schon versteht (*ταξί, καφές, μπανάνα*). Danach folgen Hörübungen („Welches Wort hast du gehört?“) und Übungen in „Laute unterscheiden“. Wer schon lesen kann, macht den Test zum Überspringen.
 
-Die Alphabet-Übersicht hat drei Teile, von oben nach unten: **Lektionen**, **Alle Buchstaben**, **Memory**.
+Die Alphabet-Übersicht hat drei Teile, von oben nach unten: **Lektionen**, **Alle Buchstaben**, **Buchstaben zuordnen**.
 
 ### 4.1 Alle Buchstaben (Übersicht)
-Ein Raster mit allen Buchstaben und Kombinationen. Jede Kachel zeigt groß/klein, den Laut in Kurzform und ist **farbig nach Art** markiert. Die Arten entsprechen den Lektionen:
+Ein Raster mit allen Buchstaben **in der Reihenfolge des Alphabets** (Α Β Γ … Ω), danach die Kombinationen. Alle Kacheln sind gleich groß. Jede Kachel zeigt groß/klein, den Laut in Kurzform und ist **farbig nach Art** markiert. Die Arten entsprechen den Lektionen:
 
 | Farbe | Art | Buchstaben |
 |---|---|---|
@@ -200,17 +200,21 @@ Ein Raster mit allen Buchstaben und Kombinationen. Jede Kachel zeigt groß/klein
 | Lila | zwei Buchstaben, ein Laut | ου αι ει οι υι μπ ντ γκ γγ τσ τζ |
 | Orange | klingt je nach Umgebung anders | αυ ευ |
 
-- Eine **Legende** steht über dem Raster. Die Farbe ist nie das einzige Merkmal: Falsche Freunde tragen zusätzlich das Warnsymbol, Kombinationen sind breiter (Abschnitt 5, Farbregeln).
+- Eine **Legende** steht über dem Raster. Die Farbe ist nie das einzige Merkmal: Falsche Freunde tragen zusätzlich das Warnsymbol, Kombinationen stehen gesammelt am Ende und bestehen sichtbar aus zwei Buchstaben (Abschnitt 5, Farbregeln).
 - Antippen spielt den Laut und öffnet ein kleines Blatt mit Name, Laut, Beispielwort (mit Aufnahme) und dem Warnhinweis.
 - Schon gelernte Buchstaben haben einen kleinen Haken.
 
-### 4.2 Memory
-Karten aufdecken und Paare finden. Vor dem Spiel stellt man ein:
-- **Paar-Art:** Großbuchstabe ↔ Kleinbuchstabe, Buchstabe ↔ Laut (die Laut-Karte spielt beim Aufdecken den Laut, statt Text zu zeigen) oder Buchstabe ↔ Beispielwort.
+### 4.2 Buchstaben zuordnen
+Kein Aufdecken: **Alle Karten liegen offen** in zwei Spalten. Man tippt links eine Karte an und dann rechts die passende. Ein richtiges Paar wird grün und bleibt stehen, ein falsches blinkt kurz rot. Vor dem Spiel stellt man ein:
+- **Was zuordnen?**
+  - Buchstabe → Laut, wie er im Deutschen klingt (Β β → w)
+  - Buchstabe → griechischer Name (Υ υ → Ipsilon)
+  - Name → Laut (Alfa → a)
+  Namen gibt es nur für die 24 Einzelbuchstaben. Bei „Laut“ sind auch die Kombinationen (ου, μπ …) dabei.
 - **Anzahl Paare:** 4, 6 oder 8.
-- **Buchstaben:** nur gelernte, alle, oder eine einzelne Art (z. B. nur falsche Freunde). Die Kombinationen (ου, μπ …) sind dabei.
+- **Buchstaben:** nur gelernte, alle, oder eine einzelne Art (z. B. nur falsche Freunde).
 
-Beim Aufdecken wird der Laut vorgespielt. Gezählt werden Züge und Zeit. Die beste Runde pro Einstellung wird gespeichert. Das Memory verändert die Wiederholungsabstände nicht, es ist ein freies Training.
+Jeder Laut kommt in einer Runde nur einmal vor, denn η, ι und υ klingen alle wie „i“. So ist jede Zuordnung eindeutig. Antippt man einen Buchstaben oder findet ein Paar, wird der Laut vorgespielt. Gezählt werden Fehler und Zeit, die beste Runde pro Einstellung wird gespeichert. Das Zuordnen verändert die Wiederholungsabstände nicht, es ist ein freies Training.
 
 ---
 
@@ -424,7 +428,7 @@ Für den **privaten Gebrauch** ist alles unten unproblematisch. Wird die App **s
 | **2: Wörter 1–300 + Familien-Paket** | Inhalte vorbereiten, „Heute lernen“, Grammatik-Lektionen 1–4 |
 | **3: Wörter 300–1000** | Grammatik 5–7, „Nachsprechen“ mit Satzmelodie, „Zuhören“-Empfehlungen |
 | **4: Mit der Familie sprechen** | Situationsdialoge, Aufnahmefunktion für den Partner |
-| **Version 1.1** | In dieser Reihenfolge, jeder Schritt einzeln committet: 1. Übungsbausteine und Lektionsmodell mit Tests · 2. Wortschatz-Lektionen mit Durchgängen, Wiederholen, „Heute lernen“, Pronomen-Lektion und Eselsbrücken · 3. Bilder · 4. Alphabet-Übersicht und Memory · 5. Konjugationsdaten aus der Pipeline, Lektion „Imperfekt“, Verb-Übersicht und Training · 6. Aufnahmen der neuen Texte, Tests, Release Notes |
+| **Version 1.1** | In dieser Reihenfolge, jeder Schritt einzeln committet: 1. Übungsbausteine und Lektionsmodell mit Tests · 2. Wortschatz-Lektionen mit Durchgängen, Wiederholen, „Heute lernen“, Pronomen-Lektion und Eselsbrücken · 3. Bilder · 4. Alphabet-Übersicht und Memory (in 1.1.1 durch „Zuordnen“ ersetzt) · 5. Konjugationsdaten aus der Pipeline, Lektion „Imperfekt“, Verb-Übersicht und Training · 6. Aufnahmen der neuen Texte, Tests, Release Notes |
 
 ---
 

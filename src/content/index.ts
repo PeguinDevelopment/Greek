@@ -12,7 +12,7 @@ import type { Letter } from './types';
 
 export * from './types';
 export * from './verbs';
-export { LETTER_KINDS, letterKind, type LetterKind } from './alphabet';
+export { LETTER_KINDS, letterKind, lettersInOrder, type LetterKind } from './alphabet';
 export { hasImage, imageOf } from './images';
 export { PRONOUN_TABLE, PRONOUN_WORDS } from './pronouns';
 

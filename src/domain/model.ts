@@ -131,8 +131,8 @@ export interface LearnerState {
   /** eigene Eselsbrücken je Wort */
   mnemonics: Record<string, string>;
   conjugation: ConjugationState;
-  /** beste Memory-Runde je Einstellung */
-  memory: Record<string, { moves: number; seconds: number }>;
+  /** beste Runde „Buchstaben zuordnen“ je Einstellung */
+  match: Record<string, { mistakes: number; seconds: number }>;
 }
 
 export type Grade = 'again' | 'hard' | 'good' | 'easy';

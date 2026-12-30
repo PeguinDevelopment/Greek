@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Alle Buchstaben auf einen Blick, farbig nach Art (KONZEPT.md 4.1). Antippen spielt den Laut und öffnet ein Blatt.
-  import { letterKind, letters, LETTER_KINDS, type LetterKind } from '../../content';
+  // Alle Buchstaben auf einen Blick, in der Reihenfolge des Alphabets (danach die Kombinationen), farbig nach Art (KONZEPT.md 4.1). Antippen spielt den Laut und öffnet ein Blatt.
+  import { letterKind, lettersInOrder, LETTER_KINDS, type LetterKind } from '../../content';
   import type { Letter } from '../../content/types';
   import { itemId } from '../../domain/model';
   import { speaker } from '../../services/speech';
@@ -23,9 +23,9 @@
   {#each LETTER_KINDS as k (k.id)}<span><i style="background:{KIND_COLOR[k.id]}"></i>{k.title}</span>{/each}
 </div>
 <div class="abc">
-  {#each letters as l (l.id)}
+  {#each lettersInOrder as l (l.id)}
     {const kind = $derived(letterKind(l.id))}
-    <button class={['lt', `k-${kind}`, { wide: l.id.length > 1 }]} onclick={() => tap(l)} aria-label="{l.upper} {l.id}, {l.short}">
+    <button class={['lt', `k-${kind}`]} onclick={() => tap(l)} aria-label="{l.upper} {l.id}, {l.short}">
       {#if kind === 'false'}<Icon name="alert" cls="warn" />{/if}
       {#if learned(l.id)}<Icon name="check" cls="done" />{/if}
       <b lang="el">{l.id.length > 1 ? l.id : `${l.upper} ${l.id}`}</b>

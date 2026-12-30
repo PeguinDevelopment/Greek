@@ -157,6 +157,14 @@ export const LETTER_KINDS: { id: LetterKind; title: string; lessonId: string }[]
   { id: 'variable', title: 'klingt je nach Umgebung', lessonId: 'a5' },
 ];
 
+/** Reihenfolge im griechischen Alphabet; Kombinationen stehen danach in der Reihenfolge der Lektionen */
+const ALPHABET = 'αβγδεζηθικλμνξοπρστυφχψω';
+export const lettersInOrder: Letter[] = [...letters].sort((a, b) => {
+  const ia = a.id.length === 1 ? ALPHABET.indexOf(a.id) : ALPHABET.length + letters.indexOf(a);
+  const ib = b.id.length === 1 ? ALPHABET.indexOf(b.id) : ALPHABET.length + letters.indexOf(b);
+  return ia - ib;
+});
+
 /** Art eines Buchstabens, abgeleitet aus der Lektion, in der er vorkommt. Kombinationen ohne eigene Lektion zählen zu „zwei Buchstaben“. */
 export function letterKind(letterId: string): LetterKind {
   for (const k of LETTER_KINDS) {
