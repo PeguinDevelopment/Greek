@@ -1,6 +1,6 @@
 # Konzept: Griechisch-Lern-App (Neugriechisch)
 
-> Version 3 · 28.12.2026 · für den persönlichen Gebrauch, Handy zuerst
+> Version 4 · 30.12.2026 · für den persönlichen Gebrauch, Handy zuerst
 
 **Ziel:** Griechisch lernen, wie es heute gesprochen wird, um mit der Familie des Partners (Thessaloniki / Nordgriechenland) zu sprechen.
 **Was die App ausmacht:** Die häufigsten Wörter lernt man in echten Sätzen. Es gibt viel Audio, eine klare und farbige Grammatik und gezieltes Aussprachetraining. Das Wiederholen läuft unauffällig im Hintergrund mit.
@@ -11,9 +11,11 @@
 
 | Bereich | Was man dort macht |
 |---|---|
-| **1. Alphabet & Aussprache** | Der Einstieg: Buchstaben, Laute und Betonung lernen und sofort echte Wörter lesen |
-| **2. Heute lernen** | Die tägliche Einheit mit neuen Sätzen. Fällige alte Wörter sind darin eingebaut |
+| **1. Alphabet & Aussprache** | Der Einstieg: Buchstaben, Laute und Betonung lernen und sofort echte Wörter lesen. Dazu eine farbige Alphabet-Übersicht und ein Memory-Spiel |
+| **2. Heute lernen** | Die tägliche Einheit. Was genau sie enthält, ist noch offen (Abschnitt 3.6) |
+| **Wortschatz** | Lektionen mit je 8 Wörtern. Jede kann man in Sätzen und solo lernen und wiederholen, in 4 Durchgängen (Abschnitt 3) |
 | **3. Grammatik** | Kurze Lektionen mit Farbtabellen und Hörübungen. Sie werden freigeschaltet, sobald man sie braucht |
+| **Verben konjugieren** | Übersicht pro Verb mit allen Zeiten und markierten Unregelmäßigkeiten, dazu Konjugations-Training (Abschnitt 5.1) |
 | **4. Laute unterscheiden** | Hörtraining für ähnliche Laute und die Betonung, gesprochen von vielen verschiedenen Stimmen |
 | **5. Nachsprechen** | Gleichzeitig mit einer Aufnahme mitsprechen und die eigene Satzmelodie mit dem Original vergleichen |
 | **6. Zuhören** | Empfehlungen für Podcasts und Videos anderer Anbieter, passend zum eigenen Stand. Nur verlinkt |
@@ -62,7 +64,10 @@ Daraus folgt:
 | **Ausdrückliche Grammatikerklärung** wirkt besser als reines Aufschnappen | Norris & Ortega 2000; Spada & Tomita 2010 | Grammatik wird klar erklärt, nicht nur „gefühlt“ |
 | Grammatik sitzt besser, wenn man im Gehörten **auf die Form achten muss** | VanPatten; Shintani 2015 | „Hör-Check“: Bevor man eine Form selbst bildet, muss man sie heraushören |
 | Die **häufigsten Wörter** bringen den größten Verständnisgewinn | Nation 2006; van Zeeland & Schmitt 2012 | Die Wortreihenfolge folgt der Häufigkeit in gesprochener Sprache |
-| **Feste Wendungen** machen das Sprechen flüssiger | Ellis 2012 | Wörter werden in Sätzen und Wendungen gelernt, nie allein |
+| **Feste Wendungen** machen das Sprechen flüssiger | Ellis 2012 | Jedes Wort lernt man auch in Sätzen und Wendungen. Solo-Üben ist zusätzlich möglich |
+| **Mehrmals abrufen in einer Sitzung** hilft: 5–7 Abrufe pro Wort behalten deutlich mehr als 1–3, auch nach 4 Wochen. Der Zuwachs wird mit jeder weiteren Wiederholung kleiner | Nakata 2017 | Pro Runde kommt jedes Wort 4–6 Mal dran, in verschiedenen Übungen. Danach geht es mit Abstand weiter (nächster Durchgang) statt mit noch mehr Wiederholungen am selben Tag |
+| **Erkennen ist leichter als Abrufen.** Wer selbst produzieren soll, lernt am meisten durch produktives Abrufen | Nakata 2016 (IRAL) | Die Durchgänge werden schwerer: erst auswählen (4 Möglichkeiten), dann selbst bilden (Bausteine, Hören) |
+| **Mischen (Interleaving)** wirkt mittelstark (g ≈ 0.42), bei Wörtern aber kaum. Bei ähnlichen Kategorien, z. B. Verbformen, hilft es dagegen | Brunmair & Richter 2019; Studie zur spanischen Konjugation (SSLA) | Übungsarten und Wörter einer Lektion werden gemischt, ähnliche Wörter aber nie gleichzeitig. Beim Konjugieren werden Personen und Zeiten gemischt |
 | **Laut aussprechen** verbessert das Behalten deutlich | MacLeod et al. 2010 | Man antwortet, indem man spricht. Tippen ist optional |
 | Laute unterscheiden lernt man am besten mit **vielen verschiedenen Stimmen** | Uchihara, Karas & Thomson 2025 (79 Studien) | Bereich 4 nutzt echte Aufnahmen vieler Sprecher:innen |
 | **Mitsprechen** verbessert Rhythmus und Verständlichkeit | Shao & Saito 2022 | Bereich 5 |
@@ -79,9 +84,73 @@ Daraus folgt:
 - **Erstes Ziel sind 1000 Wörter.** Damit versteht man grob 80–85 % der Wörter in Alltagsgesprächen (≈ A2). Danach kann man auf **2000–3000 Wörter** erweitern, das sind etwa 95 %.
 - **Familien-Paket:** Rund 50–100 Wörter und Wendungen für den Familienalltag werden vorgezogen, auch wenn sie in Untertiteln seltener sind. Dazu gehören Verwandtschaft, Essen, Feste, Glückwünsche und Small Talk mit Schwiegereltern.
 - **Ein neues Wort pro Satz:** Jeder neue Satz enthält genau ein unbekanntes Wort, alle anderen kennt man schon.
-- **Ähnliche Wörter nicht gleichzeitig:** Wörter wie Farben, Wochentage, links/rechts oder Mutter/Vater/Bruder werden auf verschiedene Tage verteilt, weil sie sich beim Lernen gegenseitig stören (Tinkham 1993; Nation 2000). Die Sätze eines Tages hängen dagegen nach Möglichkeit inhaltlich zusammen, das erleichtert das Lernen leicht (Tinkham 1997). Es gibt keine Themen-Einheiten, die Reihenfolge nach Häufigkeit bleibt.
+- **Ähnliche Wörter nicht gleichzeitig:** Wörter wie Farben, Wochentage, links/rechts oder Mutter/Vater/Bruder werden auf verschiedene Lektionen verteilt, weil sie sich beim Lernen gegenseitig stören (Tinkham 1993; Nation 2000). Die Sätze eines Tages hängen dagegen nach Möglichkeit inhaltlich zusammen, das erleichtert das Lernen leicht (Tinkham 1997). Es gibt keine Themen-Einheiten, die Reihenfolge nach Häufigkeit bleibt.
 - **Unregelmäßige Formen als eigene Wörter:** Die häufigen unregelmäßigen Vergangenheitsformen (*πήγα, είδα, είπα, ήρθα*) kommen über ihre Häufigkeit früh in den Wortschatz, also lange vor der Grammatik-Lektion dazu.
-- **Stufen** umfassen je 100 Wörter. Jede Stufe hat einen **Test zum Überspringen**. Wer davon mindestens 90 % kann, überspringt die Stufe. Zusätzlich gibt es auf jeder Karte einen „Kenn ich schon“-Knopf.
+- **Stufen** umfassen je 25 Wörter und sind in **3 Lektionen** aufgeteilt (8, 8 und 9 Wörter). Jede Stufe hat einen **Test zum Überspringen**. Wer davon mindestens 90 % kann, überspringt die Stufe. Zusätzlich gibt es auf jeder Karte einen „Kenn ich schon“-Knopf.
+
+### 3.1 Die Wortschatz-Übersicht
+Unter „Wortschatz“ stehen die Stufen untereinander, darin ihre Lektionen. Jede Lektion zeigt ihre 8 Wörter (klein, griechisch) und zwei Fortschrittsreihen mit je 4 Punkten: **Sätze** und **Solo**. Tippt man eine Lektion an, öffnet sich ein Blatt mit vier Knöpfen:
+
+| Knopf | Was passiert |
+|---|---|
+| **Neu lernen · in Sätzen** | Nächster Durchgang der Lektion mit Satzübungen |
+| **Neu lernen · solo** | Nächster Durchgang der Lektion mit Einzelwort-Übungen |
+| **Wiederholen · in Sätzen** | Gemischte Satzübungen zu den Wörtern dieser Lektion |
+| **Wiederholen · solo** | Gemischte Einzelwort-Übungen zu den Wörtern dieser Lektion |
+
+**Beide Wege bleiben immer offen.** Wer eine Lektion in Sätzen gelernt hat, kann sie trotzdem solo lernen und umgekehrt. Kein Wort verschwindet, weil es in einem der beiden Wege schon dran war. Fertige Lektionen bleiben mit allen vier Knöpfen erreichbar.
+
+Oben in der Übersicht gibt es zusätzlich **„Alles Fällige wiederholen“** und **„Problemwörter üben“**, jeweils in Sätzen oder solo. Diese Runden mischen Wörter aus allen gelernten Lektionen.
+
+### 3.2 Ablauf einer Runde
+1. **Kennenlernen** (nur beim ersten Durchgang eines Wortes): Karte mit Bild (falls vorhanden), griechischem Wort, Aufnahme, Bedeutung, Beispielsatz und einem Feld für die **eigene Eselsbrücke**.
+2. **Übungen:** Jedes Wort kommt **4–6 Mal** dran, jedes Mal in einer anderen Übungsart. Wörter und Übungsarten sind gemischt, aber nie zweimal dasselbe Wort direkt hintereinander. Zwei Wörter aus derselben Gruppe (z. B. zwei Farben) kommen nie in derselben Lektion vor (Abschnitt 3, Interferenz).
+3. **Fehler kommen wieder:** Eine falsche Antwort zeigt die Lösung und die Eselsbrücke. Das Wort kommt am Ende der Runde noch einmal. Die Runde endet erst, wenn jedes Wort mindestens einmal richtig war.
+4. **Abschluss:** kurze Zusammenfassung mit den Wörtern, die noch wackeln.
+
+Eine Runde dauert etwa 4–6 Minuten.
+
+### 3.3 Übungsarten
+**Solo:**
+- Bild → griechisches Wort wählen (nur bei Wörtern mit Bild)
+- Griechisch → Deutsch wählen
+- Deutsch → Griechisch wählen
+- Hören → Bedeutung wählen
+- Wort aus Buchstaben-Bausteinen legen
+
+**In Sätzen:**
+- Lücke im Satz füllen (4 Wörter zur Wahl)
+- Satz hören → Übersetzung wählen
+- Satz aus Wort-Bausteinen zusammensetzen
+- Satz hören → das neue Wort antippen
+
+Falsche Antwortmöglichkeiten stammen aus derselben Lektion oder aus schon gelernten Wörtern derselben Wortart, nie aus derselben Gruppe.
+
+**Bilder:** Freie Emoji-Grafiken (OpenMoji, CC BY-SA 4.0), nur für Wörter, die man eindeutig zeigen kann. Wörter wie *την, για, ότι* bekommen kein Bild. Bei ihnen stehen nur Wörter, alle anderen Übungen gibt es trotzdem.
+
+### 3.4 Vier Durchgänge
+Jede Lektion hat pro Weg (Sätze, Solo) **4 Durchgänge**. Sie werden von Durchgang zu Durchgang schwerer, vom Erkennen zum Selbst-Bilden:
+
+| Durchgang | Schwerpunkt | Übungsarten |
+|---|---|---|
+| 1 | **Erkennen** | Kennenlernen, dann nur Auswählen mit Text (Griechisch → Deutsch, Bild → Wort, Lücke) |
+| 2 | **Hören** | Wie 1, aber mit Hören statt Lesen (Hören → Bedeutung, Satz hören → Übersetzung) |
+| 3 | **Selbst bilden** | Deutsch → Griechisch, Buchstaben- und Wort-Bausteine |
+| 4 | **Ohne Hilfe** | Nur hören und dann selbst zusammensetzen, keine Auswahl mehr |
+
+Der nächste Durchgang wird **ab dem nächsten Tag empfohlen**, weil Abstand mehr bringt als noch eine Runde am selben Tag (Kim & Webb 2022). Gesperrt ist er nicht. Nach dem 4. Durchgang gilt die Lektion in diesem Weg als **sicher** (Haken).
+
+### 3.5 Eselsbrücken
+- Man schreibt sie **selbst**. Die App gibt keine vor.
+- **Eintragen:** auf der Kennenlern-Karte und im Wort-Detail (das Blatt, das beim Antippen eines Wortes aufgeht). Dort kann man sie auch ändern oder löschen.
+- **Anzeigen:** nach einer falschen Antwort zusammen mit der Lösung und im Wort-Detail.
+- **Speicherung:** auf dem Gerät im Lernstand, also auch im Backup.
+
+### 3.6 Zusammenspiel mit dem Wiederholungsplaner
+- Jedes Wort hat **ein** Gedächtnis (FSRS), egal ob in Sätzen oder solo geübt.
+- Gewertet wird nach richtig/falsch in den Übungen: erster Versuch richtig = „gut“, erst nach Wiederholung richtig = „schwer“, falsch = „nochmal“. Pro Wort und Tag zählt nur der **erste** Versuch, weitere Abrufe am selben Tag ändern die Abstände nicht.
+- **„Heute lernen“:** *noch offen, siehe Fragen.*
+- **Bisheriger Fortschritt bei Wörtern** wird beim Umstieg zurückgesetzt. Alphabet- und Grammatik-Fortschritt bleiben erhalten.
 
 ---
 
@@ -97,6 +166,31 @@ Griechisch wird fast immer so ausgesprochen, wie es geschrieben ist. Wer die Reg
 - **Sechs Schreibweisen für „i“:** *ι, η, υ, ει, οι, υι* klingen alle gleich. Das lernt man hier in der Leserichtung, und die ist leicht. Welche Schreibweise man beim Schreiben wählt, kommt später als Vertiefung in der Grammatik, weil die Endungen die Schreibung meist verraten.
 
 **Ablauf:** Buchstaben kommen in kleinen Gruppen. Dazu liest man sofort echte Wörter, die man schon versteht (*ταξί, καφές, μπανάνα*). Danach folgen Hörübungen („Welches Wort hast du gehört?“) und Übungen in „Laute unterscheiden“. Wer schon lesen kann, macht den Test zum Überspringen.
+
+Die Alphabet-Übersicht hat drei Teile, von oben nach unten: **Lektionen**, **Alle Buchstaben**, **Memory**.
+
+### 4.1 Alle Buchstaben (Übersicht)
+Ein Raster mit allen Buchstaben und Kombinationen. Jede Kachel zeigt groß/klein, den Laut in Kurzform und ist **farbig nach Art** markiert. Die Arten entsprechen den Lektionen:
+
+| Farbe | Art | Buchstaben |
+|---|---|---|
+| Grün | wie im Deutschen | α ε ι ο κ μ τ |
+| Blau | bekannt aus der Mathematik (mit eigenem Laut: γ δ θ) | γ δ θ λ π σ φ ω ξ ψ |
+| Rot + Warnsymbol | **falsche Freunde**: sehen aus wie ein deutscher Buchstabe, klingen anders | ρ η ν υ β χ ζ |
+| Lila | zwei Buchstaben, ein Laut | ου αι ει οι υι μπ ντ γκ γγ τσ τζ |
+| Orange | klingt je nach Umgebung anders | αυ ευ |
+
+- Eine **Legende** steht über dem Raster. Die Farbe ist nie das einzige Merkmal: Falsche Freunde tragen zusätzlich das Warnsymbol, Kombinationen sind breiter (Abschnitt 5, Farbregeln).
+- Antippen spielt den Laut und öffnet ein kleines Blatt mit Name, Laut, Beispielwort (mit Aufnahme) und dem Warnhinweis.
+- Schon gelernte Buchstaben haben einen kleinen Haken.
+
+### 4.2 Memory
+Karten aufdecken und Paare finden. Vor dem Spiel stellt man ein:
+- **Paar-Art:** Großbuchstabe ↔ Kleinbuchstabe, Buchstabe ↔ Laut (die Laut-Karte spielt beim Aufdecken den Laut, statt Text zu zeigen) oder Buchstabe ↔ Beispielwort.
+- **Anzahl Paare:** 4, 6 oder 8.
+- **Buchstaben:** nur gelernte, alle, oder eine einzelne Art (z. B. nur falsche Freunde). Die Kombinationen (ου, μπ …) sind dabei.
+
+Beim Aufdecken wird der Laut vorgespielt. Gezählt werden Züge und Zeit. Die beste Runde pro Einstellung wird gespeichert. Das Memory verändert die Wiederholungsabstände nicht, es ist ein freies Training.
 
 ---
 
@@ -129,6 +223,36 @@ Griechisch wird fast immer so ausgesprochen, wie es geschrieben ist. Wer die Reg
 | **Vertiefungen** (optional) | Aspekt in Gewohnheiten und Nebensätzen (ein typischer Dauerfehler), wandernde Betonung beim Beugen, Passiv-Vergangenheit (*-θηκα*), Rechtschreibung der i-Laute | |
 
 Wo es geht, stützt sich die Auswahl auf echte Lernerfehler aus dem *Greek Learner Corpus* der Universität Thessaloniki. Typische Fehler dienen dort als falsche Antwortmöglichkeiten in den Hör-Checks.
+
+**Neu: Lektion „Imperfekt“** (was gerade lief oder immer wieder war: *έγραφα, πήγαινα*). Sie kommt nach Lektion 6 und schaltet das Imperfekt im Konjugations-Training frei.
+
+### 5.1 Verben konjugieren
+Ein eigener Bereich mit zwei Teilen: **Verb-Übersicht** und **Training**. Vorbild ist die App Conjugato (Spanisch). *Wie dort die Verb-Übersicht und das Training im Detail aussehen, muss noch geklärt werden (siehe Fragen).* Bis dahin gilt dieser Entwurf:
+
+**Verb-Übersicht**
+- **Liste aller Verben** aus dem Wortschatz (etwa 140), sortiert nach Häufigkeit, mit Suche. Jedes Verb zeigt seine Gruppe (γράφω-, αγαπάω-, μπορώ-, -ομαι-Verben) und einen Haken, wenn es im Training aktiv ist.
+- **Verb antippen** öffnet die Verbseite:
+  - Bedeutung, Aufnahme, beide Stämme (andauernd/einmalig)
+  - **Tabellen pro Zeit:** Präsens, Imperfekt, Vergangenheit (Aorist), Zukunft andauernd und einmalig (*θα γράφω / θα γράψω*), *να*-Form, Befehlsform
+  - Jede Form mit Aufnahme. Die Endung ist farbig wie in der Grammatik
+  - **Unregelmäßig** markiert: Formen, die nicht nach dem Muster der Gruppe gebildet werden, bekommen eine eigene Markierung (Farbe + Symbol). Ein Verb mit unregelmäßigen Formen trägt das Symbol auch in der Liste
+  - Knopf „Dieses Verb üben“
+
+**Training**
+- **Abfrage:** Person, Verb und Zeit, z. B. *εσύ · γράφω · Vergangenheit*. Man **tippt** die Form ein. Eine einblendbare griechische Tastatur mit Akzent-Taste hilft (die Handy-Tastatur geht auch). Alternativ **Auswahl aus 4 Formen**.
+- **Akzente:** Stimmt alles bis auf den Akzent, zählt es als **„fast richtig“** mit Hinweis, wo er hingehört.
+- **Mischen:** Personen, Zeiten und Verben werden gemischt, weil Mischen bei Verbformen nachweislich hilft (Abschnitt 2). Falsche Formen kommen am Ende der Runde wieder.
+- **Statistik:** welche Verben und Zeiten noch nicht sitzen. Daraus gibt es eine Runde „Schwache Formen üben“.
+
+**Auswahl, was trainiert wird**
+- **Verben werden automatisch angehakt**, sobald man sie im Wortschatz gelernt hat (erster Durchgang).
+- **Zeiten werden automatisch angehakt**, sobald die passende Grammatik-Lektion erledigt ist: Präsens ← Lektion 2, Zukunft ← Lektion 5, Vergangenheit und Befehlsform ← Lektion 6, Imperfekt ← neue Lektion „Imperfekt“, *να*-Form ← Lektion 4.
+- **Beides kann man von Hand ab- und wieder anhaken.** Ein von Hand entfernter Haken wird nicht automatisch neu gesetzt.
+- Schnellauswahl: „gelernte Verben“, „die 50 häufigsten“, „nach Gruppe“.
+
+**Daten:** Die Formen kommen aus den Wiktionary-Tabellen (CC BY-SA), die die Pipeline schon herunterlädt. Unregelmäßigkeit berechnet die Pipeline, indem sie jede Form mit dem Muster der Gruppe vergleicht. Die Aufnahmen der Formen macht wie bisher Azure, die zusätzlichen Zeichen passen ins Gratis-Kontingent.
+
+Die Formen werden als eigene Lernobjekte geführt (Verb + Zeit), unabhängig vom Wort-Gedächtnis.
 
 ---
 
@@ -266,6 +390,7 @@ Für den **privaten Gebrauch** ist alles unten unproblematisch. Wird die App **s
 | **2: Wörter 1–300 + Familien-Paket** | Inhalte vorbereiten, „Heute lernen“, Grammatik-Lektionen 1–4 |
 | **3: Wörter 300–1000** | Grammatik 5–7, „Nachsprechen“ mit Satzmelodie, „Zuhören“-Empfehlungen |
 | **4: Mit der Familie sprechen** | Situationsdialoge, Aufnahmefunktion für den Partner |
+| **Version 1.1** | In dieser Reihenfolge, jeder Schritt einzeln committet: 1. Übungsbausteine und Lektionsmodell mit Tests · 2. Wortschatz-Lektionen mit vier Knöpfen, Durchgängen und Eselsbrücken · 3. Bilder · 4. Alphabet-Übersicht und Memory · 5. Konjugationsdaten aus der Pipeline, Lektion „Imperfekt“, Verb-Übersicht und Training · 6. Aufnahmen der neuen Texte, Tests, Release Notes |
 
 ---
 
@@ -289,6 +414,9 @@ Für den **privaten Gebrauch** ist alles unten unproblematisch. Wird die App **s
 - [Nordgriechische Dialekte](https://www.greek-language.gr/greekLang/modern_greek/studies/dialects/thema_a_1_1en/index.html?mode=pdf)
 - Rey (2012): Seductive details, Meta-Analyse, *Educational Research Review*; Schroeder, Adesope & Gilbert (2013): Pedagogical agents, Meta-Analyse, *Journal of Educational Computing Research*
 - Pashler et al. (2008): [Learning Styles](https://pubmed.ncbi.nlm.nih.gov/26162104/)
+- Nakata (2017): [Within-session repeated retrieval](https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/does-repeated-practice-make-perfect-the-effects-of-withinsession-repeated-retrieval-on-second-language-vocabulary-learning/F14BA8A576CD2563D14CEA46E35D842E), *SSLA* 39 · Nakata (2016): [Retrieval formats](https://www.degruyterbrill.com/document/doi/10.1515/iral-2015-0022/html), *IRAL*
+- Brunmair & Richter (2019): [Interleaving, Meta-Analyse](https://pubmed.ncbi.nlm.nih.gov/31556629/) · [Übungsart und -reihenfolge bei spanischer Konjugation](https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/dynamic-interplay-between-practice-type-and-practice-schedule-in-a-second-language/C01D682D82EDBD00AF29965FCA57BAF3), *SSLA*
+- Bilder: [OpenMoji](https://openmoji.org) (CC BY-SA 4.0)
 - Webb, Uchihara & Yanagisawa (2023): [Nebenbei-Lernen aus Input, Meta-Analyse](https://www.cambridge.org/core/product/E38E3468FD2090B1FA3051051DE8E70C)
 - Skycak: [Wiederholung in aufeinander aufbauendem Wissen (Math Academy)](https://www.justinmath.com/individualized-spaced-repetition-in-hierarchical-knowledge-structures)
 - [FSRS: optimales Merk-Ziel](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-optimal-retention) · [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) · [Anki Load Balancing](https://forums.ankiweb.net/t/native-implementation-of-load-balance/46007)
