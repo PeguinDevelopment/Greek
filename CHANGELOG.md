@@ -1,5 +1,26 @@
 # Änderungen
 
+## LearnGreek 1.1.1 – Alphabet übersichtlicher, Buchstaben zuordnen (30.12.2026)
+
+Ein kleines Update für den Bereich Alphabet.
+
+### ✨ Neu und verbessert
+
+- **Alphabet in der richtigen Reihenfolge:** Die Übersicht zeigt die Buchstaben jetzt so, wie sie im Alphabet stehen, von Α Β Γ bis Ω. Danach kommen die Kombinationen wie ου oder μπ. Alle Kacheln sind gleich groß.
+- **Name auf jeder Kachel:** Unter jedem Buchstaben steht sein Name, so wie man ihn auf Griechisch ausspricht, zum Beispiel Alfa, Vita oder Ipsilon. Tippst du einen Buchstaben an, siehst du den Namen auch in griechischer Schrift.
+- **Nur was überrascht, ist farbig:**
+  - **Rot mit Warnzeichen:** falsche Freunde. Sie sehen aus wie ein deutscher Buchstabe, klingen aber anders, zum Beispiel ρ (r) oder η (i).
+  - **Orange:** Buchstaben, die ganz anders klingen, als man sie lesen würde, zum Beispiel γ, δ, ου oder μπ.
+  - Alle anderen Buchstaben bleiben weiß.
+- **Buchstaben zuordnen statt Memory:** Alle Karten liegen offen da. Du tippst links einen Buchstaben an und rechts, was dazugehört.
+  - Zur Wahl stehen drei Arten: Buchstabe → Laut (Β β → w), Buchstabe → Name (Υ υ → Ipsilon) und Name → Laut (Alfa → a).
+  - Du wählst 4, 6 oder 8 Paare und welche Buchstaben mitspielen. Gezählt werden Fehler und Zeit, deine beste Runde wird gespeichert.
+
+### ℹ️ Gut zu wissen
+
+- Bestwerte aus dem alten Memory werden nicht übernommen, weil das Spiel jetzt anders funktioniert. Sonst bleibt dein ganzer Lernstand erhalten.
+- Öffne **https://peguindevelopment.github.io/Greek/** einmal mit Internet. Die App aktualisiert sich dann von selbst.
+
 ## LearnGreek 1.1.0 – Lektionen, Verben und Memory (30.12.2026)
 
 Mit 1.1 lernst du Wörter in kurzen Lektionen, die Schritt für Schritt aufeinander aufbauen. Außerdem gibt es einen neuen Bereich zum Konjugieren von Verben, eine farbige Übersicht über alle Buchstaben und ein Buchstaben-Memory.
