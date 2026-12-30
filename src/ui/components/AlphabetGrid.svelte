@@ -16,6 +16,7 @@
     void speaker.speak(l.sample, { rate: app.settings.speechRate });
     open = l;
   }
+  const cap = (s: string) => s.charAt(0).toLocaleUpperCase('de') + s.slice(1);
   const learned = (id: string) => !!app.learner.items[itemId('letter', id)];
 </script>
 
@@ -29,7 +30,7 @@
       {#if kind === 'false'}<Icon name="alert" cls="warn" />{/if}
       {#if learned(l.id)}<Icon name="check" cls="done" />{/if}
       <b lang="el">{l.id.length > 1 ? l.id : `${l.upper} ${l.id}`}</b>
-      {#if l.nameGr}<span class="lt-name" lang="el">{l.nameGr}</span>{/if}
+      {#if l.name}<span class="lt-name">{cap(l.name)}</span>{/if}
       <small>{l.short}</small>
     </button>
   {/each}
@@ -43,7 +44,7 @@
     <div class="word-head">
       <div>
         <div class="word-big" lang="el">{open.upper} {open.id}</div>
-        <div class="word-de">{#if open.nameGr}<span lang="el">{open.nameGr}</span> ({open.name}){' · '}{/if}{open.short}</div>
+        <div class="word-de">{#if open.name}{cap(open.name)} (<span lang="el">{open.nameGr}</span>){' · '}{/if}{open.short}</div>
       </div>
       <PlayButton text={open.sample} />
     </div>

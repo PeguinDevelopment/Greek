@@ -190,7 +190,7 @@ Griechisch wird fast immer so ausgesprochen, wie es geschrieben ist. Wer die Reg
 Die Alphabet-Übersicht hat drei Teile, von oben nach unten: **Lektionen**, **Alle Buchstaben**, **Buchstaben zuordnen**.
 
 ### 4.1 Alle Buchstaben (Übersicht)
-Ein Raster mit allen Buchstaben **in der Reihenfolge des Alphabets** (Α Β Γ … Ω), danach die Kombinationen. Alle Kacheln sind gleich groß. Jede Kachel zeigt groß/klein, darunter den griechischen Namen (άλφα, βήτα …), den Laut in Kurzform und ist **farbig nach Art** markiert. Die Arten entsprechen den Lektionen:
+Ein Raster mit allen Buchstaben **in der Reihenfolge des Alphabets** (Α Β Γ … Ω), danach die Kombinationen. Alle Kacheln sind gleich groß. Jede Kachel zeigt groß/klein, darunter den griechischen Namen in deutschen Buchstaben (Alfa, Vita …), den Laut in Kurzform und ist **farbig nach Art** markiert. Die Arten entsprechen den Lektionen:
 
 | Farbe | Art | Buchstaben |
 |---|---|---|
