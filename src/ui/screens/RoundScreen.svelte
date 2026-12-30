@@ -1,7 +1,7 @@
 <script lang="ts">
   // Spielt eine Runde ab: Übung für Übung, mit Rückmeldung. Fehler kommen am Ende der Runde nochmal,
   // bis alles einmal richtig war. Am Ende (oder beim Abbrechen) wird die Runde gewertet (domain/round.ts).
-  import { untrack } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import { getSentence, getWord } from '../../content';
   import { retryOf, type Exercise } from '../../domain/exercises';
   import { PASSES, type VocabLesson } from '../../domain/lessons';
@@ -92,6 +92,9 @@
     if (result.answers > 0 || result.lessonPass) app.finishRound(result);
     finished = complete;
   }
+
+  // Auch beim Verlassen über die Zurück-Taste zählt das Bisherige
+  onDestroy(() => finish(false));
 
   function close() {
     // Abbrechen: Bisheriges zählt, der Durchgang aber nicht
