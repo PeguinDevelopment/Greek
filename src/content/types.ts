@@ -13,7 +13,10 @@ export interface Letter {
   short: string;
   /** kurzer Text, der den Laut hörbar macht: Vokal allein, Konsonant mit α (θα), sonst ein Beispielwort */
   sample: string;
+  /** Name in Umschrift, z. B. „alfa“ */
   name?: string;
+  /** Name auf Griechisch, z. B. „άλφα“ (nur Einzelbuchstaben) */
+  nameGr?: string;
   example: { gr: string; de: string };
   /** Warnhinweis bei falschen Freunden */
   warning?: string;

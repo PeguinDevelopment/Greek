@@ -29,6 +29,7 @@
       {#if kind === 'false'}<Icon name="alert" cls="warn" />{/if}
       {#if learned(l.id)}<Icon name="check" cls="done" />{/if}
       <b lang="el">{l.id.length > 1 ? l.id : `${l.upper} ${l.id}`}</b>
+      {#if l.nameGr}<span class="lt-name" lang="el">{l.nameGr}</span>{/if}
       <small>{l.short}</small>
     </button>
   {/each}
@@ -42,7 +43,7 @@
     <div class="word-head">
       <div>
         <div class="word-big" lang="el">{open.upper} {open.id}</div>
-        <div class="word-de">{open.name ? `${open.name} · ` : ''}{open.short}</div>
+        <div class="word-de">{#if open.nameGr}<span lang="el">{open.nameGr}</span> ({open.name}){' · '}{/if}{open.short}</div>
       </div>
       <PlayButton text={open.sample} />
     </div>

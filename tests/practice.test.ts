@@ -103,6 +103,7 @@ describe('Alphabet', () => {
     expect(lettersInOrder.slice(0, 24).map((l) => l.id).join('')).toBe('αβγδεζηθικλμνξοπρστυφχψω');
     expect(lettersInOrder.slice(24).every((l) => l.id.length > 1)).toBe(true);
     expect(lettersInOrder.length).toBe(letters.length);
+    for (const l of lettersInOrder.slice(0, 24)) expect(l.nameGr, l.id).toBeTruthy();
   });
   it('Zuordnen: links und rechts dieselben Buchstaben, jeder Laut nur einmal (η, ι, υ klingen gleich)', () => {
     const r = buildRound(letters, 'sound', 8, rng(7));
