@@ -101,6 +101,13 @@ Unter „Wortschatz“ stehen die Stufen untereinander, darin ihre Lektionen. Je
 
 Oben in der Übersicht gibt es zusätzlich **„Alles Fällige wiederholen“** und **„Problemwörter üben“**, jeweils solo oder in Sätzen. Diese Runden mischen Wörter aus allen gelernten Lektionen.
 
+**Fortschritt in der Lektion** ist an drei Stellen sichtbar:
+- **In der Übersicht und im Blatt:** 4 Striche, einer pro Durchgang. Grün = geschafft, umrandet = der nächste. Daneben steht „2/4“ bzw. „sicher“, wenn alle vier geschafft sind. Fertige Lektionen haben einen Haken statt der Nummer.
+- **In der Runde:** oben ein Fortschrittsbalken mit Prozent, darunter „Durchgang 2 von 4“. Kommt ein Wort nach einem Fehler noch einmal, wird die Runde länger und der Balken wächst entsprechend langsamer. Der Balken zeigt also immer ehrlich, wie viel noch fehlt.
+- **Am Ende der Runde:** Die Abschlusskarte zeigt die Striche mit dem neuen Durchgang und den Hinweis, dass der nächste Durchgang ab morgen am meisten bringt.
+
+Bricht man eine Runde ab, zählen die beantworteten Übungen schon für das Gedächtnis. Der Durchgang gilt aber erst als geschafft, wenn die Runde ganz fertig ist.
+
 ### 3.2 Ablauf einer Runde
 1. **Kennenlernen** (nur beim ersten Durchgang eines Wortes): Karte mit Bild (falls vorhanden), griechischem Wort, Aufnahme, Bedeutung, Beispielsatz und einem Feld für die **eigene Eselsbrücke**.
 2. **Übungen:** Jedes Wort kommt **4–6 Mal** dran, jedes Mal in einer anderen Übungsart. Wörter und Übungsarten sind gemischt, aber nie zweimal dasselbe Wort direkt hintereinander. Zwei Wörter aus derselben Gruppe (z. B. zwei Farben) kommen nie in derselben Lektion vor (Abschnitt 3, Interferenz).
