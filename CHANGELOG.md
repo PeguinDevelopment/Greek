@@ -1,5 +1,49 @@
 # Änderungen
 
+## LearnGreek 1.1.0 – Lektionen, Verben und Memory (30.12.2026)
+
+Mit 1.1 lernst du Wörter in kurzen Lektionen, die Schritt für Schritt aufeinander aufbauen. Außerdem gibt es einen neuen Bereich zum Konjugieren von Verben, eine farbige Übersicht über alle Buchstaben und ein Buchstaben-Memory.
+
+### 🎉 Neu in 1.1.0
+
+- **Wortschatz in Lektionen:** Jede Stufe besteht jetzt aus drei kleinen Lektionen mit 8 bis 9 Wörtern. Jede Lektion lernst du in **4 Durchgängen**:
+  1. **Erkennen:** Du lernst die Wörter kennen und wählst die richtige Bedeutung.
+  2. **Hören und erste Sätze:** Du hörst die Wörter, wählst sie aus und findest sie in Sätzen.
+  3. **Selbst bilden:** Du setzt Wörter aus Buchstaben und Sätze aus Bausteinen zusammen.
+  4. **Ohne Hilfe:** Du hörst Sätze und baust sie selbst nach.
+  - Jedes Wort kommt pro Runde mehrmals dran, immer gemischt und in verschiedenen Übungen.
+  - Machst du einen Fehler, siehst du die Lösung. Das Wort kommt am Ende der Runde noch einmal.
+  - Den nächsten Durchgang machst du am besten am nächsten Tag. Gesperrt ist er aber nicht.
+- **Du siehst, wie weit du bist:** Jede Lektion zeigt 4 Striche für ihre Durchgänge. In der Runde zeigt ein Balken oben, wie viel noch fehlt.
+- **Wiederholen, wie du magst:** Jede gelernte Lektion kannst du jederzeit wiederholen, entweder **solo** (einzelne Wörter) oder **in Sätzen**. Unter Wortschatz kannst du außerdem alles Fällige oder deine Problemwörter üben.
+- **Heute lernen nach Wahl:** Auf der Startseite kannst du unter „Anders lernen?“ wählen, ob du heute den Vorschlag nimmst, nur Neues lernst oder nur wiederholst (solo oder in Sätzen).
+- **Eigene Eselsbrücken:** Zu jedem Wort kannst du dir selbst eine Eselsbrücke aufschreiben, beim Kennenlernen oder im Wort-Blatt. Liegst du daneben, zeigt dir die App deine Eselsbrücke.
+- **Bilder:** Viele Wörter, die man gut zeigen kann, haben jetzt ein Bild, zum Beispiel Kaffee, Haus oder Hund.
+- **Alle Pronomen:** Eine eigene Lektion mit einer Übersichtstabelle zu allen Pronomen. Sie wird empfohlen, sobald du die Grammatik-Lektion dazu gemacht hast.
+- **Verben konjugieren:** ein neuer Bereich mit 137 Verben.
+  - Zu jedem Verb gibt es eine Seite mit allen Zeiten und den besonderen Formen (Befehlsform, να-Form, Partizip). Unregelmäßige Formen sind rot unterstrichen. Tippst du auf eine Form, hörst du sie.
+  - Im Training bekommst du Person, Verb und Zeit und tippst die Form ein. Dafür gibt es eine griechische Tastatur. Du kannst die Form auch aus vier Antworten auswählen.
+  - Ist nur der Akzent falsch, zählt das als „fast richtig“.
+  - Du wählst ein Tagesziel von 25, 50 oder 100 Formen. Die App zeigt dir, welche Formen noch wackeln, und du kannst sie gezielt üben.
+  - Gelernte Verben und die Zeiten aus den Grammatik-Lektionen werden automatisch angehakt. Du kannst das jederzeit selbst ändern.
+- **Neue Grammatik-Lektion:** das Imperfekt („ich war gerade dabei …“, „ich habe immer …“).
+- **Alle Buchstaben auf einen Blick:** Unter Alphabet siehst du jetzt alle Buchstaben farbig nach ihrer Art: wie im Deutschen, aus der Mathematik, falsche Freunde, zwei Buchstaben für einen Laut und Laute, die von ihrer Umgebung abhängen. Tippst du einen Buchstaben an, hörst du ihn und siehst ein Beispielwort.
+- **Buchstaben-Memory:** Finde Paare aus groß und klein, Buchstabe und Laut oder Buchstabe und Beispielwort. Du wählst 4, 6 oder 8 Paare und welche Buchstaben mitspielen. Deine beste Runde wird gespeichert.
+- **Neue Aufnahmen:** Auch alle Verbformen und die Laute der Buchstaben sind jetzt vertont.
+
+### ⚠️ Wichtig beim Update
+
+Weil die Wörter jetzt in Lektionen gelernt werden, **beginnt dein Wortschatz-Fortschritt neu**. Dein Fortschritt bei Alphabet und Grammatik bleibt erhalten. Kennst du schon viele Wörter, überspringst du ganze Stufen mit dem Kurztest unter Wortschatz.
+
+### 📲 So bekommst du das Update
+
+Öffne **https://peguindevelopment.github.io/Greek/** einmal mit Internet. Die App aktualisiert sich dann von selbst. Neu dabei? Dann leg die App wie unter 1.0.0 beschrieben auf deinen Startbildschirm.
+
+### ℹ️ Gut zu wissen
+
+- Die Bilder stammen von [OpenMoji](https://openmoji.org) (CC BY-SA 4.0), die Verbtabellen aus dem Wiktionary. Beides steht unter Fortschritt → Quellen.
+- Die Aufnahmen sind weiterhin mit künstlicher Intelligenz erzeugt (Microsoft Azure).
+
 ## LearnGreek 1.0.0 – jetzt mit echten Stimmen (28.12.2026)
 
 **LearnGreek** hilft dir, Neugriechisch so zu lernen, wie es heute im Alltag gesprochen wird. Statt Vokabeln einzeln zu pauken, lernst du die häufigsten Wörter in echten Sätzen. Du hörst sie, sprichst sie nach und bekommst genau so viel Grammatik, wie du gerade brauchst. Begleitet wirst du von Koukos, einem kleinen Pinguin.

@@ -1,6 +1,6 @@
 // Service Worker: App offline nutzbar machen.
 // Seite (index.html) zuerst aus dem Netz, damit Updates ankommen; alles andere aus dem Cache.
-const CACHE = 'koukos-v1';
+const CACHE = 'koukos-v2';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest', './icons/icon.svg'])));
